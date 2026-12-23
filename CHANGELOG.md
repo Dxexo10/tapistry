@@ -1,0 +1,37 @@
+# Changelog
+
+Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
+Versión del plugin y de la skill: `1.0.0`.
+
+## [1.0.0] — 2026-12-22
+
+Primera versión completa de Tapistry.
+
+### Añadido
+
+- Estructura de plugin (`.claude-plugin/marketplace.json`, `skills/tapistry/`) con
+  `SKILL.md`, `references/`, `presets/`, `assets/` y `scripts/`.
+- Contrato de tacto: press feedback, mapa de haptics, spring tokens, estados y
+  movimiento reducido (`references/tacto.md`).
+- Fundamentos visuales: Whitespace, Hierarchy, 12-column grid, Contrast y
+  Consistency (`references/fundamentos-visuales.md`).
+- Dirección de arte no genérica: tesis visual, método de referencia, pruebas de
+  identidad y catálogo de clichés a evitar (`references/direccion-de-arte.md`).
+- Patrones de interacción: Tab Bar, Bottom sheet, Swipe Cards, Onboarding Carousel
+  y Floating Action Button (`references/patrones-interaccion.md`).
+- Cobertura móvil: tokens, movimiento y gestos, componentes, patrones de pantalla,
+  navegación, accesibilidad, rendimiento, datos y estado, i18n/RTL, plataforma,
+  notificaciones y permisos, seguridad y privacidad, testing, copy y fuentes.
+- Plantillas de código reales en `assets/`: `tokens.ts`, `haptics.ts`,
+  `tactile-pressable.tsx` y `ejemplo-pantalla.tsx`.
+- Scripts de validación: `validate-skill.mjs`, `check-links.mjs` y
+  `check-contrast.mjs` (con reporte generado en `references/contraste-medido.md`).
+- Cheatsheets: `ui-cheatsheet.md` y `performance-cheatsheet.md`.
+- Presets visuales: `tinta-minimal`, `papel-calido` y `nocturno-suave`.
+- CI de GitHub Actions para validar skill, enlaces y contraste.
+- README en español e inglés (`README.en.md`).
+
+### Corregido
+
+- Token `fieldBorder` (≥3:1) separado de `border` decorativo en tokens y presets.
+- Contraste de los tres presets medido con script y documentado.

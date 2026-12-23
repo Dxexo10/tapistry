@@ -1,0 +1,140 @@
+# Tokens de diseño móvil
+
+Los tokens son el contrato visual del proyecto. Si existen, úsalos; si no, define
+esta base mínima antes de construir y deriva todo desde tokens semánticos.
+
+## Espaciado y layout
+
+Grid de **4 pt**. Escala de referencia:
+
+| Token | Valor | Uso |
+| --- | --- | --- |
+| `space-1` | 4 | Separación interna mínima, icono-texto |
+| `space-2` | 8 | Entre controles relacionados |
+| `space-3` | 12 | Padding interno de campos/chips |
+| `space-4` | 16 | Padding de pantalla, separación estándar |
+| `space-5` | 20 | Margen lateral de pantalla (por defecto) |
+| `space-6` | 24 | Entre grupos |
+| `space-8` | 32 | Entre secciones |
+| `space-12` | 48 | Bloque hero / respiro grande |
+
+- Márgenes de pantalla: 16–20; consistente en todo el flujo.
+- Contenido legible: no estires líneas más allá del ancho natural del teléfono.
+- Safe areas: respeta notch/status bar arriba y home indicator (34 pt iOS) abajo;
+  ningún control ni texto bajo el indicador ni bajo la barra.
+
+## Tamaños táctiles
+
+| Token | Valor | Nota |
+| --- | --- | --- |
+| `touch-ios` | 44 pt | Mínimo de Apple HIG |
+| `touch-android` | 48 dp | Mínimo Material 3 |
+| `touch-min` | 24 CSS px | Mínimo absoluto WCAG 2.5.8; nunca como objetivo |
+| `hit-slop` | 4–12 | Ampliación invisible en iconos pequeños |
+| `target-gap` | 8 | Separación mínima entre targets adyacentes |
+
+- El área táctil real puede ser mayor que el visual (con `hitSlop`), pero el campo
+  visual y las etiquetas mantienen control sobre dónde se ve el toque.
+
+## Tipografía
+
+Usa la fuente del sistema (SF Pro en iOS, Roboto en Android) salvo marca definida.
+Escala base (ajustable al proyecto, pero fija, sin `clamp`):
+
+| Rol | Tamaño | Peso | Line-height | Uso |
+| --- | --- | --- | --- | --- |
+| `display` | 34 | 700 | 1.15 | Números o títulos de portada puntuales |
+| `title` | 28 | 700 | 1.2 | Título de pantalla |
+| `title-2` | 22 | 600 | 1.25 | Sección principal |
+| `headline` | 17 | 600 | 1.3 | Encabezado de grupo/card |
+| `body` | 16 | 400 | 1.45 | Texto base |
+| `body-sm` | 14 | 400 | 1.4 | Texto secundario |
+| `label` | 13 | 500 | 1.3 | Labels de campos, botones |
+| `caption` | 12 | 400 | 1.35 | Metadatos, pies, ayuda |
+
+- Cifras con `tabular-nums` para no bailar al cambiar.
+- Soporta Dynamic Type (`allowFontScaling`); prueba el tamaño máximo.
+- No reduzcas el tamaño para que quepa: recorta, divide o pagina.
+- Peso 500–600 para control; evita 700+ en párrafos.
+
+## Color y contraste
+
+Roles semánticos (los valores concretos salen del tema del proyecto):
+
+| Rol | Nota |
+| --- | --- |
+| `background` | Fondo de pantalla |
+| `surface` | Superficie de sheet, card, campo |
+| `ink` | Texto e icono principal |
+| `inkSecondary` | Texto de apoyo, metadatos |
+| `inkTertiary` | Placeholder, deshabilitado |
+| `border` | Filete decorativo/separador (no requiere 3:1) |
+| `fieldBorder` | Borde de campos y controles que deben distinguirse (≥3:1) |
+| `accent` | Único acento interactivo |
+| `accentInk` | Texto sobre `accent` |
+| `danger` / `success` / `warning` | Estados; nunca suplantan el acento |
+| `focus` | Anillo de foco visible (útil con teclado externo) |
+
+Reglas:
+
+- Tema claro por defecto; oscuro solo si el brief lo pide y derivado de los mismos
+  tokens semánticos; mide el contraste por separado.
+- `border` es filete decorativo; `fieldBorder` identifica campos y controles y debe
+  cumplir ≥3:1 contra su superficie y fondo. No los mezcles.
+- Contraste mínimo: **4.5:1** texto normal, **3:1** texto grande y elementos de UI.
+  Mide cada pareja con script, incluidos pressed, disabled, focus y errores.
+- Un solo acento, como máximo ~10 % de la pantalla.
+- Estado nunca solo por color: va con icono, texto o forma.
+- Superficies del sistema (selección, caret, scrollbar, barra de estado) desde la
+  paleta, no del default azul/gris.
+
+## Radios y elevación
+
+| Token | Valor | Uso |
+| --- | --- | --- |
+| `radius-sm` | 8 | Campos, chips |
+| `radius-md` | 12 | Cards, botones, sheets |
+| `radius-full` | 999 | Pill, avatar (no para todo) |
+
+- Elevación: `0` plano con borde 1 px, `1` sombra muy sutil, `2` sheet/modal.
+- **Nunca** borde y sombra a la vez como "ghost card"; elige uno.
+- Sombras discretas: opacidad baja, blur amplio, nunca como decoración.
+
+## Movimiento (tokens)
+
+| Token | Valor | Uso |
+| --- | --- | --- |
+| `press-in` | timing 90 ms, ease-out, escala 0.97 | Presionar cualquier control |
+| `press-out` | spring damping 18, stiffness 320, mass 0.7 | Soltar / cancelar |
+| `state-change` | timing 150 ms, ease-out | Cambios de estado, select, toast |
+| `transition` | timing 250–300 ms, ease-out | Transición de pantalla estándar |
+| `sheet` | spring damping 20, stiffness 260, mass 0.8 | Sheet arrastrable |
+| `stagger` | 30–50 ms por elemento | Entrada de lista corta, máximo 5–7 ítems |
+| `reduced-motion` | fade 120 ms o instantáneo | Reemplaza scale/parallax |
+
+- Todo movimiento usa solo `transform` y `opacity`.
+- Todo token de movimiento se acompaña de su variante reduced-motion en
+  `references/movimiento-y-gestos.md`.
+- Los valores son defaults; el proyecto puede sobrescribirlos. Nunca inventes
+  duraciones largas (>300 ms) en UI.
+
+## Ejemplo mínimo en tokens (adaptable)
+
+```ts
+export const tokens = {
+  color: {
+    background: '#F7F7F5', surface: '#FFFFFF', ink: '#111111', inkSecondary: '#6B6B6B',
+    border: '#E4E4E1', fieldBorder: '#767676', accent: '#1D4ED8', accentInk: '#FFFFFF',
+    danger: '#B42318', success: '#1F7A3E', warning: '#9A6700',
+  },
+  space: { 1: 4, 2: 8, 3: 12, 4: 16, 5: 20, 6: 24, 8: 32, 12: 48 },
+  radius: { sm: 8, md: 12, full: 999 },
+  touch: { min: 44, android: 48 },
+  motion: {
+    pressIn: { duration: 90 },
+    pressOut: { damping: 18, stiffness: 320, mass: 0.7 },
+    state: { duration: 150 },
+    screen: { duration: 280 },
+  },
+} as const;
+```
