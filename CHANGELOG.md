@@ -7,10 +7,20 @@ Versión del plugin y de la skill: `1.0.1`.
 
 ### Añadido
 
-- Nuevas referencias: `tema-y-sistema.md`, `teclado-y-formularios.md`,
+- Nuevas referencias P1: `tema-y-sistema.md`, `teclado-y-formularios.md`,
   `formularios.md`, `enrutado-deep-links.md`, `auth-y-sesion.md`,
   `ciclo-de-vida.md`, `listas-y-colecciones.md`, `overlays.md`,
   `permisos-y-capacidades.md` y `media-y-archivos.md`.
+- Nuevas referencias P2: `graficos.md`, `build-y-release.md`,
+  `analytics-y-observabilidad.md`, `mapas-y-ubicacion.md`,
+  `widgets-y-extensiones.md` y `qa-y-compatibilidad.md` (matriz QA de dispositivos
+  y compatibilidad Expo/RN/Reanimated/Gesture Handler/FlashList).
+- Ampliaciones P2: `i18n-rtl.md` (implementación con expo-localization/librería de
+  catálogo, plurales/género, idioma por app, assets/notificaciones localizados, QA
+  de pseudolocalización) y `seguridad-privacidad.md` (Keychain/Keystore y backups,
+  ATS/network config, certificate pinning con rotación, App Attest/Play Integrity,
+  FLAG_SECURE/app switcher, WebView hardening, Privacy Manifest/Data Safety/ATT,
+  consentimiento y borrado).
 - Plantilla `assets/theme-provider.tsx` con preferencia `system|light|dark`
   persistida, tokens claro/oscuro y cambio en caliente.
 - Ampliaciones: `notificaciones-y-permisos.md` (canales Android, categorías iOS,

@@ -43,7 +43,7 @@ combine with a preset: `home-papel`, `review-nocturno`, `sheet-tinta`.
 | Path | Content |
 | --- | --- |
 | `skills/tapistry/SKILL.md` | Work protocol, screen blueprint and Definition of Done |
-| `skills/tapistry/references/` | Art direction, visual fundamentals, tokens, theme & system UI, touch, motion, components, screen & interaction patterns, forms, keyboard, lists & collections, overlays, navigation, routing & deep links, auth & session, app lifecycle, accessibility, performance, data, i18n/RTL, platform, notifications & permissions, permissions & capabilities, media & files, security, testing, copy, sources, glossary, measured contrast and a minimal example |
+| `skills/tapistry/references/` | Art direction, visual fundamentals, tokens, theme & system UI, touch, motion, components, screen & interaction patterns, charts, forms, keyboard, lists & collections, overlays, navigation, routing & deep links, auth & session, app lifecycle, accessibility, performance, data, analytics & observability, i18n/RTL, platform, notifications & permissions, permissions & capabilities, media & files, maps & location, widgets & extensions, security, QA & compatibility, build & release, testing, copy, sources, glossary, measured contrast and a minimal example |
 | `skills/tapistry/presets/` | Optional visual presets (`tinta-minimal`, `papel-calido`, `nocturno-suave`) |
 | `skills/tapistry/assets/` | Copyable TypeScript templates: `tokens.ts`, `haptics.ts`, `tactile-pressable.tsx`, `theme-provider.tsx`, `ejemplo-pantalla.tsx` |
 | `skills/tapistry/scripts/` | Validation scripts: skill, links and WCAG contrast |

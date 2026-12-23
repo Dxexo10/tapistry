@@ -37,6 +37,51 @@ como parche final.
   fijas, sin truncación sin alternativa; verifica con la longitud máxima.
 - Dynamic Type y longitudes largas se prueban juntos.
 
+## Implementación
+
+- Detecta el locale del dispositivo con `expo-localization`/APIs nativas y decide
+  si la app sigue al sistema o tiene idioma propio en ajustes; guarda la preferencia
+  en storage cosmético y permite `system` como opción.
+- Usa una librería de catálogo (i18next, Lingui, FormattedMessage del proyecto) con
+  claves namespaced (`profile.title`, `errors.network`) y fallback base explícito;
+  nunca concatenes traducciones ni dejes strings en componentes.
+- Idioma por app: soporta el ajuste de idioma de iOS/Android si el proyecto lo
+  permite; en Android 13+ `LocalManager`/locales por app puede requerir config.
+- Cambio de idioma en caliente: re-renderiza textos/formateadores sin reiniciar.
+  **RTL** puede requerir `I18nManager.forceRTL(true/false)` y recarga de la app;
+  explica el reinicio si es inevitable (no un flash misterioso).
+- Carga lazy de catálogos si son grandes; precarga el idioma activo en el arranque;
+  evita missing keys silenciosas (log en dev, fallback visible en QA).
+- Formatos nativos con `Intl` en Hermes: verifica soporte de tu versión para
+  locales; si falta, usa polyfill/formateadores del proyecto. No escribas tu propio
+  formateador de moneda/fecha local.
+- Plurales y género con ICU MessageFormat/`Intl.PluralRules`/`i18next`: incluye
+  categorías (`zero`, `one`, `many`, `other`) y género cuando aplique; evita
+  "1 elementos" y frases partidas por variables.
+- Orden de palabras: no asumas `"{user} creó {n} proyectos"` en todos los idiomas;
+  usa mensajes completos con placeholders posicionables.
+- Fechas relativas ("hace 2 h", "mañana") con utilidades del proyecto y timezone
+  correcta; calendarios/era no gregorianos solo si el dominio lo pide.
+- Nombres y assets localizados: nombre de app y strings de permisos en
+  `InfoPlist.strings`/`strings.xml`; notificaciones push con texto en el idioma del
+  destinatario (o preferencia del usuario); variantes de imágenes/ilustraciones
+  cuando el reflejo o el contenido cultural lo requiera.
+- Fuentes: si usas custom font, incluye cobertura CJK/acentos/lenguajes soportados
+  y fallback del sistema; verifica pesos y Dynamic Type por idioma.
+- Copy de errores de red/servidor localizados: mapea códigos a mensajes del
+  catálogo, no muestres el mensaje crudo del servidor.
+
+## QA de internacionalización
+
+- Pseudolocalización (textos expandidos con marca) para detectar layouts frágiles
+  sin traducir todo; úsala antes de release.
+- Matriz mínima: locale base (es), idioma largo (de/fr), CJK si aplica, RTL (ar/he)
+  y locale con decimales/separadores distintos; combina con texto grande y tema
+  oscuro.
+- Prueba con catálogo incompleto/fallo de carga (claves faltantes no rompen).
+- Revisa capturas/notificaciones/permisos/tiendas en idiomas soportados; no
+  prometas idioma que no está traducido.
+
 ## Entrada y datos
 
 - `keyboardType`, `inputMode` y `autoComplete`/`textContentType` correctos para
@@ -56,3 +101,9 @@ como parche final.
 - [ ] Textos largos + Dynamic Type máximo sin cortes ni solapes.
 - [ ] Placeholders y plurales correctos; no queda copy hardcodeado.
 - [ ] Deep links/rutas no dependen de textos localizados (identificadores estables).
+- [ ] `expo-localization`/librería de catálogo con fallback y cambio de idioma
+      probado; RTL con su política de reinicio documentada si aplica.
+- [ ] Plurales/género con ICU/`Intl.PluralRules`; fechas/monedas/timezone correctas
+      en locales distintos.
+- [ ] Nombre de app, permisos y notificaciones localizados; fuentes con cobertura.
+- [ ] Pseudolocalización y catálogo incompleto probados sin romper layout.
