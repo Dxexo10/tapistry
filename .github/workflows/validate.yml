@@ -18,3 +18,8 @@ jobs:
         run: node skills/tapistry/scripts/check-links.mjs
       - name: Comprobar contraste
         run: node skills/tapistry/scripts/check-contrast.mjs
+      - name: Comprobar sintaxis de la demo
+        run: |
+          node --check example/app.js
+          node --check example/server.mjs
+          node --check example/smoke-test.js

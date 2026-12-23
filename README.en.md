@@ -1,13 +1,39 @@
 # Tapistry
 
-*by Dxexo10*
+![validate](https://github.com/Dxexo10/tapistry/actions/workflows/validate.yml/badge.svg)
+
+*by Dxexo10 · v1.0.0*
 
 Skill for AI agents that guides the design and build of **serious, minimalist,
 tactilely satisfying** mobile interfaces: immediate press feedback, deliberate
-haptics, gestures, restrained motion, navigation, accessibility, performance and
-testing.
+haptics, gestures, restrained motion, non-generic art direction, navigation,
+accessibility, performance and testing.
 
 > Documentación completa en español: [README.md](README.md).
+
+## Visual demo
+
+Self-contained web prototype (no dependencies) applying Tapistry's tokens, touch
+contract and patterns. Run it and open `http://127.0.0.1:4173/`:
+
+```bash
+node example/server.mjs
+```
+
+<p align="center">
+  <img src="docs/screenshots/home-tinta.png" alt="Today screen, tinta-minimal preset" width="210" />
+  <img src="docs/screenshots/onboarding.png" alt="Onboarding Carousel" width="210" />
+  <img src="docs/screenshots/swipe-cards.png" alt="Swipe Cards" width="210" />
+  <img src="docs/screenshots/bottom-sheet.png" alt="Bottom sheet" width="210" />
+</p>
+<p align="center">
+  <img src="docs/screenshots/ajustes.png" alt="Settings" width="210" />
+  <img src="docs/screenshots/home-papel.png" alt="papel-calido preset" width="210" />
+  <img src="docs/screenshots/home-nocturno.png" alt="nocturno-suave preset" width="210" />
+</p>
+
+Direct views: `?view=home`, `review`, `settings`, `onboarding` or `sheet`;
+combine with a preset: `home-papel`, `review-nocturno`, `sheet-tinta`.
 
 ## What's included
 
@@ -18,6 +44,8 @@ testing.
 | `skills/tapistry/presets/` | Optional visual presets (`tinta-minimal`, `papel-calido`, `nocturno-suave`) |
 | `skills/tapistry/assets/` | Copyable TypeScript templates: `tokens.ts`, `haptics.ts`, `tactile-pressable.tsx`, `ejemplo-pantalla.tsx` |
 | `skills/tapistry/scripts/` | Validation scripts: skill, links and WCAG contrast |
+| `example/` | Runnable visual demo + Playwright CLI smoke test |
+| `docs/screenshots/` | Demo screenshots in all three presets |
 | `ui-cheatsheet.md` / `performance-cheatsheet.md` | Quick reference cheatsheets |
 
 ## When to use it
@@ -57,6 +85,7 @@ node skills/tapistry/scripts/validate-skill.mjs
 node skills/tapistry/scripts/check-links.mjs
 node skills/tapistry/scripts/check-contrast.mjs
 node skills/tapistry/scripts/check-contrast.mjs --write   # regenerates measured contrast report
+node --check example/app.js && node --check example/server.mjs
 ```
 
 ## License

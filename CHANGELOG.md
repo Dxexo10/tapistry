@@ -28,8 +28,11 @@ Primera versión completa de Tapistry.
   `check-contrast.mjs` (con reporte generado en `references/contraste-medido.md`).
 - Cheatsheets: `ui-cheatsheet.md` y `performance-cheatsheet.md`.
 - Presets visuales: `tinta-minimal`, `papel-calido` y `nocturno-suave`.
-- CI de GitHub Actions para validar skill, enlaces y contraste.
-- README en español e inglés (`README.en.md`).
+- Demo visual autocontenida en `example/` (HTML/CSS/JS sin dependencias), con
+  `smoke-test.js` de Playwright y capturas en `docs/screenshots/` para los tres
+  presets.
+- CI de GitHub Actions para validar skill, enlaces, contraste y sintaxis de la demo.
+- README en español e inglés (`README.en.md`), con demo, capturas y quick start.
 
 ### Corregido
 

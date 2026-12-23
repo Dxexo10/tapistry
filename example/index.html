@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="es" data-preset="tinta">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#F7F7F5" />
+    <title>Tapistry — demo</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231D4ED8'/%3E%3Cpath d='M9 21l4-4 3 3 7-8' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app" id="app" data-screen="home">
+      <div class="statusbar" aria-hidden="true">
+        <span>9:41</span>
+        <svg width="46" height="14" viewBox="0 0 46 14" fill="none">
+          <rect x="0" y="8" width="3" height="6" rx="1" fill="currentColor" />
+          <rect x="5" y="6" width="3" height="8" rx="1" fill="currentColor" />
+          <rect x="10" y="3" width="3" height="11" rx="1" fill="currentColor" />
+          <rect x="15" y="0" width="3" height="14" rx="1" fill="currentColor" />
+          <path d="M26 10.5c1.6-1.6 4.4-1.6 6 0l1.4-1.5a6.3 6.3 0 0 0-8.8 0L26 10.5Z" fill="currentColor" />
+          <circle cx="29" cy="12.5" r="1.5" fill="currentColor" />
+          <rect x="36" y="2" width="8" height="10" rx="2.5" stroke="currentColor" stroke-width="1.4" />
+          <rect x="38" y="4" width="4.5" height="6" rx="1" fill="currentColor" />
+        </svg>
+      </div>
+
+      <p class="sr-only" id="live-region" aria-live="polite"></p>
+
+      <section class="screen" id="screen-home" aria-labelledby="home-title">
+        <div class="screen-scroll">
+          <header class="home-header">
+            <p class="eyebrow" id="today-label">MAR, 22 DIC</p>
+            <div class="home-title-row">
+              <h1 id="home-title">Hoy</h1>
+              <p class="home-metric" aria-live="polite">
+                <span class="metric-number" id="pending-count">0</span>
+                <span class="metric-label">pendientes</span>
+              </p>
+            </div>
+          </header>
+
+          <ul class="task-list" id="task-list" aria-label="Tareas de hoy"></ul>
+
+          <div class="list-empty" id="home-empty" hidden>
+            <p class="empty-title">No hay tareas</p>
+            <p class="empty-body">Crea la primera con el botón +.</p>
+          </div>
+        </div>
+
+        <button class="fab tactile" id="fab-add" type="button" aria-label="Agregar tarea">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+        </button>
+      </section>
+
+      <section class="screen" id="screen-review" aria-labelledby="review-title" hidden>
+        <div class="screen-scroll review-scroll">
+          <header class="page-header">
+            <p class="eyebrow">REVISAR</p>
+            <div class="page-title-row">
+              <h1 id="review-title">Decisiones</h1>
+              <p class="count" id="card-counter">1 de 5</p>
+            </div>
+          </header>
+
+          <div class="deck" id="deck" aria-live="polite"></div>
+
+          <div class="deck-actions" id="deck-actions">
+            <button class="round-btn tactile" id="btn-reject" type="button" aria-label="Descartar">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            </button>
+            <button class="round-btn round-btn--accept tactile" id="btn-accept" type="button" aria-label="Conservar">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12.5l4.2 4.2L19 7" />
+              </svg>
+            </button>
+          </div>
+
+          <button class="text-btn tactile" id="btn-undo" type="button" hidden>Deshacer</button>
+
+          <div class="deck-empty" id="deck-empty" hidden>
+            <p class="empty-title">Todo revisado</p>
+            <p class="empty-body">No quedan decisiones pendientes.</p>
+            <button class="btn-primary tactile" id="btn-review-reset" type="button">Reiniciar</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="screen-settings" aria-labelledby="settings-title" hidden>
+        <div class="screen-scroll settings-scroll">
+          <header class="page-header">
+            <p class="eyebrow">TAPISTRY</p>
+            <h1 id="settings-title">Ajustes</h1>
+          </header>
+
+          <section class="group" aria-labelledby="group-apariencia">
+            <h2 class="group-label" id="group-apariencia">Apariencia</h2>
+            <div class="group-body group-body--pad">
+              <div class="segmented" role="group" aria-label="Preset visual">
+                <button class="seg tactile" type="button" data-preset-btn="tinta" aria-pressed="true">Tinta</button>
+                <button class="seg tactile" type="button" data-preset-btn="papel" aria-pressed="false">Papel</button>
+                <button class="seg tactile" type="button" data-preset-btn="nocturno" aria-pressed="false">Nocturno</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="group" aria-labelledby="group-interaccion">
+            <h2 class="group-label" id="group-interaccion">Interacción</h2>
+            <div class="group-body">
+              <div class="row">
+                <div>
+                  <p class="row-title">Vibración al tocar</p>
+                  <p class="row-sub">Haptics en acciones clave</p>
+                </div>
+                <button class="switch tactile" type="button" role="switch" aria-checked="true" aria-label="Vibración al tocar" id="switch-haptics">
+                  <span></span>
+                </button>
+              </div>
+              <div class="row">
+                <div>
+                  <p class="row-title">Reducir movimiento</p>
+                  <p class="row-sub">Desactiva escala y rotación</p>
+                </div>
+                <button class="switch tactile" type="button" role="switch" aria-checked="false" aria-label="Reducir movimiento" id="switch-motion">
+                  <span></span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <section class="group" aria-labelledby="group-sesion">
+            <h2 class="group-label" id="group-sesion">Sesión</h2>
+            <div class="group-body">
+              <button class="row row-button tactile" type="button" id="btn-onboarding">
+                <span class="row-title">Ver introducción</span>
+                <span class="chevron" aria-hidden="true">
+                  <svg class="icon icon--sm" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg>
+                </span>
+              </button>
+              <button class="row row-button tactile danger" type="button" id="btn-reset">
+                <span class="row-title">Borrar todas las tareas</span>
+              </button>
+            </div>
+          </section>
+
+          <p class="version">Tapistry demo · v1.0.0</p>
+        </div>
+      </section>
+
+      <section class="screen onboarding" id="screen-onboarding" aria-label="Introducción" hidden>
+        <header class="onboarding-top">
+          <span class="eyebrow">TAPISTRY</span>
+          <button class="text-btn tactile" id="btn-skip" type="button">Saltar</button>
+        </header>
+        <div class="onboarding-track">
+          <div class="track-inner" id="onboarding-inner"></div>
+        </div>
+        <footer class="onboarding-footer">
+          <div class="dots" id="onboarding-dots" aria-hidden="true"></div>
+          <button class="btn-primary tactile" id="btn-onboarding-next" type="button">Siguiente</button>
+        </footer>
+      </section>
+
+      <nav class="tabbar" id="tabbar" aria-label="Navegación principal" role="tablist">
+        <button class="tab tactile" type="button" data-tab="home" role="tab" aria-selected="true" aria-label="Hoy">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 11.5L12 5l8 6.5V20a1 1 0 0 1-1 1h-4.5v-5.5h-5V21H5a1 1 0 0 1-1-1z" />
+          </svg>
+          <span>Hoy</span>
+        </button>
+        <button class="tab tactile" type="button" data-tab="review" role="tab" aria-selected="false" aria-label="Revisar">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="4" y="6" width="11" height="14" rx="2" />
+            <path d="M8 3h9a2 2 0 0 1 2 2v11" />
+          </svg>
+          <span>Revisar</span>
+        </button>
+        <button class="tab tactile" type="button" data-tab="settings" role="tab" aria-selected="false" aria-label="Ajustes">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7h9M18 7h2M4 12h2M10 12h10M4 17h8M16 17h4" />
+            <circle cx="15" cy="7" r="2" />
+            <circle cx="8" cy="12" r="2" />
+            <circle cx="14" cy="17" r="2" />
+          </svg>
+          <span>Ajustes</span>
+        </button>
+      </nav>
+
+      <div class="scrim" id="sheet-scrim"></div>
+
+      <section class="sheet" id="sheet-add" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <header class="sheet-header">
+          <h2 id="sheet-title">Nueva tarea</h2>
+          <button class="icon-btn tactile" id="sheet-close" type="button" aria-label="Cerrar">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        </header>
+        <form class="sheet-form" id="task-form">
+          <label class="field-label" for="task-title">Título</label>
+          <input class="field" id="task-title" name="title" type="text" placeholder="¿Qué necesitas hacer?" autocomplete="off" />
+          <div class="chip-row" role="group" aria-label="Cuándo">
+            <button class="chip tactile" type="button" data-when="Hoy" aria-pressed="true">Hoy</button>
+            <button class="chip tactile" type="button" data-when="Mañana" aria-pressed="false">Mañana</button>
+            <button class="chip tactile" type="button" data-when="Próxima semana" aria-pressed="false">Próxima semana</button>
+          </div>
+          <button class="btn-primary tactile" type="submit">Agregar tarea</button>
+        </form>
+      </section>
+    </div>
+    <script src="./app.js"></script>
+  </body>
+</html>

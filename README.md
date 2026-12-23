@@ -1,5 +1,7 @@
 # Tapistry
 
+![validate](https://github.com/Dxexo10/tapistry/actions/workflows/validate.yml/badge.svg)
+
 *by Dxexo10 · v1.0.0*
 
 Skill para agentes de IA que guía el diseño y la construcción de interfaces
@@ -8,6 +10,32 @@ al presionar, haptics con criterio, gestos, movimiento contenido, dirección de
 arte no genérica, navegación, accesibilidad, rendimiento y testing.
 
 > English version: [README.en.md](README.en.md) · Cambios: [CHANGELOG.md](CHANGELOG.md)
+
+## Demo visual
+
+Prototipo web autocontenido (sin dependencias) que aplica los tokens, el contrato
+táctil y los patrones de Tapistry. Sirve para ver el sistema y como base de las
+capturas del README.
+
+```bash
+node example/server.mjs
+# http://127.0.0.1:4173/
+```
+
+<p align="center">
+  <img src="docs/screenshots/home-tinta.png" alt="Pantalla Hoy con preset tinta-minimal" width="210" />
+  <img src="docs/screenshots/onboarding.png" alt="Onboarding Carousel" width="210" />
+  <img src="docs/screenshots/swipe-cards.png" alt="Swipe Cards" width="210" />
+  <img src="docs/screenshots/bottom-sheet.png" alt="Bottom sheet Nueva tarea" width="210" />
+</p>
+<p align="center">
+  <img src="docs/screenshots/ajustes.png" alt="Ajustes con presets y switches" width="210" />
+  <img src="docs/screenshots/home-papel.png" alt="Preset papel-calido" width="210" />
+  <img src="docs/screenshots/home-nocturno.png" alt="Preset nocturno-suave" width="210" />
+</p>
+
+Vistas directas: `?view=home`, `review`, `settings`, `onboarding` o `sheet`;
+combínalas con un preset: `home-papel`, `review-nocturno`, `sheet-tinta`.
 
 ## Qué incluye
 
@@ -18,6 +46,8 @@ arte no genérica, navegación, accesibilidad, rendimiento y testing.
 | `skills/tapistry/presets/` | Presets visuales opcionales (`tinta-minimal`, `papel-calido`, `nocturno-suave`) |
 | `skills/tapistry/assets/` | Plantillas TypeScript copiables: `tokens.ts`, `haptics.ts`, `tactile-pressable.tsx` y `ejemplo-pantalla.tsx` |
 | `skills/tapistry/scripts/` | Validación de skill, enlaces y contraste WCAG |
+| `example/` | Demo visual ejecutable + smoke test con Playwright CLI |
+| `docs/screenshots/` | Capturas de la demo en los tres presets |
 | `ui-cheatsheet.md` | Cheatsheet de UI, tacto, haptics, fundamentos y patrones |
 | `performance-cheatsheet.md` | Cheatsheet de rendimiento móvil |
 
@@ -52,6 +82,16 @@ Handler, FlashList, expo-haptics, RNTL, Maestro/Detox). Los conceptos de tacto,
 tokens, accesibilidad y patrones aplican a cualquier plataforma móvil; ver
 "Alcance y stack" en `SKILL.md`.
 
+## Quick start
+
+1. Lee `skills/tapistry/SKILL.md` y el `PRODUCT.md`/tokens del proyecto.
+2. Copia `skills/tapistry/assets/` (o usa tus tokens en `tokens.ts`).
+3. Elige un preset en `skills/tapistry/presets/` solo si el proyecto no tiene
+   identidad propia.
+4. Construye la pantalla siguiendo `references/patrones-de-pantalla.md` y el
+   contrato de `references/tacto.md`.
+5. Verifica con `scripts/` y el checklist de `SKILL.md`.
+
 ## Validación local
 
 ```bash
@@ -59,10 +99,20 @@ node skills/tapistry/scripts/validate-skill.mjs
 node skills/tapistry/scripts/check-links.mjs
 node skills/tapistry/scripts/check-contrast.mjs
 node skills/tapistry/scripts/check-contrast.mjs --write   # regenera el reporte medido
+node --check example/app.js && node --check example/server.mjs
 ```
 
-Los scripts no necesitan dependencias: solo Node 20+. El CI los ejecuta en cada
-push y pull request.
+Smoke test de la demo (opcional, requiere `playwright-cli`):
+
+```bash
+node example/server.mjs
+# en otra terminal:
+playwright-cli open --browser=msedge http://127.0.0.1:4173/
+playwright-cli run-code --filename=example/smoke-test.js
+```
+
+Los scripts de validación no necesitan dependencias: solo Node 20+. El CI los
+ejecuta en cada push y pull request.
 
 ## Presets visuales
 
