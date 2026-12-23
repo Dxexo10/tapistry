@@ -28,7 +28,11 @@ documentación en español para evitar ambigüedad y mantener consistencia).
 | **Onboarding Carousel** | Carrusel breve de orientación en el primer uso |
 | **Floating Action Button (FAB)** | Botón flotante de una única acción primaria |
 | **Snackbar** | Aviso breve inferior con acción opcional (p. ej. Deshacer) |
+| **Toast** | Sinónimo de Snackbar; aviso no bloqueante y auto-dismiss |
 | **Dialog** | Confirmación crítica; no es un contenedor de formularios |
+| **Badge** | Etiqueta breve de estado o categoría, con texto además del color |
+| **Tooltip** | Ayuda contextual breve; nunca para acciones ni datos críticos |
+| **Skeleton** | Placeholder con la forma del contenido final durante la carga |
 | **List item** | Fila de lista con altura mínima y separador |
 
 ## Tacto y movimiento

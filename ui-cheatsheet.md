@@ -82,6 +82,17 @@ Un haptic por intención. El haptic nunca es el único feedback.
 - **FAB:** uno por pantalla, 56 dp, acción primaria, haptic `medium`;
   `accessibilityLabel` con la acción concreta.
 
+## Componentes con regla
+
+- **Badge:** estado o categoría con texto; nunca solo color; contador máx. "99+".
+- **Tooltip:** ayuda contextual breve y no crítica, tap o press largo; uno a la
+  vez; si es largo o tiene acción usa Sheet/Dialog.
+- **Skeleton:** reproduce el layout real; pulso 1.5 s o estático con reduced motion.
+- **Snackbar / Toast:** uno a la vez, sobre safe area inferior, auto-dismiss ~4 s
+  (errores persistentes hasta descartar), anunciado al lector, acción opcional.
+- **Modal:** Sheet para tareas cortas; Dialog solo confirmación crítica; nunca como
+  primera opción para un formulario.
+
 ## Bans
 
 - Gradiente de texto, glass/blur decorativo, tarjetas anidadas.

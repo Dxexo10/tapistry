@@ -39,6 +39,7 @@ app/**               router, providers, layout
 | `ListItem` | 56 pt mínimo, leading/trailing, filete |
 | `Divider` | Filete de 1 px; no caja |
 | `Badge` | Estado textual, no solo color |
+| `Tooltip` | Ayuda contextual breve; no para acciones ni datos críticos |
 | `Skeleton` | Coincide con el layout final; reduced motion |
 | `Sheet` | Detents, handle, drag, safe area |
 | `Dialog` | Solo confirmación crítica |
@@ -113,6 +114,30 @@ app/**               router, providers, layout
 - Título, breve explicación, acción cancelar y acción destructiva.
 - Acción destructiva con `warning` haptic y, si posible, alternativa de undo.
 
+**Badge**
+
+- Comunica estado o categoría con texto visible; nunca solo color o forma.
+- Contraste AA en su texto; si es contador, máx. 2 dígitos o "99+".
+- No sustituye un título ni decora cada fila; úsalo donde distingue estado real.
+- `accessibilityLabel` que incluya el estado ("3 sin leer", "Activo").
+
+**Tooltip**
+
+- Solo para ayuda contextual breve y no crítica (icono sin label visible, ayuda
+  de un control); nunca para acciones, errores ni información que haga falta sí o sí.
+- Aparece tras press largo o tap en el icono de ayuda (no en hover, que no existe
+  en táctil); se descarta al tocar fuera o tras ~4 s.
+- Un Tooltip visible a la vez; ancla cerca del control sin tapar el contenido
+  que explica; respeta RTL y safe area.
+- En móvil, si es texto de 2+ frases o tiene acción, usa Sheet/Dialog en su lugar.
+- Anuncia el contenido al lector y mantén siempre `accessibilityLabel` en el
+  control que lo dispara.
+
+**Skeleton**
+
+- Reproduce el layout real (tamaño y ritmo), no un bloque genérico.
+- Pulso suave 1.5 s o estático si reduced motion; no spinners centrados.
+
 **Snackbar / Toast**
 
 - Uno a la vez; aparece sobre la safe area inferior; auto-dismiss ~4 s (errores
@@ -128,11 +153,6 @@ app/**               router, providers, layout
 - `selection` haptic al cambiar de tab; no en el tap de re-selección.
 - Safe area inferior; no flota sobre contenido sin insets.
 - Mantiene estado y scroll de cada tab.
-
-**Skeleton**
-
-- Reproduce el layout real (tamaño y ritmo), no un bloque genérico.
-- Pulso suave 1.5 s o estático si reduced motion; no spinners centrados.
 
 **Header**
 
