@@ -31,12 +31,18 @@ app/**               router, providers, layout
 | `TactilePressable` | Base con press feedback + haptic (ver `tacto.md`) |
 | `Button` | Variantes: primary, secondary, ghost, destructive |
 | `IconButton` | 44/48 de área; `hitSlop` si el glifo es menor |
+| `Avatar` | Iniciales o imagen; mismo tamaño en lista y detalle |
+| `Progress` | Determinado si se conoce el avance; indeterminado si no |
 | `FAB` | Acción primaria única; reglas en [`patrones-interaccion.md`](patrones-interaccion.md) |
 | `TextField` / `TextArea` | Label visible, error, ayuda, estados |
+| `SearchBar` | Foco, limpiar, cancelar y debounce |
+| `DatePicker` / `TimePicker` | Nativo o sheet coherente; nunca texto libre sin formato |
 | `Select` / `Picker` | Sheet nativo o lista con búsqueda |
 | `Switch` / `Checkbox` / `Radio` | Estado + label + haptic de toggle |
 | `SegmentedControl` / `Chip` | Selección con `selection` haptic |
 | `ListItem` | 56 pt mínimo, leading/trailing, filete |
+| `EmptyState` | Qué está vacío + por qué + acción concreta |
+| `ErrorState` | Qué falló + reintentar; sin datos falsos |
 | `Divider` | Filete de 1 px; no caja |
 | `Badge` | Estado textual, no solo color |
 | `Tooltip` | Ayuda contextual breve; no para acciones ni datos críticos |
@@ -153,6 +159,56 @@ app/**               router, providers, layout
 - `selection` haptic al cambiar de tab; no en el tap de re-selección.
 - Safe area inferior; no flota sobre contenido sin insets.
 - Mantiene estado y scroll de cada tab.
+
+**Text**
+
+- Escala tipográfica fija de `tokens.md`; un componente `Text` con variantes
+  (`display`, `title`, `headline`, `body`, `bodySm`, `label`, `caption`) y tono
+  (`ink`, `inkSecondary`, `danger`).
+- Cifras con `tabular-nums`; `allowFontScaling` activo; sin alturas fijas que
+  corten texto grande.
+- No uses `Text` decorativo sin intención: el énfasis máximo es 3 niveles por
+  pantalla.
+
+**EmptyState / ErrorState**
+
+- `EmptyState`: qué está vacío, por qué/para qué sirve y una acción concreta; no
+  "Sin datos" desnudo. Distingue "sin datos" de "sin resultados" (con limpiar
+  filtros/búsqueda).
+- `ErrorState`: qué falló y cómo recuperar + botón "Reintentar"; conserva lo que el
+  usuario ya había escrito/cargado; nunca rellenes con datos falsos.
+- Ilustración/icono opcional y sobrio; no compitas con la acción; el estado debe
+  ser accesible con `accessibilityRole="text"`/header y anunciarse si es dinámico.
+- Skeleton durante la carga inicial; el estado vacío no es un spinner eterno.
+
+**SearchBar**
+
+- Foco por tap con teclado correcto (`inputMode="search"`, `returnKeyType="search"`);
+  icono de lupa decorativo y botón limpiar con label.
+- Debounce (250–350 ms) y cancelación de peticiones obsoletas; no busques cada tecla.
+- "Cancelar" cuando hay foco/consulta; limpiar y devolver foco con coherencia.
+- `keyboardDismissMode` y `keyboardShouldPersistTaps="handled"` en la lista de
+  resultados; estado de búsqueda en curso y sin resultados accionable.
+
+**DatePicker / TimePicker**
+
+- Preferencia por picker nativo (iOS wheel/calendario, Android date/time) o sheet
+  consistente con el sistema; no campo de texto libre sin formato.
+- Muestra el formato local y zona horaria cuando importe; valida fecha mínima/máxima
+  y rango.
+- Cambio con haptic `selection`/`light` y estado accesible; no cierres sin confirmar
+  si el flujo lo requiere ("Aplicar"/"Listo").
+- En formularios, permite borrar/limpiar si el campo es opcional y sé claro con
+  "Hoy"/"Ahora".
+
+**Avatar / Progress**
+
+- `Avatar`: iniciales o imagen con fallback; mismo tamaño en lista/detalle; alt
+  descriptivo si es info, decorativo si es adorno.
+- `Progress`: determinado solo si se conoce el avance; indeterminado con label
+  accesible ("Cargando datos"); no uses spinner centrado sin texto si bloquea la
+  pantalla.
+- No infles barras de progreso falsas ni animaciones de carga decorativas.
 
 **Header**
 

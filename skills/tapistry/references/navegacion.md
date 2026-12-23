@@ -64,17 +64,20 @@ app/
 - Top: header/status bar; evita solapamientos con contenido sticky.
 - Teclado: `KeyboardAvoidingView` (iOS `padding`, Android `height`/ajuste nativo) o
   `automaticallyAdjustKeyboardInsets` en ScrollView; el campo activo nunca debe
-  quedar tapado por el teclado.
+  quedar tapado por el teclado. Matriz completa y foco de campos en
+  [`teclado-y-formularios.md`](teclado-y-formularios.md).
 - En Android edge-to-edge (API 35+): configura `edgeToEdgeEnabled` y consume insets
   en las barras; no pintes contenido bajo la barra de navegación sin padding.
 
 ## Back y salida
 
 - **iOS:** swipe desde el borde izquierdo y botón back; no interceptes salvo
-  protección de cambios sin guardar (confirmación).
+  protección de cambios sin guardar (confirmación) con `usePreventRemove`/guard.
 - **Android:** botón/gesto back y predictive back; `BackHandler` solo para
   confirmaciones o limpieza real; nunca para bloquear la salida sin motivo.
 - Al volver, conserva scroll y filtros; no recargues si los datos siguen frescos.
+- El detalle de guards, back stack y restauración está en
+  [`enrutado-deep-links.md`](enrutado-deep-links.md).
 
 ## Deep links
 
@@ -84,6 +87,8 @@ app/
 - Si el link abre una pantalla profunda, construye un back stack coherente (p. ej.
   tab → lista → detalle) para que back no cierre la app de golpe.
 - Prueba en iOS/Android con deep link completo; documenta el esquema en el proyecto.
+- Configuración de `scheme`, universal links/App Links, cold start, guards y
+  validación de params: [`enrutado-deep-links.md`](enrutado-deep-links.md).
 
 ## Accesibilidad de navegación
 

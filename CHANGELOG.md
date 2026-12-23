@@ -5,6 +5,27 @@ Versión del plugin y de la skill: `1.0.1`.
 
 ## [Unreleased]
 
+### Añadido
+
+- Nuevas referencias: `tema-y-sistema.md`, `teclado-y-formularios.md`,
+  `formularios.md`, `enrutado-deep-links.md`, `auth-y-sesion.md`,
+  `ciclo-de-vida.md`, `listas-y-colecciones.md`, `overlays.md`,
+  `permisos-y-capacidades.md` y `media-y-archivos.md`.
+- Plantilla `assets/theme-provider.tsx` con preferencia `system|light|dark`
+  persistida, tokens claro/oscuro y cambio en caliente.
+- Ampliaciones: `notificaciones-y-permisos.md` (canales Android, categorías iOS,
+  token lifecycle, foreground/cold start, badges, quiet hours, EAS),
+  `accesibilidad.md` (acciones accesibles, foco programático, live regions,
+  preferencias del sistema, media/gráficos, herramientas), `testing.md` (setup
+  Jest, mocks, navegación/deep links/permisos/offline, E2E en repo y CI),
+  `rendimiento.md` (build/release, Hermes, EAS Update, fugas, FlashList v2, React
+  Compiler) y `componentes.md` (Text, EmptyState, ErrorState, SearchBar,
+  DatePicker, Avatar, Progress).
+- `navegacion.md` enlaza enrutado/deep links y teclado; `SKILL.md` incorpora las
+  10 nuevas referencias y el asset de tema.
+- Decisión documentada: `assets/` son plantillas no compiladas en este repo (ver
+  `assets/README.md` y README); la demo `example/` es un prototipo visual web.
+
 ### Corregido
 
 - Mapa de haptics unificado: destructivo confirmado = `heavy`; `warning` solo para

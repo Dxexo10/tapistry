@@ -63,6 +63,31 @@ Presupuesta, mide y corrige en dispositivo real (de gama media/baja si es posibl
 - Precarga de datos al acercarse a la pantalla o tras la transición, no durante.
 - Caché de imágenes y respuestas; reintentos con backoff; no bucles de refetch.
 
+## Build y release
+
+- **Tamaño del bundle/app:** revisa el analyzer del proyecto; evita importar
+  librerías completas, usa imports específicos, tree shaking y assets
+  redimensionados. Hermes bytecode en release (sin JIT).
+- **Inline requires/lazy modules:** evalúa `inlineRequires`/lazy imports si el
+  proyecto los soporta; las rutas ya cargan diferidas.
+- **EAS Update/OTA:** define política (solo JS/recursos compatibles, versionado,
+  canal/rama), prueba antes de publicar y no envíes parches que rompan el binario
+  nativo; documenta cómo revertir. El binario nativo y el update deben coincidir.
+- **Perfiler en release:** mide con build de release en dispositivo, no en dev;
+  compara arranque, memoria y frames antes/después de cada cambio importante.
+- **Fugas de memoria:** listeners, timers, WebViews, mapas, cámara, reproductores y
+  animaciones deben liberar al desmontar; prueba navegación repetida y background.
+- **FlashList v2 / listas:** en versiones nuevas, revisa `estimatedItemSize`,
+  `getItemType` y `memo`; mide con el profiler de la lista y no asumas que la
+  virtualización resuelve todo.
+- **React Compiler / New Architecture:** si el proyecto los usa, valida que los
+  worklets y componentes compartidos funcionen; evita memoización manual que
+  compita con el compiler. Si no, `React.memo`/selectores siguen siendo válidos.
+- **Benchmarks en CI (opcional):** presupuesto de tamaño de bundle y tiempo de
+  arranque; falla el check si se supera de forma clara, no comparaciones ruidosas.
+- **Presupuesto de arranque:** TTI <2 s en dispositivo medio; registra métricas
+  (flash/useful frame) y revísalas tras añadir SDKs.
+
 ## Medir (no adivines)
 
 - React Native DevTools Profiler / React DevTools.
@@ -89,3 +114,5 @@ Presupuesta, mide y corrige en dispositivo real (de gama media/baja si es posibl
 - [ ] Arranque medido; sin SDKs pesados en el camino crítico.
 - [ ] Memoria estable tras navegar atrás/adelante repetidas veces.
 - [ ] Sin jank en transiciones, sheets ni teclado.
+- [ ] Tamaño de bundle/app revisado; Hermes y release verificados.
+- [ ] Política EAS Update/OTA documentada y probada; fugas de recursos liberadas.

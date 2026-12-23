@@ -82,6 +82,60 @@ final: se diseña con el flujo.
 - Botón submit con label que indica la acción ("Guardar cambios", no "OK").
 - Protección de cambios sin guardar con diálogo accesible.
 
+## Acciones accesibles y foco programático
+
+- `accessibilityActions`/`onAccessibilityAction` para gestos complejos (swipe
+  cards, reordenar, acciones de fila): expón alternativas ("Conservar", "Descartar",
+  "Subir", "Eliminar") que el lector pueda invocar sin gesto fino.
+- `accessibilityRole`/`aria-*` modernos (`aria-label`, `aria-selected`,
+  `aria-busy`, `aria-live` si la versión de RN los soporta): unifica con las props
+  `accessibility*` del proyecto sin duplicar nombres.
+- Movimiento de foco programático: al abrir overlay, ir al primer control/título;
+  al cerrar, devolver al disparador; tras un submit fallido, foco al primer error o
+  al resumen. Usa refs/`focusable` y anuncia el motivo.
+- `accessibilityLanguage`/locale si el texto mezcla idiomas; evita que el lector
+  pronuncie mal códigos/fechas.
+- Live regions / `announceForAccessibility` con cola: no anuncies cada tecla ni
+  mensajes duplicados; un anuncio por cambio relevante (carga completada, error,
+  "Deshecho").
+- `accessibilityHint` solo cuando el resultado no es obvio; no lo uses para
+  repetir el label.
+
+## Preferencias del sistema y controles
+
+- Respeta **Bold Text**, **Increase Contrast**, **Reduce Transparency** y
+  **Reduce Motion** (iOS) y los ajustes equivalentes de Android: no asumas colores
+  o transparencias fijas; comprueba el aspecto con estas opciones activas.
+- **Switch Control / Voice Control / teclado externo:** todo operable sin gestos
+  finos, con foco visible, orden lógico y `Enter`/`Escape`; los arrastres tienen
+  alternativa accionable.
+- Texto grande con `allowFontScaling` en todos los textos de UI; imágenes con
+  texto alternativo y gráficos con descripción/tabla alternativa.
+- No uses `maxFontSizeMultiplier` para esconder problemas de layout.
+
+## Media, gráficos y datos
+
+- Imágenes informativas con `accessibilityLabel`/alt descriptivo (no el nombre de
+  archivo); decorativas ocultas al lector (`accessibilityElementsHidden`/
+  `importantForAccessibility="no"`).
+- Gráficos: título, resumen textual de la tendencia y tabla/lista equivalente
+  accesible; no dependas solo del color (usa patrones/etiquetas).
+- Videos/audio: controles accesibles, subtítulos/captions si hay voz, pausa al
+  salir y sin autoplay con sonido.
+- Mapas: marcadores accesibles con label y alternativa en lista; evita mapas como
+  única representación de una dirección.
+
+## Herramientas y revisión
+
+- **Accessibility Inspector** (iOS) y **Accessibility Scanner**/TalkBack (Android):
+  audita roles, labels, contraste y targets; corrige los avisos reales.
+- **React Native DevTools / inspector** para verificar árbol y props de
+  accesibilidad; tests RNTL con asserts de rol/label/estado.
+- Revisión manual por release: recorrido completo con VoiceOver y TalkBack,
+  texto grande, reduced motion y teclado externo/Switch Control.
+- Documenta en el proyecto las limitaciones de accesibilidad conocidas (p. ej.
+  mapas/WebView) y su alternativa.
+
 ## Teclado y controles externos
 
 - Con teclado externo/Switch Control: foco visible, orden lógico, `Enter` activa,
@@ -105,3 +159,8 @@ final: se diseña con el flujo.
 - [ ] Foco visible con teclado; Escape cierra overlays; foco devuelto al cerrar.
 - [ ] Arrastres con alternativa; estado nunca solo por color.
 - [ ] Reduced motion respetado; estado aún comprensible.
+- [ ] Gestos complejos con `accessibilityActions`; foco programático en overlays y
+      errores; live regions sin ruido.
+- [ ] Bold Text / Increase Contrast / Reduce Transparency / Switch Control probados.
+- [ ] Media con alt; gráficos con resumen y tabla alternativa.
+- [ ] Revisado con Accessibility Inspector/Scanner y lector en dispositivo.

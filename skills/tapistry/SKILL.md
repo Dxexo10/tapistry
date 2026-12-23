@@ -47,6 +47,7 @@ sustituye las herramientas. No cambies las reglas de tacto, accesibilidad ni cra
 | Referencia | Léela cuando… |
 | --- | --- |
 | [`references/tokens.md`](references/tokens.md) | definas espaciado, tipografía, color, radios, elevación o motion tokens |
+| [`references/tema-y-sistema.md`](references/tema-y-sistema.md) | definas tema claro/oscuro, preferencia del sistema, status bar, splash o app switcher |
 | [`references/fundamentos-visuales.md`](references/fundamentos-visuales.md) | apliques espacio, jerarquía, grid de 12 columnas, contraste y consistencia |
 | [`references/direccion-de-arte.md`](references/direccion-de-arte.md) | definas una identidad propia y evites el diseño genérico de IA |
 | [`references/tacto.md`](references/tacto.md) | diseñes press states, haptics, botones, toggles o cualquier respuesta al toque |
@@ -55,13 +56,22 @@ sustituye las herramientas. No cambies las reglas de tacto, accesibilidad ni cra
 | [`references/patrones-interaccion.md`](references/patrones-interaccion.md) | construyas Tab Bar, Bottom sheet, Swipe Cards, Onboarding Carousel o Floating Action Button |
 | [`references/recetas-codigo.md`](references/recetas-codigo.md) | necesites snippets de esos patrones con Reanimated, Gesture Handler y haptics |
 | [`references/patrones-de-pantalla.md`](references/patrones-de-pantalla.md) | construyas lista, detalle, formulario, onboarding, ajustes o búsqueda |
+| [`references/formularios.md`](references/formularios.md) | diseñes validación, tipos de campo, envío, borradores o multi-paso |
+| [`references/teclado-y-formularios.md`](references/teclado-y-formularios.md) | manejes teclado por plataforma, foco encadenado, overlays o edge-to-edge |
+| [`references/listas-y-colecciones.md`](references/listas-y-colecciones.md) | construyas listas, secciones, swipe actions, reorder o multiselección |
+| [`references/overlays.md`](references/overlays.md) | decidas sheet vs dialog vs action sheet, z-index, snackbar o focus trap |
 | [`references/navegacion.md`](references/navegacion.md) | definas tabs, stack, modales, deep links o transiciones |
+| [`references/enrutado-deep-links.md`](references/enrutado-deep-links.md) | configures rutas protegidas, linking, universal links o cold start |
+| [`references/auth-y-sesion.md`](references/auth-y-sesion.md) | construyas login, OTP, passkeys, biometría o cierre de sesión |
+| [`references/ciclo-de-vida.md`](references/ciclo-de-vida.md) | manejes AppState, background, arranque, interrupciones o ErrorBoundary |
 | [`references/accesibilidad.md`](references/accesibilidad.md) | revises targets, lectores, Dynamic Type, foco, contraste o reduced motion |
 | [`references/rendimiento.md`](references/rendimiento.md) | optimices listas, imágenes, arranque, animaciones o midas frames |
 | [`references/datos-y-estado.md`](references/datos-y-estado.md) | definas queries, mutaciones, offline, errores o almacenamiento |
 | [`references/plataforma.md`](references/plataforma.md) | apliques convenciones iOS/Android, insets, teclado o edge-to-edge |
 | [`references/i18n-rtl.md`](references/i18n-rtl.md) | soportes RTL, formatos locales, textos largos o traducciones |
 | [`references/notificaciones-y-permisos.md`](references/notificaciones-y-permisos.md) | pidas permisos o implementes notificaciones locales/push |
+| [`references/permisos-y-capacidades.md`](references/permisos-y-capacidades.md) | definas matriz de permisos, strings nativos, hardware o fallbacks |
+| [`references/media-y-archivos.md`](references/media-y-archivos.md) | implementes picker, cámara, subida, video/audio o document picker |
 | [`references/seguridad-privacidad.md`](references/seguridad-privacidad.md) | protejas sesión, deep links, biometría, capturas o datos sensibles |
 | [`references/testing.md`](references/testing.md) | escribas tests, E2E, capturas o checklists manuales |
 | [`references/copy.md`](references/copy.md) | escribas labels, errores, vacíos o confirmaciones |
@@ -71,8 +81,8 @@ sustituye las herramientas. No cambies las reglas de tacto, accesibilidad ni cra
 | [`references/glosario.md`](references/glosario.md) | dudes del nombre canónico de un concepto o patrón |
 
 **Plantillas de código copiables** en `assets/`: `tokens.ts`, `haptics.ts`,
-`tactile-pressable.tsx` y `ejemplo-pantalla.tsx` (referencia no compilada en este
-repo; ver `assets/README.md`).
+`tactile-pressable.tsx`, `theme-provider.tsx` y `ejemplo-pantalla.tsx` (referencia
+no compilada en este repo; ver `assets/README.md`).
 
 **Scripts de validación** en `scripts/`: `validate-skill.mjs`, `check-links.mjs`
 y `check-contrast.mjs` (`--write` regenera `references/contraste-medido.md`).

@@ -45,9 +45,9 @@ combínalas con un preset: `home-papel`, `review-nocturno`, `sheet-tinta`.
 | Carpeta | Contenido |
 | --- | --- |
 | `skills/tapistry/SKILL.md` | Protocolo de trabajo, blueprint de pantalla y Definition of Done |
-| `skills/tapistry/references/` | Dirección de arte, fundamentos visuales, tokens, tacto, movimiento, componentes, patrones de pantalla, patrones de interacción (Tab Bar, Bottom sheet, Swipe Cards, Onboarding Carousel, FAB), navegación, accesibilidad, rendimiento, datos, i18n/RTL, plataforma, notificaciones y permisos, seguridad y privacidad, testing, copy, fuentes, glosario, contraste medido y un ejemplo mínimo |
+| `skills/tapistry/references/` | Dirección de arte, fundamentos visuales, tokens, tema y sistema, tacto, movimiento, componentes, patrones de pantalla, formularios, teclado, listas y colecciones, overlays, patrones de interacción (Tab Bar, Bottom sheet, Swipe Cards, Onboarding Carousel, FAB), navegación, enrutado y deep links, auth y sesión, ciclo de vida, accesibilidad, rendimiento, datos, i18n/RTL, plataforma, notificaciones y permisos, permisos y capacidades, media y archivos, seguridad y privacidad, testing, copy, fuentes, glosario, contraste medido y un ejemplo mínimo |
 | `skills/tapistry/presets/` | Presets visuales opcionales (`tinta-minimal`, `papel-calido`, `nocturno-suave`) |
-| `skills/tapistry/assets/` | Plantillas TypeScript copiables: `tokens.ts`, `haptics.ts`, `tactile-pressable.tsx` y `ejemplo-pantalla.tsx` |
+| `skills/tapistry/assets/` | Plantillas TypeScript copiables: `tokens.ts`, `haptics.ts`, `tactile-pressable.tsx`, `theme-provider.tsx` y `ejemplo-pantalla.tsx` |
 | `skills/tapistry/scripts/` | Validación de skill, enlaces y contraste WCAG |
 | `example/` | Demo visual ejecutable + smoke test con Playwright CLI |
 | `docs/screenshots/` | Capturas de la demo en los tres presets |

@@ -49,6 +49,69 @@ it('dispara haptic medium al confirmar', async () => {
 });
 ```
 
+## Configuración reproducible
+
+- Configura Jest una vez en el proyecto: `jest.config`, `jest.setup`, mocks
+  oficiales y un helper de render. Sin esto, cada test inventa su setup.
+- Mocks globales en `jest.setup.ts`: `react-native-reanimated` (mock oficial),
+  `react-native-gesture-handler`, `expo-haptics`, `react-native-safe-area-context`
+  y `expo-router`/navegador cuando aplique; limpia entre tests (`afterEach`).
+- Helper `renderWithProviders` con `SafeAreaProvider`, `ThemeProvider`, query client
+  de test y navegación en memoria; devuelve utilidades y no oculta el árbol.
+- `testID`/labels semánticos estables por componente; factorías de fixtures por
+  dominio (`makeTask`, `makeUser`) con overrides tipados.
+- Mocks HTTP (MSW o adaptador mock del repositorio); nunca red real en unit.
+
+Ejemplo de setup:
+
+```ts
+// jest.setup.ts
+import 'react-native-gesture-handler/jestSetup';
+
+jest.mock('react-native-reanimated', () => {
+  const Reanimated = require('react-native-reanimated/mock');
+  Reanimated.default.call = () => {};
+  return Reanimated;
+});
+
+jest.mock('expo-haptics', () => ({
+  selectionAsync: jest.fn(),
+  impactAsync: jest.fn(),
+  notificationAsync: jest.fn(),
+}));
+```
+
+## Navegación, deep links, permisos y offline
+
+- Tests de navegación con router en memoria: renderiza el layout real, navega,
+  comprueba back stack, params y redirect de guard; no asserts solo sobre utils
+  aisladas.
+- Deep links: `Linking.getInitialURL`/listener mockeados para cold start y
+  foreground; verifica ruta, auth y back stack (ver `enrutado-deep-links.md`).
+- Permisos/notificaciones: mockea `expo-notifications`, `expo-local-authentication`
+  y el permiso de cámara/ubicación; cubre concedido/denegado/bloqueado y
+  `openSettings`.
+- Offline/reintento: simula error de red, timeout y recuperación; assert de estado
+  `offline`, reintento manual y rollback de mutación optimista.
+- Gestos: usa `fireEvent`/`userEvent` con Gesture Handler mock; si el gesto es
+  crítico, deja el E2E real para dispositivo (los unit mienten en física).
+- Auth/sesión: `checking → signedIn → expired → signedOut`, refresh fallido y
+  limpieza de tokens.
+
+## E2E en el repo y CI
+
+- Guarda los flujos Maestro en el repo (`.maestro/` o `e2e/`) por escenario
+  crítico; no los generes al azar.
+- Añade un script CI para tests unitarios/componentes en cada push y, si el
+  proyecto lo permite, E2E en nightly o en labels manuales (los E2E de dispositivo
+  sueltos son caros y flaky).
+- Incluye un `smoke` mínimo en pull request (arrancar, login/demo, navegación
+  principal) y ejecuta la suite completa en main/nightly.
+- Captura artefactos (screenshots, logs) solo en fallo; limita reintentos a 1
+  para no esconder flakiness.
+- Dataset de prueba controlado (cuentas de test, entorno staging); nunca apuntes
+  E2E a producción.
+
 ## E2E (Maestro recomendado; Detox si el proyecto ya lo usa)
 
 - Cubre flujos críticos: login/entrada, crear/editar, navegación principal, error
@@ -108,7 +171,9 @@ antes de cerrar. Apaga simuladores/dev servers al terminar.
 ## Checklist
 
 - [ ] Dominio puro testeado; datos con mock HTTP.
+- [ ] `jest.setup` y `renderWithProviders` reproducibles; mocks oficiales.
+- [ ] Navegación/deep links/permisos/offline/auth cubiertos con mocks.
 - [ ] Componentes con RNTL: press, disabled/loading, haptic mock.
-- [ ] E2E de flujos críticos estable.
+- [ ] E2E de flujos críticos estable, en repo y con script CI.
 - [ ] Capturas en tamaños y temas soportados revisadas.
 - [ ] Checklist manual de tacto/accesibilidad completada o declarada pendiente.
