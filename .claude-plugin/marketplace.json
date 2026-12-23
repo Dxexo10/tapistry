@@ -3,7 +3,7 @@
   "owner": { "name": "Diego (Dxexo10)" },
   "metadata": {
     "description": "Tapistry: skill para interfaces móviles serias, minimalistas y con feedback táctil satisfactorio.",
-    "version": "1.0.1"
+    "version": "2.0.0"
   },
   "plugins": [
     {
