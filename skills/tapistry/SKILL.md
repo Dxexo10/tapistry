@@ -3,7 +3,7 @@ name: tapistry
 description: Actívala cuando construyas, refines o audites una interfaz móvil —React Native/Expo, iOS o Android— con pantallas, navegación, listas, formularios, gestos, haptics y motion. Aplica un diseño serio y minimalista, feedback táctil satisfactorio, accesibilidad y rendimiento.
 license: MIT
 metadata:
-  version: 1.0.0
+  version: 1.0.1
   author: Diego (Dxexo10)
 when_to_use: "También dispara con: tab bar, bottom sheet, swipe cards, onboarding carousel, floating action button/FAB, press feedback, haptic, gestos con Reanimated, pantalla móvil, safe area, dark mode móvil, accesibilidad móvil, i18n/RTL."
 ---

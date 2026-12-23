@@ -1,7 +1,13 @@
 # Changelog
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
-Versión del plugin y de la skill: `1.0.0`.
+Versión del plugin y de la skill: `1.0.1`.
+
+## [1.0.1] — 2026-12-23
+
+### Corregido
+
+- CI: `actions/checkout` actualizado a `v7` (soporte de repositorios SHA-256, añadido en v6.0.3).
 
 ## [1.0.0] — 2026-12-22
 
@@ -38,4 +44,3 @@ Primera versión completa de Tapistry.
 
 - Token `fieldBorder` (≥3:1) separado de `border` decorativo en tokens y presets.
 - Contraste de los tres presets medido con script y documentado.
-- CI: `actions/checkout` actualizado a `v7` (soporte de repositorios SHA-256, añadido en v6.0.3).

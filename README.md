@@ -2,7 +2,7 @@
 
 ![validate](https://github.com/Dxexo10/tapistry/actions/workflows/validate.yml/badge.svg)
 
-*by Dxexo10 · v1.0.0*
+*by Dxexo10 · v1.0.1*
 
 Skill para agentes de IA que guía el diseño y la construcción de interfaces
 móviles **serias, minimalistas y satisfactorias al tacto**: feedback inmediato
