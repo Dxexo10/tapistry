@@ -55,7 +55,7 @@ español en este repo).
 - Confirma con una frase que describa lo que se perderá; acción destructiva en danger,
   opción cancelar clara.
 - Si es posible, ofrece "Deshacer" en snackbar en lugar de solo confirmar.
-- Haptic `warning` al confirmar; `success` si la acción se completa.
+- Haptic `heavy` al confirmar; `success` si la acción se completa.
 
 ## Cargando y éxito
 

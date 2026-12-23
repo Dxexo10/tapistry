@@ -12,26 +12,29 @@ Ver la receta completa en [`tacto.md`](tacto.md). Resumen de la API:
 
 ```tsx
 <TactilePressable
-  haptic="medium"               // 'none' | 'selection' | 'light' | 'medium' | 'heavy'
+  haptic="medium" // HapticKind: 'none' | 'selection' | 'light' | 'medium' | 'heavy' | 'success' | 'warning' | 'error'
   accessibilityRole="button"
   accessibilityLabel="Agregar tarea"
   onPress={...}
 >
-  <Text variant="label">Agregar tarea</Text>
+  <Text style={...}>Agregar tarea</Text>
 </TactilePressable>
 ```
 
 ## 2. Pantalla "Hoy"
 
 ```tsx
-// app/(tabs)/index.tsx
 import { useCallback, useState } from 'react';
-import { FlatList, StyleSheet, View } from 'react-native';
+import {
+  FlatList,
+  StyleSheet,
+  Text,
+  View,
+  type ListRenderItem,
+} from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { router } from 'expo-router';
-import { Text } from '@/components/ui/text';
-import { TactilePressable } from '@/components/ui/tactile-pressable';
-import { tokens } from '@/lib/tokens';
+import { tokens } from './tokens';
+import { TactilePressable } from './tactile-pressable';
 
 type Task = { id: string; title: string; done: boolean };
 
@@ -40,48 +43,71 @@ const initialTasks: Task[] = [
   { id: '2', title: 'Enviar factura', done: true },
 ];
 
-export default function TodayScreen() {
+type TodayScreenProps = {
+  onAddTask: () => void;
+};
+
+export function TodayScreen({ onAddTask }: TodayScreenProps) {
   const insets = useSafeAreaInsets();
   const [tasks, setTasks] = useState<Task[]>(initialTasks);
 
   const toggleTask = useCallback((id: string) => {
     setTasks((prev) =>
-      prev.map((t) => (t.id === id ? { ...t, done: !t.done } : t)),
+      prev.map((task) =>
+        task.id === id ? { ...task, done: !task.done } : task,
+      ),
     );
   }, []);
 
-  const pending = tasks.filter((t) => !t.done).length;
+  const pending = tasks.filter((task) => !task.done).length;
+
+  const renderItem: ListRenderItem<Task> = ({ item }) => (
+    <TactilePressable
+      haptic="light"
+      accessibilityRole="checkbox"
+      accessibilityState={{ checked: item.done }}
+      accessibilityLabel={item.title}
+      onPress={() => toggleTask(item.id)}
+      style={styles.row}
+    >
+      <View style={[styles.check, item.done && styles.checkDone]} />
+      <Text style={[styles.body, item.done && styles.doneTitle]}>
+        {item.title}
+      </Text>
+    </TactilePressable>
+  );
 
   return (
     <View
       style={[
         styles.screen,
-        { paddingTop: insets.top + tokens.space[4], paddingBottom: insets.bottom },
+        {
+          paddingTop: insets.top + tokens.space[4],
+          paddingBottom: insets.bottom,
+        },
       ]}
     >
       <View style={styles.header}>
-        <Text variant="title">Hoy</Text>
-        <Text variant="body-sm" tone="secondary">
+        <Text accessibilityRole="header" style={styles.title}>
+          Hoy
+        </Text>
+        <Text style={styles.secondary}>
           {pending === 0 ? 'Todo al día' : `${pending} pendientes`}
         </Text>
       </View>
 
       {tasks.length === 0 ? (
         <View style={styles.empty}>
-          <Text variant="headline">No hay tareas</Text>
-          <Text variant="body-sm" tone="secondary">
-            Crea la primera para empezar.
-          </Text>
+          <Text style={styles.emptyTitle}>No hay tareas</Text>
+          <Text style={styles.secondary}>Crea la primera para empezar.</Text>
         </View>
       ) : (
         <FlatList
           data={tasks}
           keyExtractor={(item) => item.id}
+          renderItem={renderItem}
           contentContainerStyle={styles.list}
           ItemSeparatorComponent={Separator}
-          renderItem={({ item }) => (
-            <TaskRow task={item} onToggle={toggleTask} />
-          )}
         />
       )}
 
@@ -89,38 +115,12 @@ export default function TodayScreen() {
         haptic="medium"
         accessibilityRole="button"
         accessibilityLabel="Agregar tarea"
-        onPress={() => router.push('/task/new')}
+        onPress={onAddTask}
         style={styles.primary}
       >
-        <Text variant="label" style={styles.primaryLabel}>
-          Agregar tarea
-        </Text>
+        <Text style={styles.primaryLabel}>Agregar tarea</Text>
       </TactilePressable>
     </View>
-  );
-}
-
-function TaskRow({
-  task,
-  onToggle,
-}: {
-  task: Task;
-  onToggle: (id: string) => void;
-}) {
-  return (
-    <TactilePressable
-      haptic="light"
-      accessibilityRole="checkbox"
-      accessibilityState={{ checked: task.done }}
-      accessibilityLabel={task.title}
-      onPress={() => onToggle(task.id)}
-      style={styles.row}
-    >
-      <View style={[styles.check, task.done && styles.checkDone]} />
-      <Text variant="body" style={task.done ? styles.doneTitle : undefined}>
-        {task.title}
-      </Text>
-    </TactilePressable>
   );
 }
 
@@ -130,7 +130,24 @@ function Separator() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: tokens.color.background },
-  header: { paddingHorizontal: tokens.space[5], paddingBottom: tokens.space[4] },
+  header: {
+    paddingHorizontal: tokens.space[5],
+    paddingBottom: tokens.space[4],
+    gap: tokens.space[1],
+  },
+  title: {
+    fontSize: tokens.type.title,
+    fontWeight: '700',
+    color: tokens.color.ink,
+  },
+  body: {
+    fontSize: tokens.type.body,
+    color: tokens.color.ink,
+  },
+  secondary: {
+    fontSize: tokens.type.bodySm,
+    color: tokens.color.inkSecondary,
+  },
   list: { paddingBottom: tokens.space[12] },
   row: {
     minHeight: 56,
@@ -144,13 +161,16 @@ const styles = StyleSheet.create({
     height: 22,
     borderRadius: 6,
     borderWidth: 1.5,
-    borderColor: tokens.color.border,
+    borderColor: tokens.color.fieldBorder,
   },
   checkDone: {
     backgroundColor: tokens.color.accent,
     borderColor: tokens.color.accent,
   },
-  doneTitle: { color: tokens.color.inkSecondary, textDecorationLine: 'line-through' },
+  doneTitle: {
+    color: tokens.color.inkSecondary,
+    textDecorationLine: 'line-through',
+  },
   separator: {
     height: StyleSheet.hairlineWidth,
     backgroundColor: tokens.color.border,
@@ -163,6 +183,11 @@ const styles = StyleSheet.create({
     gap: tokens.space[2],
     paddingHorizontal: tokens.space[5],
   },
+  emptyTitle: {
+    fontSize: tokens.type.headline,
+    fontWeight: '600',
+    color: tokens.color.ink,
+  },
   primary: {
     margin: tokens.space[5],
     marginBottom: tokens.space[4],
@@ -172,7 +197,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  primaryLabel: { color: tokens.color.accentInk },
+  primaryLabel: {
+    fontSize: tokens.type.label,
+    fontWeight: '600',
+    color: tokens.color.accentInk,
+  },
 });
 ```
 
@@ -181,7 +210,8 @@ const styles = StyleSheet.create({
 - **Tokens semánticos** en lugar de valores sueltos.
 - **Press feedback** y haptics vía `TactilePressable` (un componente, un criterio).
 - **Lista** con `FlatList` y separador sangrado; fila ≥56 pt.
-- **Checkbox** con `accessibilityRole` + `accessibilityState.checked`.
+- **Checkbox** con `fieldBorder` (≥3:1) + `accessibilityRole` +
+  `accessibilityState.checked`.
 - **Safe areas** arriba (header) y abajo (botón primario + inset).
 - **Estados** vacío y conteo; un solo primary; una sola tarea por fila.
 
@@ -189,6 +219,6 @@ const styles = StyleSheet.create({
 
 - Datos reales (query hook + repositorio), loading skeleton, error con reintento,
   offline y permisos.
-- `Text` real con escala tipográfica, `tabular-nums` y Dynamic Type.
+- Escala tipográfica completa, `tabular-nums` y Dynamic Type (`allowFontScaling`).
 - Iconografía real (una familia, `accessibilityElementsHidden` si es decorativa).
 - Test RNTL del press + haptic y captura en 320/375/430 px.

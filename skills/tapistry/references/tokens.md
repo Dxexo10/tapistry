@@ -27,11 +27,11 @@ Grid de **4 pt**. Escala de referencia:
 
 | Token | Valor | Nota |
 | --- | --- | --- |
-| `touch-ios` | 44 pt | Mínimo de Apple HIG |
-| `touch-android` | 48 dp | Mínimo Material 3 |
-| `touch-min` | 24 CSS px | Mínimo absoluto WCAG 2.5.8; nunca como objetivo |
-| `hit-slop` | 4–12 | Ampliación invisible en iconos pequeños |
-| `target-gap` | 8 | Separación mínima entre targets adyacentes |
+| `touch.ios` | 44 pt | Mínimo de Apple HIG |
+| `touch.android` | 48 dp | Mínimo Material 3 |
+| `touch.min` | 24 CSS px | Mínimo absoluto WCAG 2.5.8; nunca como objetivo |
+| `touch.hitSlop` | 12 | Ampliación invisible en iconos pequeños (4–12) |
+| `touch.gap` | 8 | Separación mínima entre targets adyacentes |
 
 - El área táctil real puede ser mayor que el visual (con `hitSlop`), pero el campo
   visual y las etiquetas mantienen control sobre dónde se ve el toque.
@@ -67,7 +67,7 @@ Roles semánticos (los valores concretos salen del tema del proyecto):
 | `surface` | Superficie de sheet, card, campo |
 | `ink` | Texto e icono principal |
 | `inkSecondary` | Texto de apoyo, metadatos |
-| `inkTertiary` | Placeholder, deshabilitado |
+| `inkTertiary` | Solo disabled/decorativo (≥3:1, no para texto); placeholder usa `inkSecondary` |
 | `border` | Filete decorativo/separador (no requiere 3:1) |
 | `fieldBorder` | Borde de campos y controles que deben distinguirse (≥3:1) |
 | `accent` | Único acento interactivo |
@@ -81,8 +81,11 @@ Reglas:
   tokens semánticos; mide el contraste por separado.
 - `border` es filete decorativo; `fieldBorder` identifica campos y controles y debe
   cumplir ≥3:1 contra su superficie y fondo. No los mezcles.
-- Contraste mínimo: **4.5:1** texto normal, **3:1** texto grande y elementos de UI.
-  Mide cada pareja con script, incluidos pressed, disabled, focus y errores.
+- Contraste mínimo: **4.5:1** texto normal, **3:1** texto grande, componentes,
+  bordes de campo y texto de placeholder. Mide cada pareja de roles con script
+  (incluidos `focus`, `fieldBorder` e `inkSecondary` como placeholder); pressed y
+  disabled aplican opacidad sobre ese par y se verifican en render. `inkTertiary` se
+  reserva para disabled/decorativo y debe mantener ≥3:1.
 - Un solo acento, como máximo ~10 % de la pantalla.
 - Estado nunca solo por color: va con icono, texto o forma.
 - Superficies del sistema (selección, caret, scrollbar, barra de estado) desde la
@@ -123,18 +126,30 @@ Reglas:
 ```ts
 export const tokens = {
   color: {
-    background: '#F7F7F5', surface: '#FFFFFF', ink: '#111111', inkSecondary: '#6B6B6B',
-    border: '#E4E4E1', fieldBorder: '#767676', accent: '#1D4ED8', accentInk: '#FFFFFF',
-    danger: '#B42318', success: '#1F7A3E', warning: '#9A6700',
+    background: '#F7F7F5', surface: '#FFFFFF', ink: '#111111',
+    inkSecondary: '#6B6B6B', inkTertiary: '#8A8A8A', border: '#E4E4E1',
+    fieldBorder: '#767676', accent: '#1D4ED8', accentInk: '#FFFFFF',
+    danger: '#B42318', success: '#1F7A3E', warning: '#9A6700', focus: '#1D4ED8',
   },
   space: { 1: 4, 2: 8, 3: 12, 4: 16, 5: 20, 6: 24, 8: 32, 12: 48 },
   radius: { sm: 8, md: 12, full: 999 },
-  touch: { min: 44, android: 48 },
+  touch: { ios: 44, android: 48, min: 24, hitSlop: 12, gap: 8 },
+  type: {
+    display: 34, title: 28, title2: 22, headline: 17,
+    body: 16, bodySm: 14, label: 13, caption: 12,
+  },
+  elevation: { flat: 0, raised: 1, overlay: 2 },
   motion: {
     pressIn: { duration: 90 },
     pressOut: { damping: 18, stiffness: 320, mass: 0.7 },
     state: { duration: 150 },
     screen: { duration: 280 },
+    sheet: { damping: 20, stiffness: 260, mass: 0.8 },
+    stagger: { duration: 40 },
+    reducedMotion: { duration: 120 },
   },
 } as const;
 ```
+
+La versión copiable y sincronizada está en `assets/tokens.ts`; el tema oscuro de
+referencia (preset `nocturno-suave`) se deriva de los mismos roles semánticos.

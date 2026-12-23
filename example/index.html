@@ -31,7 +31,7 @@
           <header class="home-header">
             <p class="eyebrow" id="today-label">MAR, 22 DIC</p>
             <div class="home-title-row">
-              <h1 id="home-title">Hoy</h1>
+              <h1 id="home-title" tabindex="-1">Hoy</h1>
               <p class="home-metric" aria-live="polite">
                 <span class="metric-number" id="pending-count">0</span>
                 <span class="metric-label">pendientes</span>
@@ -59,7 +59,7 @@
           <header class="page-header">
             <p class="eyebrow">REVISAR</p>
             <div class="page-title-row">
-              <h1 id="review-title">Decisiones</h1>
+              <h1 id="review-title" tabindex="-1">Decisiones</h1>
               <p class="count" id="card-counter">1 de 5</p>
             </div>
           </header>
@@ -93,7 +93,7 @@
         <div class="screen-scroll settings-scroll">
           <header class="page-header">
             <p class="eyebrow">TAPISTRY</p>
-            <h1 id="settings-title">Ajustes</h1>
+            <h1 id="settings-title" tabindex="-1">Ajustes</h1>
           </header>
 
           <section class="group" aria-labelledby="group-apariencia">
@@ -191,6 +191,22 @@
 
       <div class="scrim" id="sheet-scrim"></div>
 
+      <div class="snackbar" id="snackbar" role="status" aria-live="polite" hidden>
+        <span id="snackbar-message"></span>
+        <button class="snackbar-action tactile" id="snackbar-action" type="button" hidden>Deshacer</button>
+      </div>
+
+      <div class="scrim scrim--dialog" id="dialog-scrim"></div>
+
+      <section class="dialog" id="confirm-reset" role="dialog" aria-modal="true" aria-labelledby="confirm-reset-title" aria-describedby="confirm-reset-desc" hidden>
+        <h2 id="confirm-reset-title">¿Borrar todas las tareas?</h2>
+        <p id="confirm-reset-desc">Se eliminarán todas las tareas. Podrás deshacerlo justo después.</p>
+        <div class="dialog-actions">
+          <button class="btn-secondary tactile" id="confirm-cancel" type="button">Cancelar</button>
+          <button class="btn-danger tactile" id="confirm-delete" type="button">Borrar todas</button>
+        </div>
+      </section>
+
       <section class="sheet" id="sheet-add" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
         <div class="sheet-handle" aria-hidden="true"></div>
         <header class="sheet-header">
@@ -203,7 +219,8 @@
         </header>
         <form class="sheet-form" id="task-form">
           <label class="field-label" for="task-title">Título</label>
-          <input class="field" id="task-title" name="title" type="text" placeholder="¿Qué necesitas hacer?" autocomplete="off" />
+          <input class="field" id="task-title" name="title" type="text" placeholder="¿Qué necesitas hacer?" autocomplete="off" aria-describedby="task-title-error" />
+          <p class="field-error" id="task-title-error" role="alert" hidden>Escribe un título para la tarea.</p>
           <div class="chip-row" role="group" aria-label="Cuándo">
             <button class="chip tactile" type="button" data-when="Hoy" aria-pressed="true">Hoy</button>
             <button class="chip tactile" type="button" data-when="Mañana" aria-pressed="false">Mañana</button>

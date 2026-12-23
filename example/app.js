@@ -101,6 +101,18 @@ const scrim = document.getElementById('sheet-scrim');
 const sheet = document.getElementById('sheet-add');
 const taskForm = document.getElementById('task-form');
 const taskTitle = document.getElementById('task-title');
+const taskTitleError = document.getElementById('task-title-error');
+const snackbar = document.getElementById('snackbar');
+const snackbarMessage = document.getElementById('snackbar-message');
+const snackbarAction = document.getElementById('snackbar-action');
+const dialogScrim = document.getElementById('dialog-scrim');
+const confirmReset = document.getElementById('confirm-reset');
+const confirmResetDesc = document.getElementById('confirm-reset-desc');
+const statusbar = document.querySelector('.statusbar');
+
+const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+if (motionQuery.matches) state.reduceMotion = true;
+document.documentElement.dataset.reduceMotion = String(state.reduceMotion);
 
 const presetButtons = [...document.querySelectorAll('[data-preset-btn]')];
 const chipButtons = [...document.querySelectorAll('.chip')];
@@ -115,7 +127,15 @@ function prefersReducedMotion() {
 
 function haptic(kind = 'light') {
   if (!state.haptics || !navigator.vibrate) return;
-  const durations = { selection: 6, light: 9, medium: 14, heavy: 20 };
+  const durations = {
+    selection: 6,
+    light: 9,
+    medium: 14,
+    heavy: 20,
+    success: 12,
+    warning: 14,
+    error: 20,
+  };
   try {
     navigator.vibrate(durations[kind] ?? durations.light);
   } catch {
@@ -128,6 +148,53 @@ function announce(message) {
   window.setTimeout(() => {
     liveRegion.textContent = message;
   }, 30);
+}
+
+function setAppInert(active) {
+  for (const el of [statusbar, ...Object.values(screens), tabbar]) {
+    if (!el) continue;
+    if (active) el.setAttribute('inert', '');
+    else el.removeAttribute('inert');
+  }
+}
+
+function trapFocus(container, event) {
+  if (event.key !== 'Tab') return;
+  const items = [
+    ...container.querySelectorAll(
+      'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
+    ),
+  ].filter((el) => !el.disabled && !el.hidden && el.offsetParent !== null);
+  if (items.length === 0) return;
+  const first = items[0];
+  const last = items[items.length - 1];
+  if (event.shiftKey && document.activeElement === first) {
+    last.focus();
+    event.preventDefault();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    first.focus();
+    event.preventDefault();
+  }
+}
+
+let snackbarTimer = null;
+let snackbarActionHandler = null;
+
+function showSnackbar(message, { actionLabel = null, onAction = null, duration = 4000 } = {}) {
+  window.clearTimeout(snackbarTimer);
+  snackbarMessage.textContent = message;
+  snackbarActionHandler = onAction;
+  snackbarAction.hidden = !actionLabel;
+  snackbarAction.textContent = actionLabel ?? '';
+  snackbar.hidden = false;
+  snackbarTimer = window.setTimeout(hideSnackbar, duration);
+}
+
+function hideSnackbar() {
+  window.clearTimeout(snackbarTimer);
+  snackbar.hidden = true;
+  snackbarAction.hidden = true;
+  snackbarActionHandler = null;
 }
 
 function escapeHtml(value) {
@@ -203,6 +270,12 @@ function renderTasks() {
 function renderReview() {
   deck.innerHTML = '';
   const remaining = reviewDeck.length;
+  deck.setAttribute(
+    'aria-label',
+    remaining === 0
+      ? 'Mazo vacío'
+      : `Carta ${initialCards.length - remaining + 1} de ${initialCards.length}`,
+  );
 
   if (remaining === 0) {
     deckActions.hidden = true;
@@ -299,7 +372,12 @@ function attachDrag(cardEl) {
 
   cardEl.addEventListener('pointerdown', (event) => {
     if (deciding) return;
-    drag = { startX: event.clientX, dx: 0 };
+    drag = {
+      startX: event.clientX,
+      startTime: performance.now(),
+      dx: 0,
+      deckWidth: deck.clientWidth || 320,
+    };
     cardEl.classList.add('is-dragging');
     cardEl.setPointerCapture?.(event.pointerId);
   });
@@ -307,18 +385,23 @@ function attachDrag(cardEl) {
   cardEl.addEventListener('pointermove', (event) => {
     if (!drag) return;
     drag.dx = event.clientX - drag.startX;
-    const rotation = prefersReducedMotion() ? 0 : drag.dx / 22;
+    const rotation = prefersReducedMotion()
+      ? 0
+      : Math.max(-12, Math.min(12, drag.dx / 22));
     cardEl.style.transform = `translateY(-50%) translateX(${drag.dx}px) rotate(${rotation}deg)`;
   });
 
   const finish = (event) => {
     if (!drag) return;
     const dx = drag.dx;
+    const elapsed = Math.max(1, performance.now() - drag.startTime);
+    const velocity = Math.abs(dx) / elapsed;
+    const threshold = (drag.deckWidth || 320) * 0.3;
     drag = null;
     cardEl.classList.remove('is-dragging');
     cardEl.releasePointerCapture?.(event.pointerId);
 
-    if (Math.abs(dx) > 96) {
+    if (Math.abs(dx) > threshold || velocity > 0.5) {
       decide(dx > 0 ? 1 : -1);
     } else {
       cardEl.style.transform = '';
@@ -363,6 +446,10 @@ function updateOnboarding(index, notify = true) {
   onboardingIndex = Math.max(0, Math.min(index, slides.length - 1));
   onboardingInner.style.transform = `translateX(-${onboardingIndex * 100}%)`;
 
+  [...onboardingInner.children].forEach((slide, slideIndex) => {
+    slide.setAttribute('aria-hidden', String(slideIndex !== onboardingIndex));
+  });
+
   const dots = [...onboardingDots.children];
   dots.forEach((dot, dotIndex) => {
     dot.classList.toggle('active', dotIndex === onboardingIndex);
@@ -385,7 +472,14 @@ function finishOnboarding() {
 
 /* ---------- navigation ---------- */
 
-function showScreen(name) {
+const screenLabels = {
+  home: 'Hoy',
+  review: 'Revisar',
+  settings: 'Ajustes',
+  onboarding: 'Introducción',
+};
+
+function showScreen(name, { focusHeading = false, announceNav = false } = {}) {
   const target = ['home', 'review', 'settings', 'onboarding'].includes(name)
     ? name
     : 'home';
@@ -411,14 +505,30 @@ function showScreen(name) {
   if (target === 'settings') {
     applyPreset(document.documentElement.dataset.preset);
   }
+  if (focusHeading) {
+    screens[target]?.querySelector('h1')?.focus({ preventScroll: true });
+  }
+  if (announceNav) {
+    announce(`Pantalla ${screenLabels[target]}`);
+  }
 }
 
 /* ---------- bottom sheet ---------- */
 
+function setTitleError(visible) {
+  taskTitleError.hidden = !visible;
+  if (visible) taskTitle.setAttribute('aria-invalid', 'true');
+  else taskTitle.removeAttribute('aria-invalid');
+}
+
 function openSheet() {
+  setTitleError(false);
   scrim.classList.add('is-open');
   sheet.classList.add('is-open');
+  sheet.classList.remove('is-dragging');
+  sheet.style.transform = '';
   sheet.setAttribute('aria-hidden', 'false');
+  setAppInert(true);
   haptic('medium');
   window.setTimeout(() => taskTitle.focus({ preventScroll: true }), 120);
 }
@@ -426,10 +536,93 @@ function openSheet() {
 function closeSheet({ restoreFocus = true } = {}) {
   scrim.classList.remove('is-open');
   sheet.classList.remove('is-open');
+  sheet.classList.remove('is-dragging');
+  sheet.style.transform = '';
   sheet.setAttribute('aria-hidden', 'true');
+  if (confirmReset.hidden) setAppInert(false);
   if (restoreFocus) {
     document.getElementById('fab-add')?.focus({ preventScroll: true });
   }
+}
+
+function attachSheetDrag() {
+  const header = sheet.querySelector('.sheet-header');
+  const handle = sheet.querySelector('.sheet-handle');
+  let drag = null;
+
+  const onDown = (event) => {
+    if (!sheet.classList.contains('is-open')) return;
+    if (event.target.closest('button')) return;
+    drag = { startY: event.clientY, dy: 0 };
+    sheet.classList.add('is-dragging');
+    event.currentTarget.setPointerCapture?.(event.pointerId);
+  };
+
+  const onMove = (event) => {
+    if (!drag) return;
+    drag.dy = Math.max(0, event.clientY - drag.startY);
+    sheet.style.transform = `translateY(${drag.dy}px)`;
+  };
+
+  const onUp = (event) => {
+    if (!drag) return;
+    const dy = drag.dy;
+    drag = null;
+    sheet.classList.remove('is-dragging');
+    event.currentTarget.releasePointerCapture?.(event.pointerId);
+    sheet.style.transform = '';
+    if (dy > 80) closeSheet({ restoreFocus: true });
+  };
+
+  for (const el of [handle, header]) {
+    if (!el) continue;
+    el.addEventListener('pointerdown', onDown);
+    el.addEventListener('pointermove', onMove);
+    el.addEventListener('pointerup', onUp);
+    el.addEventListener('pointercancel', onUp);
+  }
+}
+
+let lastTasksSnapshot = null;
+
+function openConfirmReset() {
+  lastTasksSnapshot = state.tasks.map((task) => ({ ...task }));
+  const count = state.tasks.length;
+  confirmResetDesc.textContent =
+    count === 0
+      ? 'No hay tareas que borrar.'
+      : `Se eliminarán ${count} ${count === 1 ? 'tarea' : 'tareas'}. Podrás deshacerlo justo después.`;
+  confirmReset.hidden = false;
+  dialogScrim.classList.add('is-open');
+  setAppInert(true);
+  document.getElementById('confirm-cancel').focus({ preventScroll: true });
+  haptic('warning');
+}
+
+function closeConfirmReset({ restoreFocus = true } = {}) {
+  confirmReset.hidden = true;
+  dialogScrim.classList.remove('is-open');
+  if (!sheet.classList.contains('is-open')) setAppInert(false);
+  if (restoreFocus) {
+    document.getElementById('btn-reset')?.focus({ preventScroll: true });
+  }
+}
+
+function resetTasksConfirmed() {
+  const previous = lastTasksSnapshot ?? [];
+  state.tasks = [];
+  renderTasks();
+  closeConfirmReset({ restoreFocus: false });
+  haptic('heavy');
+  showSnackbar('Tareas borradas', {
+    actionLabel: 'Deshacer',
+    onAction: () => {
+      state.tasks = previous;
+      renderTasks();
+      haptic('light');
+      announce('Tareas restauradas');
+    },
+  });
 }
 
 function submitTask(event) {
@@ -437,13 +630,13 @@ function submitTask(event) {
   const title = taskTitle.value.trim();
 
   if (!title) {
-    taskTitle.setAttribute('aria-invalid', 'true');
+    setTitleError(true);
     taskTitle.focus();
     haptic('warning');
     return;
   }
 
-  taskTitle.removeAttribute('aria-invalid');
+  setTitleError(false);
   state.tasks.unshift({
     id: `t${Date.now()}`,
     title,
@@ -463,7 +656,7 @@ tabButtons.forEach((button) => {
   button.addEventListener('click', () => {
     const target = button.dataset.tab;
     const alreadyActive = button.getAttribute('aria-selected') === 'true';
-    showScreen(target);
+    showScreen(target, { focusHeading: true, announceNav: !alreadyActive });
     if (!alreadyActive) haptic('selection');
   });
 });
@@ -472,6 +665,19 @@ document.getElementById('fab-add').addEventListener('click', openSheet);
 document.getElementById('sheet-close').addEventListener('click', () => closeSheet());
 scrim.addEventListener('click', () => closeSheet());
 taskForm.addEventListener('submit', submitTask);
+taskTitle.addEventListener('input', () => {
+  if (taskTitle.value.trim()) setTitleError(false);
+});
+attachSheetDrag();
+
+dialogScrim.addEventListener('click', () => closeConfirmReset());
+document.getElementById('confirm-cancel').addEventListener('click', () => closeConfirmReset());
+document.getElementById('confirm-delete').addEventListener('click', resetTasksConfirmed);
+snackbarAction.addEventListener('click', () => {
+  const handler = snackbarActionHandler;
+  hideSnackbar();
+  handler?.();
+});
 
 chipButtons.forEach((chip) => {
   chip.addEventListener('click', () => {
@@ -525,12 +731,18 @@ document.getElementById('switch-haptics').addEventListener('click', (event) => {
   if (state.haptics) haptic('light');
 });
 
-document.getElementById('switch-motion').addEventListener('click', (event) => {
+const switchMotion = document.getElementById('switch-motion');
+switchMotion.addEventListener('click', (event) => {
   const button = event.currentTarget;
   state.reduceMotion = button.getAttribute('aria-checked') !== 'true';
   button.setAttribute('aria-checked', String(state.reduceMotion));
   document.documentElement.dataset.reduceMotion = String(state.reduceMotion);
   haptic('light');
+});
+motionQuery.addEventListener?.('change', (event) => {
+  state.reduceMotion = event.matches;
+  switchMotion.setAttribute('aria-checked', String(state.reduceMotion));
+  document.documentElement.dataset.reduceMotion = String(state.reduceMotion);
 });
 
 document.getElementById('btn-onboarding').addEventListener('click', () => {
@@ -538,16 +750,17 @@ document.getElementById('btn-onboarding').addEventListener('click', () => {
   haptic('selection');
 });
 
-document.getElementById('btn-reset').addEventListener('click', () => {
-  state.tasks = [];
-  renderTasks();
-  haptic('warning');
-  announce('Todas las tareas fueron borradas');
-});
+document.getElementById('btn-reset').addEventListener('click', openConfirmReset);
 
 document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && sheet.classList.contains('is-open')) {
-    closeSheet();
+  if (sheet.classList.contains('is-open')) {
+    if (event.key === 'Escape') closeSheet();
+    else trapFocus(sheet, event);
+    return;
+  }
+  if (!confirmReset.hidden) {
+    if (event.key === 'Escape') closeConfirmReset();
+    else trapFocus(confirmReset, event);
   }
 });
 
@@ -576,6 +789,7 @@ function init() {
 
   renderTasks();
   renderOnboarding();
+  switchMotion.setAttribute('aria-checked', String(state.reduceMotion));
 
   if (screenName === 'sheet') {
     showScreen('home');

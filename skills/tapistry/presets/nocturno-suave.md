@@ -17,7 +17,7 @@ luminoso contenido. Bajo deslumbramiento para uso nocturno o entornos oscuros.
 | `surface` | `#191C1F` | Sheets, campos |
 | `ink` | `#F2F3F4` | Texto principal |
 | `inkSecondary` | `#9AA0A6` | Texto de apoyo (~6,4:1 sobre surface) |
-| `inkTertiary` | `#6B7177` | Placeholder/disabled |
+| `inkTertiary` | `#6B7177` | Solo disabled/decorativo (≥3:1, no para texto) |
 | `border` | `#2B2F33` | Filete 1 px decorativo |
 | `fieldBorder` | `#737A82` | Borde de campo (≥3:1) |
 | `accent` | `#8AB4F8` | Acento luminoso |

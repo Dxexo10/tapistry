@@ -16,7 +16,7 @@ ruido visual. El carácter viene del ritmo y del tacto, no del color.
 | `surface` | `#FFFFFF` | Sheets, campos |
 | `ink` | `#111111` | Texto/icono principal |
 | `inkSecondary` | `#6B6B6B` | Texto de apoyo (~5,3:1 sobre blanco) |
-| `inkTertiary` | `#A3A3A3` | Placeholder/disabled (no para texto normal) |
+| `inkTertiary` | `#8A8A8A` | Solo disabled/decorativo (≥3:1, no para texto) |
 | `border` | `#E4E4E1` | Filete 1 px decorativo |
 | `fieldBorder` | `#767676` | Borde de campo (≥3:1) |
 | `accent` | `#1D4ED8` | Único acento; botones/links/estado |

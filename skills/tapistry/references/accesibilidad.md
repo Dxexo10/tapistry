@@ -58,8 +58,9 @@ final: se diseña con el flujo.
 ## Color y estado
 
 - Nunca comuniques estado solo con color: añade icono, texto o forma.
-- Contraste medido con script en default, pressed, disabled, focus, error y ambos
-  temas si existen. No estimes a ojo.
+- Contraste medido con script por pareja de roles en cada tema (texto, UI, foco,
+  bordes, placeholder); los estados que aplican opacidad (pressed/disabled) se
+  verifican en render. No estimes a ojo.
 - Texto sobre imágenes: usa overlay/scrim suficiente o evita texto sobre foto.
 - Borde de campo, icono y foco deben tener ≥3:1 contra su fondo.
 - Placeholder no es label; el label visible debe cumplir contraste.
@@ -99,7 +100,7 @@ final: se diseña con el flujo.
 - [ ] Orden de lectura coincide con el visual; decorativos ocultos.
 - [ ] Objetivos ≥44/48 con separación ≥8; `hitSlop` en iconos.
 - [ ] Texto al tamaño máximo sin cortes ni solapes.
-- [ ] Contraste medido en todos los estados y temas.
+- [ ] Contraste medido por roles en todos los temas; estados con opacidad verificados en render.
 - [ ] Errores de formulario anunciados y recuperables.
 - [ ] Foco visible con teclado; Escape cierra overlays; foco devuelto al cerrar.
 - [ ] Arrastres con alternativa; estado nunca solo por color.

@@ -72,7 +72,8 @@ Reglas:
   progreso/cambio de estado; al soltar, `Light` o el haptic de la acción.
 - Arrastrar para reordenar: haptic `Light` al elevar y `Medium` al soltar en sitio.
 - Swipe para acción: `Light` al abrir; la acción en sí lleva su propio haptic al
-  confirmarse. Acción destructiva: confirmación + `Warning`.
+  confirmarse. Acción destructiva confirmada: `Heavy`; `Warning` solo para
+  advertencias o límites alcanzados.
 - Deslizar un sheet: no des vibración por cada píxel; `Light` al cruzar un detent
   si la UI lo soporta, o ninguno.
 
@@ -92,6 +93,9 @@ Reglas:
   mover el layout; el haptic de éxito/error va al concluir.
 - El estado se comunica con color + forma/texto, nunca solo color.
 - `accessibilityState={{ disabled, busy, selected }}` refleja el estado real.
+- `TactilePressable` cubre default, pressed, focus, disabled, selected y loading.
+  El estado **error** lo aporta el componente de producto (`TextField`/`Button`):
+  borde/icono/label + anuncio al lector, sin cambiar el tamaño.
 
 ## Movimiento reducido y preferencias
 
@@ -106,48 +110,63 @@ Reglas:
 ## Receta reutilizable (React Native + Reanimated)
 
 ```tsx
+import { useState } from 'react';
 import { Pressable, type PressableProps } from 'react-native';
 import Animated, {
   useAnimatedStyle, useSharedValue, useReducedMotion,
   withSpring, withTiming,
 } from 'react-native-reanimated';
-import * as Haptics from 'expo-haptics';
+import { playHaptic, type HapticKind } from './haptics';
+import { tokens } from './tokens';
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
-
-type HapticKind = 'none' | 'selection' | 'light' | 'medium' | 'heavy';
-
-const playHaptic = (kind: HapticKind) => {
-  if (kind === 'selection') Haptics.selectionAsync();
-  else if (kind === 'light') Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-  else if (kind === 'medium') Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
-  else if (kind === 'heavy') Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy);
-};
 
 export function TactilePressable({
   haptic = 'light',
   disabled,
+  loading = false,
+  selected = false,
+  style,
   onPressIn,
   onPressOut,
   onPress,
-  style,
+  onFocus,
+  onBlur,
   ...rest
-}: PressableProps & { haptic?: HapticKind }) {
+}: PressableProps & {
+  haptic?: HapticKind;
+  loading?: boolean;
+  selected?: boolean;
+}) {
   const pressed = useSharedValue(0);
   const reduceMotion = useReducedMotion();
+  const [focused, setFocused] = useState(false);
+  const isDisabled = !!disabled;
+  const isBlocked = isDisabled || loading;
 
   const animatedStyle = useAnimatedStyle(() => ({
-    transform: [{ scale: reduceMotion ? 1 : 1 - pressed.value * 0.03 }],
-    opacity: 1 - pressed.value * 0.08,
+    transform: [{ scale: reduceMotion || isBlocked ? 1 : 1 - pressed.value * 0.03 }],
+    opacity: isDisabled ? 0.4 : 1 - pressed.value * 0.08,
   }));
+
+  const focusStyle =
+    focused && !isBlocked
+      ? ({ outlineWidth: 2, outlineColor: tokens.color.focus,
+           outlineOffset: 2, outlineStyle: 'solid' } as const)
+      : null;
 
   return (
     <AnimatedPressable
       {...rest}
-      disabled={disabled}
-      accessibilityState={{ disabled: !!disabled, ...(rest.accessibilityState ?? {}) }}
+      disabled={isBlocked}
+      accessibilityState={{
+        ...(rest.accessibilityState ?? {}),
+        disabled: isDisabled,
+        busy: loading || rest.accessibilityState?.busy,
+        selected: selected || rest.accessibilityState?.selected,
+      }}
       onPressIn={(e) => {
-        if (!disabled) pressed.value = withTiming(1, { duration: 90 });
+        if (!isBlocked) pressed.value = withTiming(1, { duration: 90 });
         onPressIn?.(e);
       }}
       onPressOut={(e) => {
@@ -155,10 +174,12 @@ export function TactilePressable({
         onPressOut?.(e);
       }}
       onPress={(e) => {
-        if (!disabled && haptic !== 'none') playHaptic(haptic);
+        if (!isBlocked && haptic !== 'none') void playHaptic(haptic);
         onPress?.(e);
       }}
-      style={[style, animatedStyle]}
+      onFocus={(e) => { setFocused(true); onFocus?.(e); }}
+      onBlur={(e) => { setFocused(false); onBlur?.(e); }}
+      style={[style, animatedStyle, focusStyle]}
     />
   );
 }

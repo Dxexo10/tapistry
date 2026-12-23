@@ -20,7 +20,8 @@ Detalle en [`skills/tapistry/SKILL.md`](skills/tapistry/SKILL.md).
 | Tab, segmento, chip, picker | `selectionAsync` |
 | Toggle / switch / botón secundario | `impactAsync(Light)` |
 | Acción primaria / confirmar | `impactAsync(Medium)` |
-| Destructivo confirmado / soltar en su sitio | `impactAsync(Heavy)` (raro) |
+| Destructivo confirmado | `impactAsync(Heavy)` (raro) |
+| Soltar un ítem arrastrado en su sitio | `impactAsync(Medium)` |
 | Éxito / error / advertencia | `notificationAsync(Success/Warning/Error)` |
 | Scroll, teclado, repetición <150 ms, disabled | **nunca** |
 
@@ -64,8 +65,9 @@ Un haptic por intención. El haptic nunca es el único feedback.
   espacio > color; máximo 3 niveles de énfasis.
 - **Grid (12 columnas):** márgenes 16–20, gutter 12–16; 12 / 6+6 / 4+4+4; ancho
   máximo de contenido en tablet.
-- **Contraste (Contrast):** AA 4.5:1 / 3:1 medido en todos los estados y temas;
-  jerarquía también por tamaño/espacio; nunca solo color.
+- **Contraste (Contrast):** AA 4.5:1 / 3:1 medido por roles en cada tema con
+  script; estados con opacidad verificados en render; jerarquía también por
+  tamaño/espacio; nunca solo color.
 - **Consistencia (Consistency):** mismos tokens, componentes, haptics, motion y copy
   en toda la app y convención de plataforma.
 

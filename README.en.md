@@ -20,6 +20,9 @@ contract and patterns. Run it and open `http://127.0.0.1:4173/`:
 node example/server.mjs
 ```
 
+> Note: this is a visual prototype (HTML/CSS/JS), not a React Native app. The RN
+> templates live in `skills/tapistry/assets/` and are not compiled in this repo.
+
 <p align="center">
   <img src="docs/screenshots/home-tinta.png" alt="Today screen, tinta-minimal preset" width="210" />
   <img src="docs/screenshots/onboarding.png" alt="Onboarding Carousel" width="210" />
@@ -77,6 +80,27 @@ cmd skills add Dxexo10/tapistry --global
 Optimized for **React Native + Expo + TypeScript** (Reanimated, Gesture Handler,
 FlashList, expo-haptics, RNTL, Maestro/Detox). The touch, token, accessibility and
 pattern principles apply to any mobile platform; see "Alcance y stack" in `SKILL.md`.
+
+## Quick start
+
+1. Read `skills/tapistry/SKILL.md` and the project's `PRODUCT.md`/tokens.
+2. Copy `skills/tapistry/assets/` (or use your own tokens in `tokens.ts`).
+3. Pick a preset in `skills/tapistry/presets/` only if the project has no identity
+   of its own.
+4. Build the screen following `references/patrones-de-pantalla.md` and the touch
+   contract in `references/tacto.md`.
+5. Verify with `scripts/` and the checklist in `SKILL.md`.
+
+## Visual presets
+
+`tinta-minimal` (default recommendation), `papel-calido` and `nocturno-suave`.
+None is mandatory: the brief and project tokens win. Contrast for each preset is
+measured in `skills/tapistry/references/contraste-medido.md`.
+
+## Modes
+
+- **Full** (default): real products.
+- **Light**: single screen, no persistence or backend.
 
 ## Validate locally
 

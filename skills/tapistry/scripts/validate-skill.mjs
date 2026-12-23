@@ -6,7 +6,9 @@ import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const skillDir = path.resolve(here, '..');
+const repoDir = path.resolve(skillDir, '..', '..');
 const skillFile = path.join(skillDir, 'SKILL.md');
+const marketplaceFile = path.join(repoDir, '.claude-plugin', 'marketplace.json');
 const errors = [];
 const warnings = [];
 
@@ -23,14 +25,30 @@ if (!fmMatch) {
 }
 const [, frontmatter, body] = fmMatch;
 
+const allowedTopLevel = new Set(['name', 'description', 'license', 'metadata', 'allowed-tools']);
+for (const line of frontmatter.split(/\r?\n/)) {
+  const key = line.match(/^([A-Za-z0-9_-]+):/);
+  if (key && !allowedTopLevel.has(key[1])) {
+    errors.push(`Campo de frontmatter no estándar: \`${key[1]}\`.`);
+  }
+}
+
 const field = (name) => {
   const m = frontmatter.match(new RegExp(`^${name}:\\s*(.*)$`, 'm'));
   return m ? m[1].trim().replace(/^["']|["']$/g, '') : null;
 };
 
+const metadataVersion = (() => {
+  const meta = frontmatter.match(/^metadata:\s*\n([\s\S]*?)(?=\n[A-Za-z]|$)/m);
+  if (!meta) return null;
+  const v = meta[1].match(/^\s+version:\s*(.+)$/m);
+  return v ? v[1].trim().replace(/^["']|["']$/g, '') : null;
+})();
+
 const name = field('name');
 const description = field('description');
 const dirName = path.basename(skillDir);
+const version = metadataVersion;
 
 if (!name) errors.push('Falta `name` en el frontmatter.');
 else {
@@ -49,6 +67,24 @@ else {
 }
 
 if (!field('license')) warnings.push('Sin campo `license` en el frontmatter.');
+if (!version) errors.push('Falta `metadata.version` en el frontmatter.');
+else if (!/^\d+\.\d+\.\d+$/.test(version))
+  errors.push(`\`metadata.version\` no es semver: "${version}".`);
+
+if (fs.existsSync(marketplaceFile)) {
+  try {
+    const marketplace = JSON.parse(fs.readFileSync(marketplaceFile, 'utf8'));
+    const mktVersion = marketplace?.metadata?.version;
+    if (version && mktVersion !== version)
+      errors.push(
+        `Versión del marketplace (${mktVersion ?? 'falta'}) != versión de la skill (${version}).`,
+      );
+  } catch (error) {
+    errors.push(`marketplace.json inválido: ${error.message}`);
+  }
+} else {
+  warnings.push('No se encontró .claude-plugin/marketplace.json.');
+}
 
 const bodyLines = body.split(/\r?\n/).length;
 if (bodyLines > 500)
@@ -64,19 +100,27 @@ const files = [];
   }
 })(skillDir);
 
-// Toda referencia y preset debe estar enlazado desde SKILL.md
+// Toda referencia, preset, asset y script debe estar mencionado en SKILL.md
 for (const file of files) {
+  const base = path.basename(file);
   if (file.startsWith('references/') && file.endsWith('.md')) {
     if (!body.includes(file)) errors.push(`Referencia no enlazada en SKILL.md: ${file}`);
   }
   if (file.startsWith('presets/') && file.endsWith('.md')) {
-    const base = path.basename(file, '.md');
-    if (!body.includes(base)) errors.push(`Preset no mencionado en SKILL.md: ${base}`);
+    if (!body.includes(base.replace(/\.md$/, '')))
+      errors.push(`Preset no mencionado en SKILL.md: ${base}`);
+  }
+  if ((file.startsWith('assets/') || file.startsWith('scripts/')) && base !== 'README.md') {
+    if (!body.includes(base)) errors.push(`Archivo no mencionado en SKILL.md: ${file}`);
   }
 }
 
-console.log(`Skill: ${name ?? '(sin name)'} · ${files.length} archivos · ${bodyLines} líneas de cuerpo`);
-console.log(`Enlaces desde SKILL.md: ${files.filter((f) => f.startsWith('references/')).length} referencias, ${files.filter((f) => f.startsWith('presets/')).length} presets`);
+console.log(
+  `Skill: ${name ?? '(sin name)'} v${version ?? '?'} · ${files.length} archivos · ${bodyLines} líneas de cuerpo`,
+);
+console.log(
+  `Enlaces desde SKILL.md: ${files.filter((f) => f.startsWith('references/')).length} referencias, ${files.filter((f) => f.startsWith('presets/')).length} presets`,
+);
 for (const w of warnings) console.warn('WARN', w);
 for (const e of errors) console.error('ERROR', e);
 console.log(errors.length === 0 ? 'OK: skill válida.' : `${errors.length} errores.`);

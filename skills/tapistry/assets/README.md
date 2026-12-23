@@ -6,9 +6,9 @@ system, usa sus tokens en lugar de los valores de ejemplo.
 
 | Archivo | Qué aporta |
 | --- | --- |
-| `tokens.ts` | Tokens semánticos de ejemplo (preset `tinta-minimal`), con `fieldBorder` |
+| `tokens.ts` | Tokens semánticos de ejemplo (preset `tinta-minimal`), con `fieldBorder`, `focus`, elevación y motion |
 | `haptics.ts` | Tipo `HapticKind`, mapa acción→haptic y `playHaptic` con preferencia global |
-| `tactile-pressable.tsx` | `TactilePressable`: press-in 90 ms, spring de salida, haptic y reduced motion |
+| `tactile-pressable.tsx` | `TactilePressable`: press-in 90 ms, spring de salida, haptic, reduced motion, disabled, focus, loading y selected |
 | `ejemplo-pantalla.tsx` | Pantalla `TodayScreen`: lista, estados, safe areas y botón primario |
 
 ## Requisitos en tu proyecto
@@ -35,5 +35,10 @@ system, usa sus tokens en lugar de los valores de ejemplo.
   respeta el contrato de `references/tacto.md`.
 - `TactilePressable` hereda las props de `Pressable`: pásale `accessibilityRole`,
   `accessibilityLabel`, `accessibilityState` y `testID` como en el ejemplo.
+- `TactilePressable` cubre default, pressed, focus, disabled, loading y selected.
+  El estado **error** lo aporta el componente de producto (`TextField`/`Button`),
+  con borde/icono/label y anuncio al lector.
+- `tokens.ts` es el tema claro (`tinta-minimal`); el tema oscuro de referencia está
+  en `presets/nocturno-suave.md` y se deriva de los mismos roles semánticos.
 - Estas plantillas no se compilan en este repo (no hay dependencias RN instaladas);
   son referencia para copiar y tipar en el proyecto destino.

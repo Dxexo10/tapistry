@@ -114,8 +114,8 @@ sol o con poca vista.
 ### Reglas
 
 - WCAG AA: texto normal **≥4.5:1**, texto grande y elementos de UI/iconos **≥3:1**.
-  Mide cada pareja con script en default, pressed, focus, disabled, error y en
-  todos los temas soportados.
+  Mide cada pareja de roles con script en todos los temas; pressed/disabled aplican
+  opacidad sobre el par base y se verifican en render.
 - Texto sobre imagen: scrim/overlay suficiente o evita texto sobre foto.
 - Placeholder no sustituye el label; el label visible cumple contraste.
 - Ejerza contraste de jerarquía con tamaño, peso y espacio antes de depender del color.
@@ -168,5 +168,5 @@ el sistema es predecible.
 - [ ] Espacio: todo en la escala de 4 pt; proximidad y ritmo consistentes.
 - [ ] Jerarquía: un foco y un primary por pantalla; máximo 3 niveles de énfasis.
 - [ ] Grid: alineación a márgenes/columnas; 6+6, 4+4+4; ancho máximo en tablet.
-- [ ] Contraste: AA medido en todos los estados y temas; no solo color.
+- [ ] Contraste: AA medido por roles en todos los temas; estados con opacidad verificados en render; no solo color.
 - [ ] Consistencia: tokens/componentes/haptics/motion/copy únicos en toda la app.

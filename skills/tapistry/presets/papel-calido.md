@@ -16,7 +16,7 @@ texto largo, lectura o trabajo personal.
 | `surface` | `#FFFDF8` | Campos/sheets |
 | `ink` | `#1E1B16` | Texto principal |
 | `inkSecondary` | `#6B6255` | Texto de apoyo (~5,5:1 sobre papel) |
-| `inkTertiary` | `#A3988A` | Placeholder/disabled |
+| `inkTertiary` | `#877C6E` | Solo disabled/decorativo (≥3:1, no para texto) |
 | `border` | `#E4DCCB` | Filete 1 px decorativo |
 | `fieldBorder` | `#7D7264` | Borde de campo (≥3:1) |
 | `accent` | `#8A5A2B` | Bronce sobrio |

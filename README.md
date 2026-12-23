@@ -17,6 +17,9 @@ Prototipo web autocontenido (sin dependencias) que aplica los tokens, el contrat
 táctil y los patrones de Tapistry. Sirve para ver el sistema y como base de las
 capturas del README.
 
+> Nota: es un prototipo visual (HTML/CSS/JS), no una app React Native. Las
+> plantillas RN están en `skills/tapistry/assets/` y no se compilan en este repo.
+
 ```bash
 node example/server.mjs
 # http://127.0.0.1:4173/

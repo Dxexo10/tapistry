@@ -53,7 +53,7 @@ app/**               router, providers, layout
 
 - Variantes: `primary` (acento relleno, haptic `medium`), `secondary` (superficie
   con borde, `light`), `ghost` (solo texto/icono, `light`), `destructive` (danger +
-  confirmación, `warning` al confirmar).
+  confirmación, `heavy` al confirmar; raro).
 - Alturas mínimas 44 pt iOS / 48 dp Android; padding horizontal 16–20.
 - `loading` deshabilita, muestra spinner en el lugar del icono y mantiene el ancho.
 - Label con verbo concreto; sin mayúsculas forzadas si no son estilo del producto.
@@ -112,7 +112,7 @@ app/**               router, providers, layout
 
 - Solo para confirmaciones críticas o destructivas; no como modal de formulario.
 - Título, breve explicación, acción cancelar y acción destructiva.
-- Acción destructiva con `warning` haptic y, si posible, alternativa de undo.
+- Acción destructiva con `heavy` haptic al confirmar y, si posible, alternativa de undo.
 
 **Badge**
 

@@ -3,6 +3,34 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 Versión del plugin y de la skill: `1.0.1`.
 
+## [Unreleased]
+
+### Corregido
+
+- Mapa de haptics unificado: destructivo confirmado = `heavy`; `warning` solo para
+  advertencias o límites; soltar arrastrando = `medium`.
+- Tokens: `inkTertiary` reservado a disabled/decorativo (≥3:1) y placeholder con
+  `inkSecondary`; nombres táctiles alineados con `assets/tokens.ts`, que ahora
+  incluye elevación, pesos, line-height y `stagger`.
+- `ejemplo-pantalla-minima.md` coincide con `assets/ejemplo-pantalla.tsx`
+  (`fieldBorder`, `onAddTask`, `Text` de React Native).
+- `TactilePressable` cubre disabled (`opacity 0.4`), focus, loading y selected;
+  el estado error se delega al componente de producto y se documenta.
+- `check-contrast.mjs` mide 57 pares (incluye `inkTertiary`, `focus` y estados
+  sobre fondo) y falla si `assets/tokens.ts` o `example/styles.css` divergen de
+  los presets.
+- `validate-skill.mjs` rechaza campos de frontmatter no estándar, valida
+  `metadata.version` frente a `marketplace.json` y exige que assets y scripts se
+  mencionen en `SKILL.md`; los disparadores de `when_to_use` pasan a `description`.
+- CI: comprueba sintaxis de scripts y demo, y que `contraste-medido.md` esté
+  actualizado.
+- Demo: confirmación + Deshacer en el borrado destructivo, error de formulario
+  visible y anunciado, focus trap/`inert` en sheet y dialog, reduced motion del
+  sistema, slides inactivos ocultos, foco/anuncio al cambiar de tab, sheet
+  arrastrable y umbral de swipe por ancho/velocidad.
+- `README.en.md` recupera paridad con el README español (quick start, presets,
+  modos) y ambos avisan de que la demo es un prototipo web.
+
 ## [1.0.1] — 2026-12-23
 
 ### Corregido

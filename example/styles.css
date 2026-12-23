@@ -5,7 +5,7 @@
   --surface: #ffffff;
   --ink: #111111;
   --ink2: #6b6b6b;
-  --ink3: #a3a3a3;
+  --ink3: #8a8a8a;
   --border: #e4e4e1;
   --field-border: #767676;
   --accent: #1d4ed8;
@@ -13,6 +13,7 @@
   --danger: #b42318;
   --success: #1f7a3e;
   --warning: #9a6700;
+  --focus: #1d4ed8;
   --scrim: rgba(17, 17, 17, 0.34);
 }
 
@@ -21,7 +22,7 @@
   --surface: #fffdf8;
   --ink: #1e1b16;
   --ink2: #6b6255;
-  --ink3: #a3988a;
+  --ink3: #877c6e;
   --border: #e4dccb;
   --field-border: #7d7264;
   --accent: #8a5a2b;
@@ -29,6 +30,7 @@
   --danger: #a92a1f;
   --success: #2f6b3f;
   --warning: #8f5f00;
+  --focus: #8a5a2b;
   --scrim: rgba(30, 27, 22, 0.34);
 }
 
@@ -45,6 +47,7 @@
   --danger: #f97066;
   --success: #4ade80;
   --warning: #fbbf24;
+  --focus: #8ab4f8;
   --scrim: rgba(0, 0, 0, 0.5);
 }
 
@@ -88,7 +91,7 @@ button {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 
@@ -190,11 +193,12 @@ button {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tactile,
-  .card,
-  .sheet,
-  .scrim {
+  *,
+  *::before,
+  *::after {
     transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 
@@ -935,7 +939,7 @@ h1 {
 }
 
 .field::placeholder {
-  color: var(--ink3);
+  color: var(--ink2);
 }
 
 .chip-row {
@@ -964,4 +968,113 @@ h1 {
 
 .sheet-form .btn-primary {
   margin-top: 4px;
+}
+
+.sheet.is-dragging {
+  transition: none;
+}
+
+.field-error {
+  margin: -4px 0 0;
+  font-size: 13px;
+  color: var(--danger);
+}
+
+.field[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+/* ---------- dialog & snackbar ---------- */
+
+.scrim--dialog {
+  z-index: 12;
+}
+
+.dialog {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 13;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+}
+
+.dialog h2 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.dialog p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink2);
+}
+
+.dialog-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.btn-secondary,
+.btn-danger {
+  flex: 1;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: var(--r-sm);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-secondary {
+  background: transparent;
+  border: 1px solid var(--field-border);
+  color: var(--ink);
+}
+
+.btn-danger {
+  background: var(--danger);
+  border: 1px solid var(--danger);
+  color: var(--bg);
+}
+
+.snackbar {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+  z-index: 14;
+  min-height: 48px;
+  padding: 8px 8px 8px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--ink);
+  color: var(--bg);
+  border-radius: var(--r-sm);
+  font-size: 14px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.snackbar-action {
+  min-height: 36px;
+  padding: 0 10px;
+  border: 0;
+  background: none;
+  color: var(--bg);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
 }

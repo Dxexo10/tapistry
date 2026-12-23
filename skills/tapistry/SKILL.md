@@ -1,11 +1,10 @@
 ---
 name: tapistry
-description: Actívala cuando construyas, refines o audites una interfaz móvil —React Native/Expo, iOS o Android— con pantallas, navegación, listas, formularios, gestos, haptics y motion. Aplica un diseño serio y minimalista, feedback táctil satisfactorio, accesibilidad y rendimiento.
+description: Actívala cuando construyas, refines o audites una interfaz móvil —React Native/Expo, iOS o Android— con pantallas, navegación, listas, formularios, gestos, haptics y motion. Aplica un diseño serio y minimalista, feedback táctil satisfactorio, accesibilidad y rendimiento. También dispara con: tab bar, bottom sheet, swipe cards, onboarding carousel, floating action button/FAB, press feedback, haptic, gestos con Reanimated, pantalla móvil, safe area, dark mode móvil, accesibilidad móvil, i18n/RTL.
 license: MIT
 metadata:
   version: 1.0.1
   author: Diego (Dxexo10)
-when_to_use: "También dispara con: tab bar, bottom sheet, swipe cards, onboarding carousel, floating action button/FAB, press feedback, haptic, gestos con Reanimated, pantalla móvil, safe area, dark mode móvil, accesibilidad móvil, i18n/RTL."
 ---
 
 # Tapistry — móvil serio, minimalista y táctil
@@ -72,7 +71,8 @@ sustituye las herramientas. No cambies las reglas de tacto, accesibilidad ni cra
 | [`references/glosario.md`](references/glosario.md) | dudes del nombre canónico de un concepto o patrón |
 
 **Plantillas de código copiables** en `assets/`: `tokens.ts`, `haptics.ts`,
-`tactile-pressable.tsx` y `ejemplo-pantalla.tsx` (ver `assets/README.md`).
+`tactile-pressable.tsx` y `ejemplo-pantalla.tsx` (referencia no compilada en este
+repo; ver `assets/README.md`).
 
 **Scripts de validación** en `scripts/`: `validate-skill.mjs`, `check-links.mjs`
 y `check-contrast.mjs` (`--write` regenera `references/contraste-medido.md`).
@@ -218,7 +218,8 @@ Detalle en [`references/tokens.md`](references/tokens.md); plantilla en
 - Radios: 8 campos, 12 tarjetas/sheets; elevación: borde 1 px **o** sombra.
 - Movimiento: 90 ms press-in, 150 ms estado, 250–300 ms transición; springs para
   soltar y sheets; solo `transform`/`opacity`.
-- Contraste AA medido con script en todos los estados y temas.
+- Contraste AA medido con script por pares de roles en cada tema; estados con
+  opacidad verificados en render.
 
 ## 7. Tacto y haptics (resumen no negociable)
 
