@@ -38,3 +38,4 @@ Primera versión completa de Tapistry.
 
 - Token `fieldBorder` (≥3:1) separado de `border` decorativo en tokens y presets.
 - Contraste de los tres presets medido con script y documentado.
+- CI: `actions/checkout` actualizado a `v7` (soporte de repositorios SHA-256, añadido en v6.0.3).
