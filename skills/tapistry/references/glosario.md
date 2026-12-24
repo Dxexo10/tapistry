@@ -52,6 +52,9 @@ Detalle y aplicación móvil en [`leyes-ux.md`](leyes-ux.md).
 | **Badge** | Etiqueta breve de estado o categoría, con texto además del color |
 | **Tooltip** | Ayuda contextual breve; nunca para acciones ni datos críticos |
 | **Skeleton** | Placeholder con la forma del contenido final durante la carga |
+| **Accordion** | Sección colapsable que expande contenido y empuja lo siguiente |
+| **InlineAlert** | Aviso contextual no flotante con variantes info/success/warning/error |
+| **Feature card** | Tarjeta con icono/imagen, título, texto y acción |
 | **List item** | Fila de lista con altura mínima y separador |
 
 ## Tacto y movimiento

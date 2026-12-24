@@ -33,14 +33,17 @@ app/**               router, providers, layout
 | `Button` | Variantes: primary, secondary, ghost, destructive |
 | `IconButton` | 44/48 de área; `hitSlop` si el glifo es menor |
 | `Avatar` | Iniciales o imagen; mismo tamaño en lista y detalle |
+| `FeatureCard` | Icono/imagen + título + texto + acción; reutiliza Button link |
 | `Progress` | Determinado si se conoce el avance; indeterminado si no |
 | `FAB` | Acción primaria única; reglas en [`patrones-interaccion.md`](patrones-interaccion.md) |
 | `TextField` / `TextArea` | Label visible, error, ayuda, estados |
 | `SearchBar` | Foco, limpiar, cancelar y debounce |
 | `DatePicker` / `TimePicker` | Nativo o sheet coherente; nunca texto libre sin formato |
 | `Select` / `Picker` | Sheet nativo o lista con búsqueda |
-| `Switch` / `Checkbox` / `Radio` | Estado + label + haptic de toggle |
-| `SegmentedControl` / `Chip` | Selección con `selection` haptic |
+| `Switch` / `Checkbox` / `Radio` | Estado + label + haptic de toggle; fila completa táctil |
+| `SegmentedControl` / `Chip` | Selección con `selection` haptic; wrap si son muchos |
+| `Accordion` | Colapsado/expandido, flecha que rota, contenido que empuja |
+| `InlineAlert` | Aviso en contexto: info/success/warning/error con icono + texto |
 | `ListItem` | 56 pt mínimo, leading/trailing, filete |
 | `EmptyState` | Qué está vacío + por qué + acción concreta |
 | `ErrorState` | Qué falló + reintentar; sin datos falsos |
@@ -86,10 +89,53 @@ app/**               router, providers, layout
 **Switch / checkbox / radio**
 
 - Área táctil completa de la fila; label a la izquierda.
+- El checkbox de fila es un objetivo completo: padding horizontal/vertical de la
+  fila (min 44/48), no solo el cuadradito. El estado seleccionado se distingue por
+  relleno + icono/indicador, no solo por color.
 - Cambio de estado inmediato + haptic `light` (no `selection` si es toggle).
-- `accessibilityRole="switch"` y `accessibilityState={{ checked }}`.
+- `accessibilityRole="switch"` / `"checkbox"` y `accessibilityState={{ checked }}`.
 - No uses switch para acciones que requieren confirmación o guardado posterior sin
   indicarlo (guarda al instante o muestra estado "guardando").
+
+**Accordion**
+
+- Cabecera = objetivo táctil completo con título; `accessibilityRole="button"` (o
+  `header` + control) y `accessibilityState={{ expanded }}`; alterna al tocar.
+- Estado visual: flecha/indicador gira o cambia de forma sin mover sus dimensiones
+  ni el layout; contenido oculto no recibe foco ni es leído (`display`/`height`
+  animado o montaje controlado).
+- Expandir empuja el contenido siguiente; no uses overlays ni cambies el ancho.
+- Un solo abierto si el dominio lo pide (acordeón) o varios independientes; no
+  mezcles ambos comportamientos sin decirlo.
+- Animación contenida (150–250 ms, `transform`/`clip`/altura según plataforma);
+  reduced motion → cambio instantáneo o fade 120 ms. Sin rebotes.
+- Contenido puede ser texto/rótulos; si es largo, scroll interno solo si el
+  contenedor lo delimita. Nunca anides acordeones sin necesidad.
+
+**InlineAlert**
+
+- Aviso dentro del flujo (no flotante): icono + texto + acción opcional; variantes
+  `info`, `success`, `warning`, `error` con rol semántico (no solo color) y una
+  `accessibilityRole="alert"` cuando aparece dinámicamente.
+- Tono y texto deben coincidir: un icono de error con mensaje optimista es un error
+  de contenido. Mantén altura mínima para que el icono opcional no mueva el layout.
+- Padding y radio del sistema; texto con contraste AA sobre la superficie de la
+  variante (mide el par en claro/oscuro). No uses un snackbar para un aviso
+  persistente que debe quedarse en pantalla.
+- No apiles varios `InlineAlert` seguidos: agrupa o resume; en errores de
+  formulario, además del alert usa el error del campo correspondiente.
+
+**FeatureCard**
+
+- Icono/ilustración opcional + título + texto breve + acción (a menudo `Button`
+  link o chevron); un solo foco primario por tarjeta.
+- Reutiliza el Button del sistema para la acción (no un botón ad-hoc); el bloque
+  completo puede ser táctil solo si toda la tarjeta navega; si hay acción dentro,
+  evita tap anidado ambiguo.
+- Usa superficie/borde del sistema, sin sombras decorativas ni tarjetas anidadas;
+  texto que no quepa se trunca con alternativa o se expande en detalle.
+- `accessibilityLabel`/rol coherente si toda la tarjeta es un botón; título como
+  header si aplica.
 
 **ListItem**
 
