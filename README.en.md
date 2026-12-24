@@ -22,6 +22,7 @@ node example/server.mjs
 
 > Note: this is a visual prototype (HTML/CSS/JS), not a React Native app. The RN
 > templates live in `skills/tapistry/assets/` and are not compiled in this repo.
+> Screenshots reflect the current demo version (v2.0.0).
 
 <p align="center">
   <img src="docs/screenshots/home-tinta.png" alt="Today screen, tinta-minimal preset" width="210" />

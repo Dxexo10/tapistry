@@ -19,6 +19,7 @@ capturas del README.
 
 > Nota: es un prototipo visual (HTML/CSS/JS), no una app React Native. Las
 > plantillas RN están en `skills/tapistry/assets/` y no se compilan en este repo.
+> Las capturas corresponden a la versión actual de la demo (v2.0.0).
 
 ```bash
 node example/server.mjs

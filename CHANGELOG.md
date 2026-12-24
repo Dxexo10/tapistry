@@ -50,6 +50,8 @@ Versión del plugin y de la skill: `2.0.0`.
 
 ### Corregido
 
+- Capturas de `docs/screenshots/` regeneradas con la demo v2.0.0 (390×844) y
+  READMEs actualizados con la nota de versión.
 - Mapa de haptics unificado: destructivo confirmado = `heavy`; `warning` solo para
   advertencias o límites; soltar arrastrando = `medium`.
 - Tokens: `inkTertiary` reservado a disabled/decorativo (≥3:1) y placeholder con
