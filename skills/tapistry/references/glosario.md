@@ -17,6 +17,8 @@ documentación en español para evitar ambigüedad y mantener consistencia).
 | **Elevation** | Nivel de sombra/borde; borde **o** sombra, nunca ambos a la vez |
 | **Dynamic Type** | Escalado de texto del sistema; el layout debe soportarlo |
 | **Reduced motion** | Preferencia del usuario para eliminar movimiento no esencial |
+| **Handoff** | Paso de tokens, componentes y estados del diseño a código y pruebas |
+| **Prototype** | Modelo navegable para validar interacciones antes de programar |
 
 ## Leyes de UX
 

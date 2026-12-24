@@ -7,6 +7,18 @@ Versión del plugin y de la skill: `2.0.0`.
 
 ### Añadido
 
+- Nueva referencia `diseno-figma-y-handoff.md`: sistema de diseño en la herramienta
+  (estilos, variantes, propiedades, instancias anidadas, auto layout), prototipado,
+  shell móvil, handoff y checklist.
+- `componentes.md`: `Accordion`, `InlineAlert`, `FeatureCard` y checkbox de fila
+  completa con área táctil completa.
+- `navegacion.md` / `movimiento-y-gestos.md`: shell con barras fijas, fade inferior,
+  header sticky, subpágina con scrim/back de área amplia y pressed con profundidad
+  contenida.
+- `tokens.md` / `fundamentos-visuales.md`: radios concéntricos, grosor único de 1 px
+  e iconos con variante clara/oscura.
+- Limpieza de menciones de marca en documentación y CSS (se conserva solo el nombre
+  técnico obligatorio del archivo de verificación de enlaces de iOS).
 - Nueva referencia `leyes-ux.md`: las 12 leyes de UX (pregnancia, Hick, Tesler,
   proximidad, posición serial, Fitts, Parkinson, aislamiento, Pareto, Zeigarnik,
   Miller y Jakob) aplicadas a decisiones móviles, con checklist.

@@ -50,6 +50,7 @@ sustituye las herramientas. No cambies las reglas de tacto, accesibilidad ni cra
 | [`references/tema-y-sistema.md`](references/tema-y-sistema.md) | definas tema claro/oscuro, preferencia del sistema, status bar, splash o app switcher |
 | [`references/fundamentos-visuales.md`](references/fundamentos-visuales.md) | apliques espacio, jerarquía, grid de 12 columnas, contraste y consistencia |
 | [`references/leyes-ux.md`](references/leyes-ux.md) | apliques leyes de UX (Hick, Fitts, Miller, Jakob, Tesler…) a decisiones móviles |
+| [`references/diseno-figma-y-handoff.md`](references/diseno-figma-y-handoff.md) | pases de sistema de diseño/Figma a componentes, estados, prototipo y handoff |
 | [`references/direccion-de-arte.md`](references/direccion-de-arte.md) | definas una identidad propia y evites el diseño genérico de IA |
 | [`references/tacto.md`](references/tacto.md) | diseñes press states, haptics, botones, toggles o cualquier respuesta al toque |
 | [`references/movimiento-y-gestos.md`](references/movimiento-y-gestos.md) | uses springs, transiciones, gestos, sheets arrastrables o reduced motion |
