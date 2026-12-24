@@ -37,10 +37,19 @@ y consistentes.
   volver ni cuesten más de 300 ms.
 - Modal: sheet para tareas cortas y opcionales; pantalla completa solo si el flujo
   es profundo y tiene URL/ruta propia.
+- **Subpágina:** slide/push con dirección y scrim sobre la anterior; vuelve con back
+  del sistema y con el botón del header (área táctil ≥44/48). Ver
+  [`navegacion.md`](navegacion.md).
 - Evita que un sheet se sienta como una segunda app: mismo sistema visual que el
   resto.
 - Respeta la dirección: push entra desde el lateral en iOS y vuelve con swipe;
   Android mantiene back/predictive back.
+- **Fade inferior/sticky:** el degradado sobre la barra inferior es estático (no
+  animes el contenido bajo él); al colapsar un header grande usa `useAnimatedScrollHandler`
+  en worklet, no `setState` por frame.
+- **Pressed con profundidad:** si usas una variante visual de "hundirse" (sombra
+  interior/cambio de tono sutil), limítala a 90–150 ms, sin rebotes ni sombras
+  decorativas persistentes; reduced motion usa cambio de tono o opacidad.
 
 ## Gestos
 

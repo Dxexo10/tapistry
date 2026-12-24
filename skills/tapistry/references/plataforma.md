@@ -9,7 +9,7 @@ familiar) está detallada en [`leyes-ux.md`](leyes-ux.md).
 
 | Aspecto | iOS (HIG) | Android (Material 3) |
 | --- | --- | --- |
-| Fuente | SF Pro (sistema) | Roboto (sistema) |
+| Fuente | Del sistema | Del sistema |
 | Target mínimo | 44 pt | 48 dp |
 | Estado pressed | Cambio de opacidad/tono; sin ripple | Ripple nativo (`android_ripple`) + estado |
 | Back | Swipe desde el borde + botón back | Botón/gesto back + predictive back |

@@ -55,7 +55,7 @@
   --r-sm: 8px;
   --r-md: 12px;
   --r-full: 999px;
-  --font-sans: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'SF Pro Text', Roboto, sans-serif;
+  --font-sans: system-ui, 'Segoe UI', Roboto, sans-serif;
   --font-serif: Georgia, 'Times New Roman', serif;
 }
 

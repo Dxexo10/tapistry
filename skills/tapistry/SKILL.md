@@ -232,7 +232,7 @@ Detalle en [`references/tokens.md`](references/tokens.md); plantilla en
   `fieldBorder`, `accent`) y tema claro por defecto; `fieldBorder` (≥3:1) va
   separado de `border` decorativo; oscuro solo si se pide, derivado de los mismos
   tokens.
-- Tipografía: sistema (SF Pro / Roboto), escala fija, cifras con `tabular-nums`,
+- Tipografía: fuente del sistema de la plataforma, escala fija, cifras con `tabular-nums`,
   sin `clamp`; soporta Dynamic Type.
 - Radios: 8 campos, 12 tarjetas/sheets; elevación: borde 1 px **o** sombra.
 - Movimiento: 90 ms press-in, 150 ms estado, 250–300 ms transición; springs para

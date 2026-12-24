@@ -27,7 +27,7 @@ Grid de **4 pt**. Escala de referencia:
 
 | Token | Valor | Nota |
 | --- | --- | --- |
-| `touch.ios` | 44 pt | Mínimo de Apple HIG |
+| `touch.ios` | 44 pt | Mínimo de las convenciones de interacción de iOS |
 | `touch.android` | 48 dp | Mínimo Material 3 |
 | `touch.min` | 24 CSS px | Mínimo absoluto WCAG 2.5.8; nunca como objetivo |
 | `touch.hitSlop` | 12 | Ampliación invisible en iconos pequeños (4–12) |
@@ -38,8 +38,8 @@ Grid de **4 pt**. Escala de referencia:
 
 ## Tipografía
 
-Usa la fuente del sistema (SF Pro en iOS, Roboto en Android) salvo marca definida.
-Escala base (ajustable al proyecto, pero fija, sin `clamp`):
+Usa la fuente del sistema de cada plataforma salvo marca definida. Escala base
+(ajustable al proyecto, pero fija, sin `clamp`):
 
 | Rol | Tamaño | Peso | Line-height | Uso |
 | --- | --- | --- | --- | --- |
@@ -102,6 +102,16 @@ Reglas:
 - Elevación: `0` plano con borde 1 px, `1` sombra muy sutil, `2` sheet/modal.
 - **Nunca** borde y sombra a la vez como "ghost card"; elige uno.
 - Sombras discretas: opacidad baja, blur amplio, nunca como decoración.
+- **Radios concéntricos:** al anidar una forma dentro de otra con padding, el radio
+  exterior = radio interior + inset (p. ej. card 12 con padding 4 → hijo 8). Si no
+  hay inset, comparten radio solo si están al ras; nunca un hijo con radio mayor
+  que el padre.
+- **Grosores:** un solo grosor (1 px/hairline) para filetes y contornos del sistema;
+  el anillo de foco (2–3 px) es la excepción intencional. No mezcles 1 y 2 px sin
+  razón.
+- **Iconos:** una sola familia y tamaño (24) con trazo consistente; variante clara u
+  oscura según el tema/token (no dos assets distintos si el tint basta). Los
+  direccionales se espejan en RTL (ver `i18n-rtl.md`); los logos/fotos no.
 
 ## Movimiento (tokens)
 

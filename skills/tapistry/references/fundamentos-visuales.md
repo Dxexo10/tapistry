@@ -29,6 +29,8 @@ respiro. No es espacio sobrante que haya que llenar de tarjetas o adornos.
 - **Proximidad:** lo relacionado va junto (8–12); los grupos, separados (24–32);
   los márgenes de pantalla, 16–20; más aire **arriba** de un encabezado que debajo.
 - Ritmo vertical consistente: misma separación entre secciones e ítems en todo el flujo.
+- **Radios concéntricos:** si anidas una forma dentro de otra con inset, el radio
+  exterior = radio interior + inset (ver `tokens.md`).
 - Márgenes de pantalla consistentes; el texto nunca toca el borde.
 - El espacio alrededor de la acción primaria es mayor que el de los controles
   secundarios (el aire también jerarquiza).

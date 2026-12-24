@@ -91,6 +91,44 @@ app/
 - Configuración de `scheme`, universal links/App Links, cold start, guards y
   validación de params: [`enrutado-deep-links.md`](enrutado-deep-links.md).
 
+## Shell de pantalla móvil
+
+- **Barras fijas:** header y tab bar/barra de acción permanecen fijas; el contenido
+  scrollea por debajo con `padding` inferior igual a la barra + inset y `padding`
+  superior para el header/status bar. El último elemento debe poder verse completo
+  al final del scroll.
+- **Fade inferior:** si el contenido pasa por debajo de una barra fija y se corta en
+  seco, añade un degradado corto (24–48 pt) del color de fondo/superficie hacia
+  transparente entre el contenido y la barra; `pointerEvents="none"` y sin bloquear
+  el scroll. No lo uses como decoración en pantallas sin contenido bajo una barra.
+- **Header sticky:** fondo sólido o degradado del mismo token que la pantalla, respeta
+  el inset superior y no tapa el foco; al colapsar un título grande usa la transición
+  nativa, no una coreografía propia. Las acciones siguen siendo accesibles y de 44/48.
+- **Barra inferior fija:** tab bar con 3–5 tabs y estado activo claro; no flota sin
+  insets ni se oculta al scrollear en nivel raíz (solo en contenido profundo y
+  volviendo al subir, según `patrones-interaccion.md`).
+- **Con barra oscura/translúcida:** comprueba contraste de iconos y texto sobre el
+  contenido al que se superpone; si el contraste depende del contenido, usa una
+  superficie opaca o un scrim de transición.
+
+## Navegación a subpágina
+
+- Entrada con dirección (slide/push nativo) y **scrim/overlay** sobre la pantalla
+  anterior (≤30 % de opacidad) si queda detrás; el fondo queda inerte y el foco va a
+  la nueva pantalla/chrome.
+- El **botón back** vive en el header y tiene área táctil completa de 44/48; no
+  hagas que el usuario acierte solo en la flecha. `Escape`/back del sistema vuelven.
+- La subpágina tiene título y ruta real (ver `enrutado-de-deep-links.md`), y el
+  back stack debe reflejar la jerarquía (dashboard → subpágina) para que volver no
+  cierre la app.
+- Animación estándar de 250–300 ms; reduced motion → fade 120 ms o instantánea.
+  Evita animaciones de entrada que retrasen el `onPress` o bloqueen el gesto de
+  volver.
+- Si el flujo es modal (tarea corta), usa `Sheet`/modal nativo y no apiles scrims;
+  un solo overlay activo a la vez.
+- No copies transiciones de marca ajenas: usa la convención de la plataforma y la
+  dirección del sistema.
+
 ## Accesibilidad de navegación
 
 - Anuncia el cambio de pantalla (`AccessibilityInfo.announceForAccessibility` o
@@ -109,3 +147,6 @@ app/
 - [ ] Safe areas superior/inferior y teclado resueltos.
 - [ ] Header nativo y acciones accesibles.
 - [ ] Estado y scroll de cada tab preservados al alternar.
+- [ ] Barras fijas con padding de scroll correcto; fade inferior solo cuando hay
+      contenido bajo la barra y sin bloquear toques.
+- [ ] Subpágina con scrim/back stack coherente y back con área táctil 44/48.

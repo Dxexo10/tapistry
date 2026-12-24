@@ -30,7 +30,7 @@ Ratios medidos en [`../references/contraste-medido.md`](../references/contraste-
 
 ## Tipografía y forma
 
-- Fuente del sistema: SF Pro / Roboto; variantes de `tokens.md`.
+- Fuente del sistema de cada plataforma; variantes de `tokens.md`.
 - Radios: 8 (campos/chips), 12 (cards/sheets); `full` solo pill/avatar.
 - Elevación: borde 1 px por defecto; sombra muy sutil solo para sheets/fab.
 - Espaciado: grid de 4 pt; márgenes 16–20; secciones con 24–32 de aire.

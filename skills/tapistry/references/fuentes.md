@@ -5,7 +5,7 @@ necesites el detalle normativo o de API antes de inventar comportamiento.
 
 ## Bases de diseño y plataforma
 
-- Apple Human Interface Guidelines: https://developer.apple.com/design/human-interface-guidelines/
+- Convenciones de interfaz de iOS: documentación oficial de diseño de la plataforma.
 - Material 3 (Android): https://m3.material.io/
 - Material Design — Haptics / Motion: https://m3.material.io/foundations/motion
 - Android developers — Edge-to-edge: https://developer.android.com/develop/ui/views/layout/edge-to-edge
@@ -14,7 +14,7 @@ necesites el detalle normativo o de API antes de inventar comportamiento.
 
 - WCAG 2.2 (W3C): https://www.w3.org/TR/WCAG22/
 - React Native Accessibility: https://reactnative.dev/docs/accessibility
-- iOS Accessibility (VoiceOver): https://developer.apple.com/accessibility/ios/
+- Accesibilidad en iOS (VoiceOver): documentación oficial de accesibilidad de la plataforma.
 - Android Accessibility: https://developer.android.com/guide/topics/ui/accessibility
 
 ## Stack de referencia
