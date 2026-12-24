@@ -28,16 +28,22 @@ node example/server.mjs
   <img src="docs/screenshots/home-tinta.png" alt="Today screen, tinta-minimal preset" width="210" />
   <img src="docs/screenshots/onboarding.png" alt="Onboarding Carousel" width="210" />
   <img src="docs/screenshots/swipe-cards.png" alt="Swipe Cards" width="210" />
-  <img src="docs/screenshots/bottom-sheet.png" alt="Bottom sheet" width="210" />
 </p>
 <p align="center">
+  <img src="docs/screenshots/bottom-sheet.png" alt="Bottom sheet" width="210" />
   <img src="docs/screenshots/ajustes.png" alt="Settings" width="210" />
+  <img src="docs/screenshots/sistema-tinta.png" alt="System tab with InlineAlert, FeatureCard and Accordion" width="210" />
+</p>
+<p align="center">
+  <img src="docs/screenshots/subpagina-tinta.png" alt="Subpage with back, scrim and concentric radius" width="210" />
   <img src="docs/screenshots/home-papel.png" alt="papel-calido preset" width="210" />
   <img src="docs/screenshots/home-nocturno.png" alt="nocturno-suave preset" width="210" />
 </p>
 
-Direct views: `?view=home`, `review`, `settings`, `onboarding` or `sheet`;
-combine with a preset: `home-papel`, `review-nocturno`, `sheet-tinta`.
+The **System** tab shows `InlineAlert`, `FeatureCard`, `Accordion`, a sticky header,
+a bottom fade and a subpage with scrim and back. Direct views: `?view=home`,
+`review`, `system`, `detail`, `settings`, `onboarding` or `sheet`; combine with a
+preset: `home-papel`, `system-tinta`, `detail-tinta`.
 
 ## What's included
 

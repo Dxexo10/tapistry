@@ -78,6 +78,7 @@ const liveRegion = document.getElementById('live-region');
 const screens = {
   home: document.getElementById('screen-home'),
   review: document.getElementById('screen-review'),
+  system: document.getElementById('screen-system'),
   settings: document.getElementById('screen-settings'),
   onboarding: document.getElementById('screen-onboarding'),
 };
@@ -108,6 +109,12 @@ const snackbarAction = document.getElementById('snackbar-action');
 const dialogScrim = document.getElementById('dialog-scrim');
 const confirmReset = document.getElementById('confirm-reset');
 const confirmResetDesc = document.getElementById('confirm-reset-desc');
+const subpageScrim = document.getElementById('subpage-scrim');
+const subpage = document.getElementById('screen-system-detail');
+const btnOpenDetail = document.getElementById('btn-open-detail');
+const subpageBack = document.getElementById('subpage-back');
+const subpageDone = document.getElementById('subpage-done');
+const accordionTriggers = [...document.querySelectorAll('.accordion-trigger')];
 const statusbar = document.querySelector('.statusbar');
 
 const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -475,12 +482,13 @@ function finishOnboarding() {
 const screenLabels = {
   home: 'Hoy',
   review: 'Revisar',
+  system: 'Sistema',
   settings: 'Ajustes',
   onboarding: 'Introducción',
 };
 
 function showScreen(name, { focusHeading = false, announceNav = false } = {}) {
-  const target = ['home', 'review', 'settings', 'onboarding'].includes(name)
+  const target = ['home', 'review', 'system', 'settings', 'onboarding'].includes(name)
     ? name
     : 'home';
 
@@ -491,7 +499,14 @@ function showScreen(name, { focusHeading = false, announceNav = false } = {}) {
   app.dataset.screen = target;
   tabbar.hidden = target === 'onboarding';
 
-  const activeTab = target === 'review' ? 'review' : target === 'settings' ? 'settings' : 'home';
+  const activeTab =
+    target === 'review'
+      ? 'review'
+      : target === 'system'
+        ? 'system'
+        : target === 'settings'
+          ? 'settings'
+          : 'home';
   tabButtons.forEach((button) => {
     button.setAttribute('aria-selected', String(button.dataset.tab === activeTab));
   });
@@ -511,6 +526,27 @@ function showScreen(name, { focusHeading = false, announceNav = false } = {}) {
   if (announceNav) {
     announce(`Pantalla ${screenLabels[target]}`);
   }
+}
+
+/* ---------- subpage ---------- */
+
+function openSubpage() {
+  subpageScrim.classList.add('is-open');
+  subpage.classList.add('is-open');
+  subpage.setAttribute('aria-hidden', 'false');
+  setAppInert(true);
+  haptic('medium');
+  window.setTimeout(() => {
+    document.getElementById('detail-title')?.focus({ preventScroll: true });
+  }, 120);
+}
+
+function closeSubpage({ restoreFocus = true } = {}) {
+  subpageScrim.classList.remove('is-open');
+  subpage.classList.remove('is-open');
+  subpage.setAttribute('aria-hidden', 'true');
+  if (!sheet.classList.contains('is-open') && confirmReset.hidden) setAppInert(false);
+  if (restoreFocus) btnOpenDetail?.focus({ preventScroll: true });
 }
 
 /* ---------- bottom sheet ---------- */
@@ -752,7 +788,27 @@ document.getElementById('btn-onboarding').addEventListener('click', () => {
 
 document.getElementById('btn-reset').addEventListener('click', openConfirmReset);
 
+btnOpenDetail.addEventListener('click', openSubpage);
+subpageBack.addEventListener('click', () => closeSubpage());
+subpageDone.addEventListener('click', () => closeSubpage());
+subpageScrim.addEventListener('click', () => closeSubpage());
+
+accordionTriggers.forEach((trigger) => {
+  trigger.addEventListener('click', () => {
+    const expanded = trigger.getAttribute('aria-expanded') === 'true';
+    const panel = document.getElementById(trigger.getAttribute('aria-controls'));
+    trigger.setAttribute('aria-expanded', String(!expanded));
+    if (panel) panel.hidden = expanded;
+    haptic('light');
+  });
+});
+
 document.addEventListener('keydown', (event) => {
+  if (subpage.classList.contains('is-open')) {
+    if (event.key === 'Escape') closeSubpage();
+    else trapFocus(subpage, event);
+    return;
+  }
   if (sheet.classList.contains('is-open')) {
     if (event.key === 'Escape') closeSheet();
     else trapFocus(sheet, event);
@@ -770,7 +826,7 @@ function init() {
   const params = new URLSearchParams(window.location.search);
   const viewParam = params.get('view') || 'home';
   const [rawScreen, rawPreset] = viewParam.split('-');
-  const screenName = ['home', 'review', 'settings', 'onboarding', 'sheet'].includes(rawScreen)
+  const screenName = ['home', 'review', 'system', 'settings', 'onboarding', 'sheet', 'detail'].includes(rawScreen)
     ? rawScreen
     : 'home';
 
@@ -794,6 +850,9 @@ function init() {
   if (screenName === 'sheet') {
     showScreen('home');
     openSheet();
+  } else if (screenName === 'detail') {
+    showScreen('system');
+    openSubpage();
   } else {
     showScreen(screenName);
   }

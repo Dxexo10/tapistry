@@ -7,6 +7,10 @@ Versión del plugin y de la skill: `2.0.0`.
 
 ### Añadido
 
+- Demo ampliada: pestaña `Sistema` (`InlineAlert`, `FeatureCard`, `Accordion`),
+  tab bar de 4 tabs, header sticky, fade inferior y subpágina con scrim/back;
+  nuevas capturas `sistema-tinta.png` y `subpagina-tinta.png`, resto regeneradas y
+  galería de READMEs en 3 filas de 3; smoke test ampliado con acordeón y subpágina.
 - Nueva referencia `diseno-figma-y-handoff.md`: sistema de diseño en la herramienta
   (estilos, variantes, propiedades, instancias anidadas, auto layout), prototipado,
   shell móvil, handoff y checklist.

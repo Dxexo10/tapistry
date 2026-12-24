@@ -30,16 +30,22 @@ node example/server.mjs
   <img src="docs/screenshots/home-tinta.png" alt="Pantalla Hoy con preset tinta-minimal" width="210" />
   <img src="docs/screenshots/onboarding.png" alt="Onboarding Carousel" width="210" />
   <img src="docs/screenshots/swipe-cards.png" alt="Swipe Cards" width="210" />
-  <img src="docs/screenshots/bottom-sheet.png" alt="Bottom sheet Nueva tarea" width="210" />
 </p>
 <p align="center">
+  <img src="docs/screenshots/bottom-sheet.png" alt="Bottom sheet Nueva tarea" width="210" />
   <img src="docs/screenshots/ajustes.png" alt="Ajustes con presets y switches" width="210" />
+  <img src="docs/screenshots/sistema-tinta.png" alt="Pestaña Sistema con InlineAlert, FeatureCard y Accordion" width="210" />
+</p>
+<p align="center">
+  <img src="docs/screenshots/subpagina-tinta.png" alt="Subpágina con back, scrim y radios concéntricos" width="210" />
   <img src="docs/screenshots/home-papel.png" alt="Preset papel-calido" width="210" />
   <img src="docs/screenshots/home-nocturno.png" alt="Preset nocturno-suave" width="210" />
 </p>
 
-Vistas directas: `?view=home`, `review`, `settings`, `onboarding` o `sheet`;
-combínalas con un preset: `home-papel`, `review-nocturno`, `sheet-tinta`.
+La pestaña **Sistema** muestra `InlineAlert`, `FeatureCard`, `Accordion`, header
+sticky, fade inferior y una subpágina con scrim y back. Vistas directas:
+`?view=home`, `review`, `system`, `detail`, `settings`, `onboarding` o `sheet`;
+combínalas con un preset: `home-papel`, `system-tinta`, `detail-tinta`.
 
 ## Qué incluye
 

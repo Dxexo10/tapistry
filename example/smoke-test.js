@@ -96,5 +96,33 @@ async (page) => {
     () => document.documentElement.dataset.preset,
   );
 
+  await page.goto(`${base}/?view=system-tinta`);
+  await page.waitForLoadState('load');
+  result.system = await page.evaluate(() => ({
+    alert: document.querySelector('.inline-alert')?.textContent.trim(),
+    card: Boolean(document.querySelector('.feature-card')),
+    accordionExpanded: document.getElementById('acc-trigger-1').getAttribute('aria-expanded'),
+  }));
+
+  await page.click('#acc-trigger-2');
+  result.accordionToggle = await page.evaluate(() => ({
+    expanded: document.getElementById('acc-trigger-2').getAttribute('aria-expanded'),
+    panelHidden: document.getElementById('acc-panel-2').hidden,
+  }));
+
+  await page.click('#btn-open-detail');
+  await page.waitForTimeout(400);
+  result.subpage = await page.evaluate(() => ({
+    open: document.getElementById('screen-system-detail').classList.contains('is-open'),
+    inert: document.getElementById('screen-system').hasAttribute('inert'),
+    focus: document.activeElement?.id ?? null,
+  }));
+
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(350);
+  result.subpageClosed = await page.evaluate(
+    () => !document.getElementById('screen-system-detail').classList.contains('is-open'),
+  );
+
   return JSON.stringify(result);
 }

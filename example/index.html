@@ -89,6 +89,69 @@
         </div>
       </section>
 
+      <section class="screen" id="screen-system" aria-labelledby="system-title" hidden>
+        <div class="screen-scroll system-scroll">
+          <header class="page-header sticky-header">
+            <p class="eyebrow">TAPISTRY</p>
+            <h1 id="system-title" tabindex="-1">Sistema</h1>
+          </header>
+
+          <div class="inline-alert inline-alert--info" role="note">
+            <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 11v5M12 8h.01" />
+            </svg>
+            <p>Demo visual: componentes con variantes y estados de ejemplo.</p>
+          </div>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24">
+                <rect x="4" y="4" width="7" height="7" rx="1.5" />
+                <rect x="13" y="4" width="7" height="7" rx="1.5" />
+                <rect x="4" y="13" width="7" height="7" rx="1.5" />
+                <rect x="13" y="13" width="7" height="7" rx="1.5" />
+              </svg>
+            </div>
+            <div class="feature-body">
+              <h2 class="feature-title">Sistema de diseño</h2>
+              <p class="feature-text">Tokens, variantes y estados aplicados a la interfaz.</p>
+              <button class="text-btn feature-action tactile" id="btn-open-detail" type="button">Ver detalles</button>
+            </div>
+          </article>
+
+          <section class="group" aria-labelledby="system-patterns-label">
+            <h2 class="group-label" id="system-patterns-label">Patrones</h2>
+            <div class="group-body">
+              <div class="accordion-item">
+                <button class="accordion-trigger tactile" id="acc-trigger-1" type="button" aria-expanded="true" aria-controls="acc-panel-1">
+                  <span class="row-title">Radios concéntricos</span>
+                  <span class="accordion-chevron" aria-hidden="true">
+                    <svg class="icon icon--sm" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg>
+                  </span>
+                </button>
+                <div class="accordion-panel" id="acc-panel-1" role="region" aria-labelledby="acc-trigger-1">
+                  <p>El radio exterior es el interior más el inset: 12 con padding 4 deja 8 en el hijo.</p>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <button class="accordion-trigger tactile" id="acc-trigger-2" type="button" aria-expanded="false" aria-controls="acc-panel-2">
+                  <span class="row-title">Alertas en contexto</span>
+                  <span class="accordion-chevron" aria-hidden="true">
+                    <svg class="icon icon--sm" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg>
+                  </span>
+                </button>
+                <div class="accordion-panel" id="acc-panel-2" role="region" aria-labelledby="acc-trigger-2" hidden>
+                  <p>Info, éxito, advertencia y error comparten icono, texto y color semántico.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <p class="version">Tapistry demo · v2.0.0</p>
+        </div>
+      </section>
+
       <section class="screen" id="screen-settings" aria-labelledby="settings-title" hidden>
         <div class="screen-scroll settings-scroll">
           <header class="page-header">
@@ -164,6 +227,8 @@
         </footer>
       </section>
 
+      <div class="bottom-fade" aria-hidden="true"></div>
+
       <nav class="tabbar" id="tabbar" aria-label="Navegación principal" role="tablist">
         <button class="tab tactile" type="button" data-tab="home" role="tab" aria-selected="true" aria-label="Hoy">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -177,6 +242,15 @@
             <path d="M8 3h9a2 2 0 0 1 2 2v11" />
           </svg>
           <span>Revisar</span>
+        </button>
+        <button class="tab tactile" type="button" data-tab="system" role="tab" aria-selected="false" aria-label="Sistema">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="4" y="4" width="7" height="7" rx="1.5" />
+            <rect x="13" y="4" width="7" height="7" rx="1.5" />
+            <rect x="4" y="13" width="7" height="7" rx="1.5" />
+            <rect x="13" y="13" width="7" height="7" rx="1.5" />
+          </svg>
+          <span>Sistema</span>
         </button>
         <button class="tab tactile" type="button" data-tab="settings" role="tab" aria-selected="false" aria-label="Ajustes">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -195,6 +269,32 @@
         <span id="snackbar-message"></span>
         <button class="snackbar-action tactile" id="snackbar-action" type="button" hidden>Deshacer</button>
       </div>
+
+      <div class="scrim scrim--subpage" id="subpage-scrim"></div>
+
+      <section class="subpage" id="screen-system-detail" role="dialog" aria-modal="true" aria-labelledby="detail-title" aria-hidden="true">
+        <header class="subpage-header">
+          <button class="icon-btn tactile" id="subpage-back" type="button" aria-label="Volver">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M15 5l-7 7 7 7" />
+            </svg>
+          </button>
+          <h1 id="detail-title" tabindex="-1">Sistema en práctica</h1>
+        </header>
+        <div class="subpage-body">
+          <p class="subpage-lead">Componentes que crecen con el contenido, radios concéntricos y estados con una sola familia de iconos.</p>
+          <div class="nested-demo">
+            <div class="nested-demo-inner">Radio 8 dentro de radio 12</div>
+          </div>
+          <div class="inline-alert inline-alert--success" role="note">
+            <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 12.5l4.2 4.2L19 7" />
+            </svg>
+            <p>Estado de éxito con icono, texto y color semántico.</p>
+          </div>
+          <button class="btn-primary tactile" id="subpage-done" type="button">Volver al sistema</button>
+        </div>
+      </section>
 
       <div class="scrim scrim--dialog" id="dialog-scrim"></div>
 
