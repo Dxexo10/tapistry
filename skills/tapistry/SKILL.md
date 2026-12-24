@@ -49,6 +49,7 @@ sustituye las herramientas. No cambies las reglas de tacto, accesibilidad ni cra
 | [`references/tokens.md`](references/tokens.md) | definas espaciado, tipografía, color, radios, elevación o motion tokens |
 | [`references/tema-y-sistema.md`](references/tema-y-sistema.md) | definas tema claro/oscuro, preferencia del sistema, status bar, splash o app switcher |
 | [`references/fundamentos-visuales.md`](references/fundamentos-visuales.md) | apliques espacio, jerarquía, grid de 12 columnas, contraste y consistencia |
+| [`references/leyes-ux.md`](references/leyes-ux.md) | apliques leyes de UX (Hick, Fitts, Miller, Jakob, Tesler…) a decisiones móviles |
 | [`references/direccion-de-arte.md`](references/direccion-de-arte.md) | definas una identidad propia y evites el diseño genérico de IA |
 | [`references/tacto.md`](references/tacto.md) | diseñes press states, haptics, botones, toggles o cualquier respuesta al toque |
 | [`references/movimiento-y-gestos.md`](references/movimiento-y-gestos.md) | uses springs, transiciones, gestos, sheets arrastrables o reduced motion |
@@ -216,6 +217,8 @@ convenciones del repo; copia la estructura de su módulo gold standard.
 - **Nada genérico:** tesis visual en una frase, decisiones estructurales ligadas
   al dominio, una firma funcional y pruebas de identidad; método y clichés de IA en
   [`references/direccion-de-arte.md`](references/direccion-de-arte.md).
+- **Leyes de UX:** pregnancia, proximidad, Hick, Tesler, Fitts, Miller, Jakob y el
+  resto, aplicadas a móvil en [`references/leyes-ux.md`](references/leyes-ux.md).
 
 ## 6. Tokens y sistema visual
 

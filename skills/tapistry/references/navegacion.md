@@ -1,7 +1,8 @@
 # Navegación móvil
 
 Estructura, headers, transiciones, insets y deep links. Usa espaciado y tacto de
-`tokens.md`/`tacto.md`.
+`tokens.md`/`tacto.md`. Convenciones familiares y orden de acciones en
+[`leyes-ux.md`](leyes-ux.md) (ley de Jakob y posición serial).
 
 ## Estructura de navegación
 

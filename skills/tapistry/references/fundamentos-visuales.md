@@ -4,7 +4,8 @@ Cinco bases que sostienen la interfaz seria y minimalista. Si el proyecto ya
 tiene tokens o design system, aplica estos principios con **sus** valores; no
 impongas números nuevos. El detalle de tokens está en `tokens.md`.
 Para convertir estos fundamentos en una identidad propia y evitar clichés, ver
-[`direccion-de-arte.md`](direccion-de-arte.md).
+[`direccion-de-arte.md`](direccion-de-arte.md). Las leyes de percepción y decisión
+aplicadas a móvil están en [`leyes-ux.md`](leyes-ux.md).
 
 | Fundamento | Qué controla | Dónde vive |
 | --- | --- | --- |

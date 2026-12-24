@@ -3,6 +3,18 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 Versión del plugin y de la skill: `2.0.0`.
 
+## [Unreleased]
+
+### Añadido
+
+- Nueva referencia `leyes-ux.md`: las 12 leyes de UX (pregnancia, Hick, Tesler,
+  proximidad, posición serial, Fitts, Parkinson, aislamiento, Pareto, Zeigarnik,
+  Miller y Jakob) aplicadas a decisiones móviles, con checklist.
+- Enlaces cruzados desde `fundamentos-visuales.md`, `componentes.md`,
+  `patrones-de-pantalla.md`, `formularios.md`, `navegacion.md`, `plataforma.md`,
+  `accesibilidad.md` y `analytics-y-observabilidad.md`; las 12 leyes en
+  `glosario.md`; mención en `SKILL.md` y READMEs.
+
 ## [2.0.0] — 2026-12-23
 
 ### Añadido

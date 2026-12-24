@@ -1,7 +1,8 @@
 # Componentes y primitivas
 
 Inventario mínimo y reglas. Los nombres son de referencia; adáptalos al proyecto
-y reutiliza lo que ya exista. Los patrones de interacción (Tab Bar, Bottom sheet,
+y reutiliza lo que ya exista. Para reducir opciones, destacar un solo foco o
+agrupar controles, ver [`leyes-ux.md`](leyes-ux.md). Los patrones de interacción (Tab Bar, Bottom sheet,
 Swipe Cards, Onboarding Carousel y FAB) tienen reglas propias en
 [`patrones-interaccion.md`](patrones-interaccion.md).
 

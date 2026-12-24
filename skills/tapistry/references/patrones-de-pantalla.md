@@ -1,7 +1,8 @@
 # Patrones de pantalla móvil
 
 Reglas por patrón. Los valores concretos (debounce, tamaño de página, umbral de
-virtualización) son defaults ajustables al proyecto.
+virtualización) son defaults ajustables al proyecto. Aplica las decisiones de
+opciones, agrupación y progreso de [`leyes-ux.md`](leyes-ux.md).
 
 ## Lista
 

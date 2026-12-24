@@ -4,7 +4,8 @@ Un formulario móvil se diseña para ser completado con un pulgar, sin teclado
 externo, con interrupciones y con errores recuperables. Simple por defecto:
 etiqueta visible, un campo por fila, teclado correcto y validación que no
 castiga mientras escribes. El comportamiento del teclado está en
-[`teclado-y-formularios.md`](teclado-y-formularios.md).
+[`teclado-y-formularios.md`](teclado-y-formularios.md). Las reglas de decisión,
+memoria y progreso están en [`leyes-ux.md`](leyes-ux.md).
 
 ## Estructura
 

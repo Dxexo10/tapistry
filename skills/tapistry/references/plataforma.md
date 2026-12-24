@@ -2,7 +2,8 @@
 
 Las convenciones nativas forman parte del tacto: un usuario siente que una app
 "es correcta" cuando respeta las reglas de su sistema. Comparte la mayor parte
-del diseño y adapta solo lo que el sistema espera.
+del diseño y adapta solo lo que el sistema espera. La ley de Jakob (preferir lo
+familiar) está detallada en [`leyes-ux.md`](leyes-ux.md).
 
 ## Tabla comparativa
 

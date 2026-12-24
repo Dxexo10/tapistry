@@ -70,6 +70,8 @@ pasos del flujo) y hazlo sin filtrar PII. La privacidad es parte del contrato
 - Dashboards: una vista por objetivo, con la definición de cada métrica; evita
   métricas vanidad sin acción asociada.
 - A/B de rendimiento: mide en dispositivo medio/bajo, no solo flagship.
+- Aplica Pareto (80/20): instrumenta y prioriza el 20 % de flujos/errores que
+  genera el 80 % del valor o del abandono (ver [`leyes-ux.md`](leyes-ux.md)).
 - Alertas accionables con owner y enlace a runbook; evita fatiga de alertas.
 
 ## Debug y pruebas

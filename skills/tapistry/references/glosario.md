@@ -18,6 +18,25 @@ documentación en español para evitar ambigüedad y mantener consistencia).
 | **Dynamic Type** | Escalado de texto del sistema; el layout debe soportarlo |
 | **Reduced motion** | Preferencia del usuario para eliminar movimiento no esencial |
 
+## Leyes de UX
+
+| Término canónico | Significado en esta skill |
+| --- | --- |
+| **Pregnancia** (Gestalt) | El cerebro simplifica estímulos; diseña para la interpretación con menos esfuerzo |
+| **Hick** | Más opciones/complejidad alargan la decisión; limita y jerarquiza opciones |
+| **Tesler** | La complejidad irreducible se mueve al sistema/defaults, no se esconde rompiendo funcionalidad |
+| **Proximidad** (Gestalt) | Lo cercano se percibe como grupo; la distancia agrupa y separa |
+| **Posición serial** | Se recuerda mejor el primer y el último elemento de una serie |
+| **Fitts** | El tiempo/error de alcanzar un objetivo depende de su tamaño y distancia |
+| **Parkinson** | La tarea se expande hasta llenar el tiempo disponible; acorta pasos y esperas |
+| **Aislamiento** (Von Restorff) | Destaca el elemento que difiere del resto; un solo foco por pantalla |
+| **Pareto** (80/20) | ~20 % de causas genera ~80 % de resultados; prioriza ese 20 % |
+| **Zeigarnik** | Las tareas incompletas se recuerdan y motivan a terminarse |
+| **Miller** | La memoria de trabajo maneja ~5–7 chunks; agrupa y trocea |
+| **Jakob** | Los usuarios prefieren lo familiar: convenciones de plataforma y patrones conocidos |
+
+Detalle y aplicación móvil en [`leyes-ux.md`](leyes-ux.md).
+
 ## Componentes y patrones
 
 | Término canónico | Significado en esta skill |

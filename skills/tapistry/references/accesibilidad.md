@@ -20,6 +20,9 @@ final: se diseña con el flujo.
 
 ## Tamaño y separación de objetivos
 
+El tamaño y la distancia al objetivo importan (ley de Fitts, ver
+[`leyes-ux.md`](leyes-ux.md)).
+
 - Objetivo táctil real ≥ **44 pt iOS** / **48 dp Android**; mínimo absoluto 24 CSS px.
 - Iconos visualmente pequeños (20–24) se amplían con `hitSlop` sin agrandar el glifo.
 - Separación mínima de 8 entre objetivos; evita botones pegados en barras densas.
