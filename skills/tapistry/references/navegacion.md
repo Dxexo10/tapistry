@@ -54,6 +54,10 @@ app/
 - Standard `animation` 250–300 ms; don't use long entry animations on every push.
 - Reduced motion: navigation can still use the system transition; don't
   add parallax or other choreography.
+- **Web / Expo web only:** a thin 3 px top progress bar may indicate route
+  navigation. Show it only when loading is real (no fake progress), inset 2 px from
+  the screen edges, complete on load, and hide it under reduced motion; it never
+  replaces the screen's loading, empty or error states.
 
 ## Insets and bars
 

@@ -5,6 +5,18 @@ Versión del plugin y de la skill: `2.1.0`.
 
 ## [Unreleased]
 
+### Añadido
+
+- `componentes.md`: variante shimmer del Skeleton (barrido suave ~1.4 s como
+  feedback de carga, congelado con reduced motion) y regla que descarta el loader
+  animado con logo.
+- `navegacion.md`: barra superior de progreso de 3 px solo para web/Expo web, con
+  progreso real y sin sustituir los estados de carga/vacío/error.
+- `recetas-codigo.md`: recetas de Skeleton con shimmer y de mutación optimista
+  (like) con rollback y reconciliación.
+- `leyes-ux.md` y `SKILL.md`: el logo-draw loader que retrasa el primer frame útil
+  queda como anti-patrón; la marca pertenece al splash, no a una puerta de carga.
+
 ## [2.1.0] — 2026-12-26
 
 ### Añadido

@@ -187,8 +187,8 @@ time or unnecessary waits, the user takes longer and abandons.
   a centered spinner if you can show a skeleton/content.
 
 **Avoid:** an eternal "Loading..." with no state, delaying navigation with 1 s
-animations, asking for 5 confirmations for a reversible action, forcing waits to
-"simulate realism".
+animations, logo-draw loaders that gate the first useful frame, asking for 5
+confirmations for a reversible action, forcing waits to "simulate realism".
 
 Related: [`rendimiento.md`](rendimiento.md), [`copy.md`](copy.md),
 [`ciclo-de-vida.md`](ciclo-de-vida.md).

@@ -349,6 +349,7 @@ subtraction pass: remove ornaments that do not help understand or act.
 - Redesigning when the request was to polish; polishing when the concept is
   wrong.
 - Delivering a screen without loading, empty, error, and no-permission states.
+- A logo-draw or branded loader animation that delays the first useful frame.
 - Copying iOS conventions on Android or celebrating every tap with a haptic.
 
 ## 13. Definition of Done

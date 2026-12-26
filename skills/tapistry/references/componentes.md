@@ -191,7 +191,14 @@ app/**               router, providers, layout
 **Skeleton**
 
 - Reproduces the real layout (size and rhythm), not a generic block.
-- Soft 1.5 s pulse or static if reduced motion; no centered spinners.
+- Soft 1.5 s pulse or a left-to-right shimmer sweep (~1.4 s, soft light strip): both
+  are load feedback, not decoration; static under reduced motion and no centered
+  spinners.
+- The shimmer belongs to the loading state: remove it as soon as content arrives,
+  animate only `transform`/`opacity`, and run one sweep per skeleton region, not one
+  per row.
+- Never a logo-draw or branded loader animation that delays the first useful frame;
+  the brand belongs in the splash (see `tema-y-sistema.md`), not as a loading gate.
 
 **Snackbar / Toast**
 

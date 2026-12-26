@@ -1,8 +1,9 @@
 # Code recipes
 
-Reference snippets for the five patterns in `patrones-interaccion.md` and their
-touch layer. They are guidance only: adapt them to the library version and to the
-project's tokens. The complete templates are in `assets/`.
+Reference snippets for the five patterns in `patrones-interaccion.md`, their
+touch layer, plus a shimmer skeleton and an optimistic mutation. They are guidance
+only: adapt them to the library version and to the project's tokens. The complete
+templates are in `assets/`.
 
 Reference dependencies: `react-native-reanimated`,
 `react-native-gesture-handler`, `@gorhom/bottom-sheet`, `expo-haptics`,
@@ -260,6 +261,111 @@ function Fab({ onPress, icon, label }: { onPress: () => void; icon: React.ReactN
 - If it expands a speed dial: 2–4 labeled children, `accessibilityState` expanded
   on the trigger, `Escape`/tap outside closes and returns focus.
 - Do not duplicate the action in a visible primary button on the same screen.
+
+## 06. Skeleton with shimmer
+
+```tsx
+function SkeletonBlock({
+  width,
+  height,
+  radius = tokens.radius.sm,
+}: {
+  width: number;
+  height: number;
+  radius?: number;
+}) {
+  const reduceMotion = useReducedMotion();
+  const progress = useSharedValue(0);
+
+  useEffect(() => {
+    if (reduceMotion) return;
+    progress.value = withRepeat(
+      withTiming(1, { duration: 1400, easing: Easing.inOut(Easing.quad) }),
+      -1,
+      false,
+    );
+  }, [progress, reduceMotion]);
+
+  const sweepStyle = useAnimatedStyle(() => ({
+    transform: [{ translateX: (progress.value - 0.5) * width * 2 }],
+  }));
+
+  return (
+    <View
+      style={{
+        width,
+        height,
+        borderRadius: radius,
+        overflow: 'hidden',
+        backgroundColor: tokens.color.border,
+      }}
+      accessibilityElementsHidden
+      importantForAccessibility="no-hide-descendants"
+    >
+      {reduceMotion ? null : (
+        <Animated.View
+          style={[
+            {
+              width: width * 0.6,
+              height,
+              backgroundColor: tokens.color.surface,
+              opacity: 0.6,
+            },
+            sweepStyle,
+          ]}
+        />
+      )}
+    </View>
+  );
+}
+```
+
+- The skeleton repeats the real layout (image, title, two text lines); announce the
+  loading state once on the container and hide the blocks from the screen reader.
+- The sweep is load feedback: remove it when content arrives. Static block under
+  reduced motion; no pulse and sweep at the same time.
+- One sweep per skeleton region (not per row); transform/opacity only, on the UI
+  thread.
+
+## 07. Optimistic like (rollback on error)
+
+```tsx
+function useLike(postId: string) {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (liked: boolean) => api.setLike(postId, liked),
+    onMutate: async (next) => {
+      await queryClient.cancelQueries({ queryKey: ['post', postId] });
+      const previous = queryClient.getQueryData<Post>(['post', postId]);
+      queryClient.setQueryData<Post>(['post', postId], (post) =>
+        post
+          ? { ...post, liked: next, likes: post.likes + (next ? 1 : -1) }
+          : post,
+      );
+      return { previous };
+    },
+    onError: (_error, _next, context) => {
+      if (context?.previous) {
+        queryClient.setQueryData(['post', postId], context.previous);
+      }
+      void playHaptic('error');
+      showSnackbar({ message: "Couldn't update. Try again.", action: 'Retry' });
+    },
+    onSuccess: () => void playHaptic('success'),
+    onSettled: () =>
+      queryClient.invalidateQueries({ queryKey: ['post', postId] }),
+  });
+}
+```
+
+- Icon and count update immediately on tap (press feedback + `Light` haptic); the
+  request runs in the background and rolls back only on error.
+- `success` haptic after confirmation, `error` haptic on rollback; the snackbar
+  offers retry. Keep the optimistic state accessible (`accessibilityState` reflects
+  the final `liked` value and the label says "Liked"/"Like").
+- Reconcile with the server in `onSettled`; don't mark success before it is
+  confirmed (see `datos-y-estado.md`).
 
 ## Quick check
 
