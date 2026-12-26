@@ -76,14 +76,14 @@ preset: `home-papel`, `system-tinta`, `detail-tinta`.
 /plugin install tapistry@tapistry
 ```
 
-**Manual:** copy `skills/tapistry/` into your agent's skills folder (for example
-`~/.claude/skills/` or `~/.commandcode/skills/`).
+**Cursor:** copy `skills/tapistry/` into `~/.cursor/skills/` (global) or
+`.cursor/skills/` (project).
 
-**Command Code:**
+**Codex:** copy `skills/tapistry/` into `~/.codex/skills/` (global) or
+`.codex/skills/` (project).
 
-```bash
-cmd skills add Dxexo10/tapistry --global
-```
+**Manual:** copy `skills/tapistry/` into your agent's skills folder (e.g.
+`~/.claude/skills/`).
 
 ## Stack
 
