@@ -7,6 +7,13 @@ Versión del plugin y de la skill: `2.0.0`.
 
 ### Añadido
 
+- `package.json` + `tsconfig.json` + `package-lock.json`: `npm run typecheck`
+  (`tsc --noEmit` en estricto sobre `skills/tapistry/assets/`, con los tipos de
+  React Native/Expo) y `npm run smoke` (runner `example/smoke-runner.mjs`).
+- `example/smoke-runner.mjs`: ejecuta `smoke-test.js` (el mismo script de
+  playwright-cli) en Chromium headless con 16 aserciones sobre la demo.
+- CI: instala dependencias, ejecuta el typecheck, comprueba sintaxis de
+  `smoke-runner.mjs` e instala Playwright Chromium y corre el smoke test.
 - Demo ampliada: pestaña `Sistema` (`InlineAlert`, `FeatureCard`, `Accordion`),
   tab bar de 4 tabs, header sticky, fade inferior y subpágina con scrim/back;
   nuevas capturas `sistema-tinta.png` y `subpagina-tinta.png`, resto regeneradas y
@@ -72,9 +79,17 @@ Versión del plugin y de la skill: `2.0.0`.
   mensajes de `scripts/` y el reporte `references/contraste-medido.md` (generado
   por `check-contrast.mjs --write`). Nombres de archivo, rutas, enlaces, tokens y
   presets se mantienen; los READMEs conservan su versión en español e inglés.
+- `.claude-plugin/marketplace.json`: descripciones traducidas al inglés.
+- Nombres de archivo, carpetas y presets permanecen en español como rutas
+  estables entre versiones; la decisión queda documentada en `glosario.md` y en
+  ambos READMEs.
 
 ### Corregido
 
+- Puntos editoriales de las referencias: `testing.md` ("Scripts and commands"),
+  `copy.md` (separadores y carga por lista), `patrones-interaccion.md` (haptic al
+  seleccionar un hijo), `qa-y-compatibilidad.md` (release notes y docs),
+  `build-y-release.md` (Play Families) y `direccion-de-arte.md` (cliché retro).
 - Capturas de `docs/screenshots/` regeneradas con la demo v2.0.0 (390×844) y
   READMEs actualizados con la nota de versión.
 - Mapa de haptics unificado: destructivo confirmado = `heavy`; `warning` solo para

@@ -61,6 +61,10 @@ combínalas con un preset: `home-papel`, `system-tinta`, `detail-tinta`.
 | `ui-cheatsheet.md` | Cheatsheet de UI, tacto, haptics, fundamentos y patrones |
 | `performance-cheatsheet.md` | Cheatsheet de rendimiento móvil |
 
+> Nota: el cuerpo de la skill está escrito en inglés, pero los nombres de archivo,
+> carpetas y presets se mantienen en español (p. ej. `tacto.md`, `papel-calido`)
+> como rutas estables entre versiones.
+
 ## Cuándo usarla
 
 - Construir, refinar o auditar una pantalla o flujo móvil completo con datos,
@@ -112,7 +116,16 @@ node skills/tapistry/scripts/check-contrast.mjs --write   # regenera el reporte 
 node --check example/app.js && node --check example/server.mjs
 ```
 
-Smoke test de la demo (opcional, requiere `playwright-cli`):
+Typecheck de las plantillas y smoke test de la demo (requieren Node 20+ y `npm`):
+
+```bash
+npm install
+npm run typecheck            # tsc --noEmit sobre skills/tapistry/assets/
+npx playwright install chromium
+npm run smoke                # demo headless + aserciones del smoke test
+```
+
+Smoke test manual con `playwright-cli` (opcional):
 
 ```bash
 node example/server.mjs
@@ -122,7 +135,7 @@ playwright-cli run-code --filename=example/smoke-test.js
 ```
 
 Los scripts de validación no necesitan dependencias: solo Node 20+. El CI los
-ejecuta en cada push y pull request.
+ejecuta en cada push y pull request, junto con el typecheck y el smoke test.
 
 ## Presets visuales
 

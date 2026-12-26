@@ -36,7 +36,7 @@ do not discover breaking changes in production.
 ## Library compatibility
 
 Pin compatible versions and update deliberately. Names and limits are
-guidance only; always verify the project's release/docs.
+guidance only; always verify the project's release notes and docs.
 
 | Dependency | Compatibility note |
 | --- | --- |

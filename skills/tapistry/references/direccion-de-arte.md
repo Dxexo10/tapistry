@@ -131,7 +131,7 @@ Feel is part of the identity, not an extra:
 | Too many pills and badges | Labels when they distinguish state or category |
 | Generic copy and claims with no evidence | Concrete verbs, verifiable data or silence |
 | Animation everywhere | One authored moment; the rest responds to touch |
-| Neobrutalism/retro "gen" for fashion | The decision the domain asks for, without a costume |
+| Neobrutalism / "retro" look adopted for fashion | The decision the domain asks for, without a costume |
 
 ## Anti-generic checklist
 

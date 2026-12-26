@@ -1,0 +1,25 @@
+{
+  "name": "tapistry",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Tapistry — mobile design skill: validation, typecheck, and demo smoke test.",
+  "license": "MIT",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "smoke": "node example/smoke-runner.mjs",
+    "validate:skill": "node skills/tapistry/scripts/validate-skill.mjs",
+    "validate:links": "node skills/tapistry/scripts/check-links.mjs",
+    "validate:contrast": "node skills/tapistry/scripts/check-contrast.mjs"
+  },
+  "devDependencies": {
+    "@react-native-async-storage/async-storage": "^3.2.1",
+    "@types/react": "^19.3.4",
+    "expo-haptics": "^58.0.8",
+    "playwright": "^1.66.1",
+    "react": "^19.3.1",
+    "react-native": "^0.89.1",
+    "react-native-reanimated": "^4.9.0",
+    "react-native-safe-area-context": "^5.11.1",
+    "typescript": "^7.1.2"
+  }
+}

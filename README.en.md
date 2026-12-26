@@ -58,6 +58,9 @@ preset: `home-papel`, `system-tinta`, `detail-tinta`.
 | `docs/screenshots/` | Demo screenshots in all three presets |
 | `ui-cheatsheet.md` / `performance-cheatsheet.md` | Quick reference cheatsheets |
 
+> Note: the skill body is written in English, but file names, folders, and preset
+> names stay in Spanish (e.g. `tacto.md`, `papel-calido`) as stable paths across releases.
+
 ## When to use it
 
 - Build, refine or audit a complete mobile screen or flow with data, states,
@@ -118,6 +121,27 @@ node skills/tapistry/scripts/check-contrast.mjs
 node skills/tapistry/scripts/check-contrast.mjs --write   # regenerates measured contrast report
 node --check example/app.js && node --check example/server.mjs
 ```
+
+Template typecheck and demo smoke test (require Node 20+ and `npm`):
+
+```bash
+npm install
+npm run typecheck            # tsc --noEmit over skills/tapistry/assets/
+npx playwright install chromium
+npm run smoke                # headless demo + smoke test assertions
+```
+
+Manual smoke test with `playwright-cli` (optional):
+
+```bash
+node example/server.mjs
+# in another terminal:
+playwright-cli open --browser=msedge http://127.0.0.1:4173/
+playwright-cli run-code --filename=example/smoke-test.js
+```
+
+The validation scripts have no dependencies: Node 20+ only. CI runs them on
+every push and pull request, along with the typecheck and the smoke test.
 
 ## License
 

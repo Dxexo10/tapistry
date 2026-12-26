@@ -154,7 +154,7 @@ appId: com.example.app
   - One thumb, safe areas, external keyboard.
   - Press feedback on a real device and haptic on touch.
 
-## Icons and commands
+## Scripts and commands
 
 Detect the real scripts:
 

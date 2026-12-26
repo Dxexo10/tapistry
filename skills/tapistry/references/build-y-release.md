@@ -64,7 +64,7 @@ release, and automate what is repeatable. The performance baseline is in
   ATT declared.
 - **Play Store:** Data Safety, declaration of sensitive permissions (location,
   notifications, camera, etc.) consistent with the permissions matrix; target SDK
-  required by the store; families where applicable; Play Integrity where applicable.
+  required by the store; Play Families policies where applicable; Play Integrity where applicable.
 - Review the review guidelines (misleading metadata, unjustified permissions, mandatory
   login without a demo account if applicable). Prepare a demo account/reviewer notes.
 - Copy and screenshots represent the real app: no invented promises or figures.

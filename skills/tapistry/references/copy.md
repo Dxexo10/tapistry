@@ -32,7 +32,7 @@ by default in this repo).
 - Titles: noun or short phrase ("Projects", "New project").
 - Subtitles: one line of context; don't repeat the title.
 - Field help: one imperative or format sentence ("2–20 characters").
-- Separators: meaningful, no final period if it's a short label.
+- Separators: intentional; no final period when the label is short.
 - Dates and numbers: the project's local format, with unit and without ambiguity.
 
 ## Errors
@@ -59,7 +59,7 @@ by default in this repo).
 
 ## Loading and success
 
-- Loading: skeleton/indicator with text only if it's slow; don't use "Loading..." on every
+- Loading: skeleton/indicator with text only if it's slow; don't show "Loading…" on every
   list.
 - Success: brief visual feedback; avoid a toast when the change is already evident on screen.
 - Don't invent artificial delays; don't hide errors with "Almost done".

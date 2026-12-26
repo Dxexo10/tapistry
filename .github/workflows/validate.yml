@@ -12,6 +12,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Typecheck asset templates
+        run: npm run typecheck
       - name: Check syntax
         run: |
           node --check skills/tapistry/scripts/validate-skill.mjs
@@ -20,6 +25,7 @@ jobs:
           node --check example/app.js
           node --check example/server.mjs
           node --check example/smoke-test.js
+          node --check example/smoke-runner.mjs
       - name: Validate skill
         run: node skills/tapistry/scripts/validate-skill.mjs
       - name: Check links
@@ -30,3 +36,7 @@ jobs:
         run: |
           node skills/tapistry/scripts/check-contrast.mjs --write
           git diff --exit-code skills/tapistry/references/contraste-medido.md
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Demo smoke test
+        run: npm run smoke

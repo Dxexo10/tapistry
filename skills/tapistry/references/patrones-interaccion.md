@@ -232,7 +232,7 @@ Not for filters, settings or secondary actions.
 - Tap: 90 ms press feedback (scale 0.97/opacity 0.92) + `medium` haptic (it's the
   primary action of the screen).
 - Expand/collapse: icon crossfades or rotates 45° in 150 ms; children enter with
-  30–50 ms stagger; `selection` haptic on each child selection, not on open.
+  30–50 ms stagger; `selection` haptic when a child is selected, not on open.
 - Loading state: spinner in place of the icon, stable size, disabled while
   processing; result haptic at the end.
 - Disabled: opacity 0.4, no press state or haptic.

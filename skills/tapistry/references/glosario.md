@@ -90,3 +90,6 @@ Details and mobile application in [`leyes-ux.md`](leyes-ux.md).
 - In prose: **press state**, **haptic feedback**, **reduced motion**, **safe area**.
 - Do not use "bottom-sheet", "tabbar", "swipe card" in singular when naming the
   pattern; keep the table above as the reference.
+- The body is written in English, but **file names, folders, and preset names stay
+  in Spanish** (`tacto.md`, `papel-calido`, …) as stable paths across releases;
+  they are identifiers, not prose, and are never translated.

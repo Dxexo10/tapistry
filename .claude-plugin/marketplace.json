@@ -2,13 +2,13 @@
   "name": "tapistry",
   "owner": { "name": "Diego (Dxexo10)" },
   "metadata": {
-    "description": "Tapistry: skill para interfaces móviles serias, minimalistas y con feedback táctil satisfactorio.",
+    "description": "Tapistry: a skill for serious, minimalist mobile interfaces with satisfying touch feedback.",
     "version": "2.0.0"
   },
   "plugins": [
     {
       "name": "tapistry",
-      "description": "Playbook de diseño e ingeniería móvil: feedback al toque, haptics, gestos, movimiento, navegación, accesibilidad y rendimiento.",
+      "description": "Mobile design and engineering playbook: touch feedback, haptics, gestures, motion, navigation, accessibility, and performance.",
       "source": "./",
       "strict": false,
       "skills": ["./skills/tapistry"]
