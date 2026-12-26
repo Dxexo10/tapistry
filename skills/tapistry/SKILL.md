@@ -3,7 +3,7 @@ name: tapistry
 description: Activate it when building, refining, or auditing a mobile interface —React Native/Expo, iOS, or Android— with screens, navigation, lists, forms, gestures, haptics, and motion. Apply a serious, minimalist design, satisfying touch feedback, accessibility, and performance. Also triggers on: tab bar, bottom sheet, swipe cards, onboarding carousel, floating action button/FAB, press feedback, haptic, Reanimated gestures, mobile screen, safe area, mobile dark mode, mobile accessibility, i18n/RTL.
 license: MIT
 metadata:
-  version: 2.0.0
+  version: 2.1.0
   author: Diego (Dxexo10)
 ---
 

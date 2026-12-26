@@ -1,9 +1,11 @@
 # Changelog
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
-Versión del plugin y de la skill: `2.0.0`.
+Versión del plugin y de la skill: `2.1.0`.
 
 ## [Unreleased]
+
+## [2.1.0] — 2026-12-26
 
 ### Añadido
 

@@ -2,7 +2,7 @@
 
 ![validate](https://github.com/Dxexo10/tapistry/actions/workflows/validate.yml/badge.svg)
 
-*by Dxexo10 · v2.0.0*
+*by Dxexo10 · v2.1.0*
 
 Skill for AI agents that guides the design and build of **serious, minimalist,
 tactilely satisfying** mobile interfaces: immediate press feedback, deliberate
