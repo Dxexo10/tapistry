@@ -1,27 +1,27 @@
-# Ejemplo de pantalla mínima
+# Minimal screen example
 
-Pantalla completa y mínima en React Native + Reanimated + expo-haptics. Ilustra
-tokens, press feedback, haptics, safe areas, lista virtualizada y estados. Adapta
-imports/rutas al proyecto; no es una plantilla cerrada. Versión copiable en
-`assets/ejemplo-pantalla.tsx`, junto a `tokens.ts`, `haptics.ts` y
+Complete, minimal screen in React Native + Reanimated + expo-haptics. It illustrates
+tokens, press feedback, haptics, safe areas, a virtualized list and states. Adapt
+the imports/paths to the project; it is not a closed template. A copyable version is in
+`assets/ejemplo-pantalla.tsx`, alongside `tokens.ts`, `haptics.ts` and
 `tactile-pressable.tsx`.
 
-## 1. Base táctil reutilizable
+## 1. Reusable touch base
 
-Ver la receta completa en [`tacto.md`](tacto.md). Resumen de la API:
+See the complete recipe in [`tacto.md`](tacto.md). API summary:
 
 ```tsx
 <TactilePressable
   haptic="medium" // HapticKind: 'none' | 'selection' | 'light' | 'medium' | 'heavy' | 'success' | 'warning' | 'error'
   accessibilityRole="button"
-  accessibilityLabel="Agregar tarea"
+  accessibilityLabel="Add task"
   onPress={...}
 >
-  <Text style={...}>Agregar tarea</Text>
+  <Text style={...}>Add task</Text>
 </TactilePressable>
 ```
 
-## 2. Pantalla "Hoy"
+## 2. "Today" screen
 
 ```tsx
 import { useCallback, useState } from 'react';
@@ -39,8 +39,8 @@ import { TactilePressable } from './tactile-pressable';
 type Task = { id: string; title: string; done: boolean };
 
 const initialTasks: Task[] = [
-  { id: '1', title: 'Revisar propuesta', done: false },
-  { id: '2', title: 'Enviar factura', done: true },
+  { id: '1', title: 'Review proposal', done: false },
+  { id: '2', title: 'Send invoice', done: true },
 ];
 
 type TodayScreenProps = {
@@ -89,17 +89,17 @@ export function TodayScreen({ onAddTask }: TodayScreenProps) {
     >
       <View style={styles.header}>
         <Text accessibilityRole="header" style={styles.title}>
-          Hoy
+          Today
         </Text>
         <Text style={styles.secondary}>
-          {pending === 0 ? 'Todo al día' : `${pending} pendientes`}
+          {pending === 0 ? 'All caught up' : `${pending} pending`}
         </Text>
       </View>
 
       {tasks.length === 0 ? (
         <View style={styles.empty}>
-          <Text style={styles.emptyTitle}>No hay tareas</Text>
-          <Text style={styles.secondary}>Crea la primera para empezar.</Text>
+          <Text style={styles.emptyTitle}>No tasks</Text>
+          <Text style={styles.secondary}>Create the first one to get started.</Text>
         </View>
       ) : (
         <FlatList
@@ -114,11 +114,11 @@ export function TodayScreen({ onAddTask }: TodayScreenProps) {
       <TactilePressable
         haptic="medium"
         accessibilityRole="button"
-        accessibilityLabel="Agregar tarea"
+        accessibilityLabel="Add task"
         onPress={onAddTask}
         style={styles.primary}
       >
-        <Text style={styles.primaryLabel}>Agregar tarea</Text>
+        <Text style={styles.primaryLabel}>Add task</Text>
       </TactilePressable>
     </View>
   );
@@ -205,20 +205,20 @@ const styles = StyleSheet.create({
 });
 ```
 
-## 3. Qué ilustra
+## 3. What it illustrates
 
-- **Tokens semánticos** en lugar de valores sueltos.
-- **Press feedback** y haptics vía `TactilePressable` (un componente, un criterio).
-- **Lista** con `FlatList` y separador sangrado; fila ≥56 pt.
-- **Checkbox** con `fieldBorder` (≥3:1) + `accessibilityRole` +
+- **Semantic tokens** instead of loose values.
+- **Press feedback** and haptics via `TactilePressable` (one component, one criterion).
+- **List** with `FlatList` and an indented separator; row ≥56 pt.
+- **Checkbox** with `fieldBorder` (≥3:1) + `accessibilityRole` +
   `accessibilityState.checked`.
-- **Safe areas** arriba (header) y abajo (botón primario + inset).
-- **Estados** vacío y conteo; un solo primary; una sola tarea por fila.
+- **Safe areas** at the top (header) and bottom (primary button + inset).
+- **States**: empty and count; a single primary; a single task per row.
 
-## 4. Lo que omite (añádelo según el proyecto)
+## 4. What it omits (add it according to the project)
 
-- Datos reales (query hook + repositorio), loading skeleton, error con reintento,
-  offline y permisos.
-- Escala tipográfica completa, `tabular-nums` y Dynamic Type (`allowFontScaling`).
-- Iconografía real (una familia, `accessibilityElementsHidden` si es decorativa).
-- Test RNTL del press + haptic y captura en 320/375/430 px.
+- Real data (query hook + repository), loading skeleton, error with retry,
+  offline and permissions.
+- Full type scale, `tabular-nums` and Dynamic Type (`allowFontScaling`).
+- Real iconography (one family, `accessibilityElementsHidden` if decorative).
+- RNTL test for press + haptic and screenshot at 320/375/430 px.

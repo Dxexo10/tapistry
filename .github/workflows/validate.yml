@@ -12,7 +12,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Comprobar sintaxis
+      - name: Check syntax
         run: |
           node --check skills/tapistry/scripts/validate-skill.mjs
           node --check skills/tapistry/scripts/check-links.mjs
@@ -20,13 +20,13 @@ jobs:
           node --check example/app.js
           node --check example/server.mjs
           node --check example/smoke-test.js
-      - name: Validar skill
+      - name: Validate skill
         run: node skills/tapistry/scripts/validate-skill.mjs
-      - name: Comprobar enlaces
+      - name: Check links
         run: node skills/tapistry/scripts/check-links.mjs
-      - name: Comprobar contraste y sincronía de tokens
+      - name: Check contrast and token sync
         run: node skills/tapistry/scripts/check-contrast.mjs
-      - name: Verificar reporte de contraste actualizado
+      - name: Verify contrast report is up to date
         run: |
           node skills/tapistry/scripts/check-contrast.mjs --write
           git diff --exit-code skills/tapistry/references/contraste-medido.md

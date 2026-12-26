@@ -1,48 +1,49 @@
 # Preset: nocturno-suave
 
-Tema oscuro sobrio. Úsalo solo si el brief o el usuario lo pide, o como tema
-alternativo derivado de los mismos tokens semánticos. Nunca como único tema por
-defecto sin pedirlo.
+Restrained dark theme. Use it only if the brief or the user asks for it, or as an
+alternate theme derived from the same semantic tokens. Never as the only default
+theme without a request.
 
-## Carácter
+## Character
 
-Grafito profundo (no negro puro), superficies apenas elevadas y un acento azul
-luminoso contenido. Bajo deslumbramiento para uso nocturno o entornos oscuros.
+Deep graphite (not pure black), barely elevated surfaces, and a restrained
+luminous blue accent. Low glare for nighttime or dark environments.
 
 ## Tokens
 
-| Rol | Valor | Nota |
+| Role | Value | Note |
 | --- | --- | --- |
-| `background` | `#101214` | Fondo principal |
-| `surface` | `#191C1F` | Sheets, campos |
-| `ink` | `#F2F3F4` | Texto principal |
-| `inkSecondary` | `#9AA0A6` | Texto de apoyo (~6,4:1 sobre surface) |
-| `inkTertiary` | `#6B7177` | Solo disabled/decorativo (≥3:1, no para texto) |
-| `border` | `#2B2F33` | Filete 1 px decorativo |
-| `fieldBorder` | `#737A82` | Borde de campo (≥3:1) |
-| `accent` | `#8AB4F8` | Acento luminoso |
-| `accentInk` | `#0B1220` | Texto oscuro sobre acento (~8,2:1) |
-| `danger` | `#F97066` | Error/destructivo |
-| `success` | `#4ADE80` | Éxito |
-| `warning` | `#FBBF24` | Advertencia |
-| `focus` | `#8AB4F8` | Anillo de foco |
+| `background` | `#101214` | Main background |
+| `surface` | `#191C1F` | Sheets, fields |
+| `ink` | `#F2F3F4` | Primary text |
+| `inkSecondary` | `#9AA0A6` | Supporting text (~6.4:1 on surface) |
+| `inkTertiary` | `#6B7177` | Disabled/decorative only (≥3:1, not for text) |
+| `border` | `#2B2F33` | 1 px decorative hairline |
+| `fieldBorder` | `#737A82` | Field border (≥3:1) |
+| `accent` | `#8AB4F8` | Luminous accent |
+| `accentInk` | `#0B1220` | Dark text on accent (~8.2:1) |
+| `danger` | `#F97066` | Error/destructive |
+| `success` | `#4ADE80` | Success |
+| `warning` | `#FBBF24` | Warning |
+| `focus` | `#8AB4F8` | Focus ring |
 
-Ratios medidos en [`../references/contraste-medido.md`](../references/contraste-medido.md); ejecuta `node skills/tapistry/scripts/check-contrast.mjs` para verificarlos.
+Measured ratios in [`../references/contraste-medido.md`](../references/contraste-medido.md); run `node skills/tapistry/scripts/check-contrast.mjs` to verify them.
 
-## Tipografía y forma
+## Typography and shape
 
-- Fuente del sistema; pesos 500–600 para títulos, 400 para cuerpo.
-- Radios y espaciado idénticos a `tokens.md`.
-- Elevación: borde 1 px claro-oscuro; sombra negra muy suave solo en sheets.
-- Evita fondos negros puros (`#000`): cansan y pierden jerarquía.
+- System font; weights 500–600 for titles, 400 for body.
+- Radii and spacing identical to `tokens.md`.
+- Elevation: light-on-dark 1 px border; very soft black shadow only on sheets.
+- Avoid pure black backgrounds (`#000`): they tire the eyes and flatten hierarchy.
 
-## Movimiento y tacto
+## Motion and touch
 
-- Mismos tokens de física; el press state puede usar `opacity 0.88` + `scale 0.97`.
-- Haptics igual que el mapa de `tacto.md`; no cambian por tema.
-- Reduced motion obligatorio: sin scale ni parallax.
+- Same physics tokens; the press state may use `opacity 0.88` + `scale 0.97`.
+- Haptics same as the map in `tacto.md`; they do not change with the theme.
+- Reduced motion mandatory: no scale or parallax.
 
-## Cuándo usarlo
+## When to use it
 
-- Apps de uso nocturno, edición/medios, herramientas para uso prolongado.
-- Si el proyecto pide ambos temas, deriva claro y oscuro del mismo contrato semántico.
+- Nighttime apps, editing/media, tools for prolonged use.
+- If the project asks for both themes, derive light and dark from the same semantic
+  contract.

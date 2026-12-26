@@ -1,135 +1,135 @@
-# Sistema de diseño, prototipado y handoff
+# Design system, prototyping and handoff
 
-Esta referencia cubre el tramo entre la idea y el código: cómo construir el sistema
-visual en una herramienta de diseño, cómo prototipar estados e interacciones
-antes de programar y cómo pasarlo a componentes reales sin perder los tokens,
-estados ni accesibilidad. El sistema visual en código está en
-[`tokens.md`](tokens.md), [`componentes.md`](componentes.md) y
+This reference covers the stretch between the idea and the code: how to build the visual
+system in a design tool, how to prototype states and interactions
+before coding and how to hand it off to real components without losing the tokens,
+states or accessibility. The visual system in code is in
+[`tokens.md`](tokens.md), [`componentes.md`](componentes.md) and
 [`fundamentos-visuales.md`](fundamentos-visuales.md).
 
-## Archivo y organización
+## File and organization
 
-- Separa en la herramienta de diseño (Figma o equivalente) dos zonas: **sistema de
-  diseño** (tokens, estilos, componentes, iconos, ejemplos) a un lado y **flujos**
-  (pantallas y prototipos) al otro.
-- Nombra capas, frames, componentes y variantes con el nombre semántico del
-  producto; una capa llamada `Rectangle 24` no ayuda a nadie ni a ti en tres meses.
-- Agrupa el sistema por categorías: básicos (botones, campos, acordeones, alertas),
-  iconos (UI/navegación), etc.
-- Añade una descripción corta a cada token, componente y variante: para qué sirve y
-  cuándo usarlo. El archivo debe entenderse sin su autor.
-- Documenta las decisiones no obvias en el proyecto (`DESIGN.md`/decisiones), no
-  solo en la herramienta; el código y el diseño deben contar la misma historia.
-- Un componente repetido se crea una vez y se instancia; no dupliques pantallas
-  completas ni hagas "componentes" que son una pantalla entera.
+- Separate the design tool (Figma or equivalent) into two zones: **design
+  system** (tokens, styles, components, icons, examples) on one side and **flows**
+  (screens and prototypes) on the other.
+- Name layers, frames, components and variants with the product's semantic name;
+  a layer called `Rectangle 24` helps neither anyone else nor you three months from now.
+- Group the system by categories: basics (buttons, fields, accordions, alerts),
+  icons (UI/navigation), etc.
+- Add a short description to every token, component and variant: what it is for and
+  when to use it. The file must be understandable without its author.
+- Document non-obvious decisions in the project (`DESIGN.md`/decisions), not
+  only in the tool; code and design must tell the same story.
+- A repeated component is created once and instanced; do not duplicate whole screens
+  or make "components" that are an entire screen.
 
-## Estilos y tokens en diseño
+## Styles and tokens in design
 
-- **Estilos de texto** para toda la escala (`display`, `title`, `headline`, `body`,
-  `bodySm`, `label`, `caption`) con peso y line-height coherentes con `tokens.md`;
-  nada de tamaños sueltos por pantalla.
-- **Estilos de color** con nombre semántico (`background`, `surface`, `ink`,
+- **Text styles** for the whole scale (`display`, `title`, `headline`, `body`,
+  `bodySm`, `label`, `caption`) with weight and line-height consistent with `tokens.md`;
+  no loose sizes per screen.
+- **Color styles** with semantic names (`background`, `surface`, `ink`,
   `inkSecondary`, `inkTertiary`, `border`, `fieldBorder`, `accent`, `accentInk`,
-  `danger`, `success`, `warning`, `focus`) y una nota de uso; no uses el hex directo
-  en los componentes.
-- Tema claro y oscuro derivados de los mismos roles; no una inversión automática.
-  Guarda las variantes de icono/fondo claro y oscuro en el sistema (ver
+  `danger`, `success`, `warning`, `focus`) and a usage note; do not use raw hex
+  in components.
+- Light and dark themes derived from the same roles; not an automatic inversion.
+  Keep the light and dark icon/background variants in the system (see
   `tema-y-sistema.md`).
-- Espaciado, radios, bordes y sombras salen de la escala de 4 pt y de los tokens;
-  el diseño no debe inventar valores que luego no existan en código.
-- Contrasta en la herramienta con el mismo criterio que en código (4.5:1 texto,
-  3:1 UI); el script de contraseña de la skill mide los roles, no el ojo.
+- Spacing, radii, borders and shadows come from the 4 pt scale and the tokens;
+  the design must not invent values that later do not exist in code.
+- Check contrast in the tool by the same criterion as in code (4.5:1 text,
+  3:1 UI); the skill's contrast script measures the roles, not the eye.
 
-## Componentes: variantes, propiedades e instancias
+## Components: variants, properties and instances
 
-- Construye cada componente con **auto layout** (flex en código): dirección,
-  padding, gap, `fill container`, `hug contents`, wrap y altura mínima; evita anchos
-  y alturas fijos salvo iconos o elementos decorativos.
-- Expón **propiedades de componente** para lo que cambia por uso: texto, icono
-  izquierdo/derecho (intercambio y visibilidad), tipo, estado. No obligues a
-  "destachar" la instancia para editar un hijo.
-- Modela **estados como variantes**, no como copias: `default`/`pressed`,
+- Build every component with **auto layout** (flex in code): direction,
+  padding, gap, `fill container`, `hug contents`, wrap and minimum height; avoid fixed widths
+  and heights except for icons or decorative elements.
+- Expose **component properties** for whatever changes by use: text, left/right
+  icon (swap and visibility), type, state. Do not force yourself to
+  "detach" the instance to edit a child.
+- Model **states as variants**, not as copies: `default`/`pressed`,
   `collapsed`/`expanded`, `active`/`inactive`, `success`/`warning`/`error`/`info`,
-  `light`/`dark`. Mantén un orden de propiedades estable (tipo, estado, tamaño).
-- **Instancias anidadas**: un botón dentro de una tarjeta o de una barra de
-  navegación; expón las propiedades del hijo que el padre necesita (texto del
-  botón, icono, color) y documenta qué se hereda.
-- En navegación, modela una única barra con variante de sección activa
-  (`dashboard`/`lista`/`conectar`/`aprender` o las del producto) en lugar de una
-  barra distinta por pantalla; en código, un componente con `activeTab` y un
-  navegador real.
-- Usa `wrap` para chips/filtros y `fill container` para bloques que deben crecer;
-  prueba con textos largos y con anchos de 320/375/430 antes de darlo por cerrado.
-- La altura mínima evita que un componente baile cuando el icono falta o cambia;
-  si el icono es opcional, su ausencia no debe mover el layout.
+  `light`/`dark`. Keep a stable property order (type, state, size).
+- **Nested instances**: a button inside a card or inside a navigation
+  bar; expose the child's properties that the parent needs (button
+  text, icon, color) and document what is inherited.
+- In navigation, model a single bar with an active-section variant
+  (`dashboard`/`lista`/`conectar`/`aprender` or the product's own) instead of a different
+  bar per screen; in code, a component with `activeTab` and a real
+  navigator.
+- Use `wrap` for chips/filters and `fill container` for blocks that must grow;
+  test with long texts and with widths of 320/375/430 before considering it done.
+- Minimum height prevents a component from jumping when the icon is missing or changes;
+  if the icon is optional, its absence must not move the layout.
 
-## Prototipado de interacciones
+## Prototyping interactions
 
-- Prototipa **estados e interacciones reales**, no solo enlaces entre pantallas:
-  pressed, focus, expandir/colapsar, selección, error y transición de navegación.
-- Antes de prototipar, decide la jerarquía de navegación (tabs, stack, sheet,
-  pantalla completa) con `navegacion.md`; no conviertas cada pantalla en un modal.
-- Transiciones estándar: entrada de subpágina con dirección (push/slide) y scrim
-  si la pantalla anterior queda detrás; sheet con arrastre; accordion que empuja el
-  contenido; nada de animaciones decorativas en bucle.
-- Si la herramienta empareja capas por nombre y anima cosas que no quieres, cambia
-  el nombre de las capas ajenas al movimiento o desactiva esa animación en ese
-  enlace; documenta el motivo. No cambies el comportamiento real de la app por una
-  limitación de la herramienta.
-- Comprueba el prototipo en **modo dispositivo** (con overlay de safe areas si
-  está disponible) y, mejor, en un móvil real: targets, scroll, teclado, safe area
-  y botón atrás.
-- El prototipo no es la app: el chrome de estado/notch/indicador inferior solo sirve
-  para presentar capturas; en código lo provee el sistema operativo. Por eso el
-  marco de presentación nunca usa valores fijos como diseño real.
-- Reduced motion y lectores: en prototipo, deja al menos un camino sin animación
-  compleja y revisa que los estados no dependan solo del color.
+- Prototype **real states and interactions**, not just links between screens:
+  pressed, focus, expand/collapse, selection, error and navigation transition.
+- Before prototyping, decide the navigation hierarchy (tabs, stack, sheet,
+  full screen) with `navegacion.md`; do not turn every screen into a modal.
+- Standard transitions: subpage entrance with direction (push/slide) and scrim
+  if the previous screen stays behind; sheet with drag; accordion that pushes the
+  content; no decorative looping animations.
+- If the tool matches layers by name and animates things you do not want, change
+  the name of the layers unrelated to the motion or disable that animation on that
+  link; document the reason. Do not change the app's real behavior because of a
+  tool limitation.
+- Check the prototype in **device mode** (with the safe area overlay if
+  available) and, better, on a real phone: targets, scroll, keyboard, safe area
+  and back button.
+- The prototype is not the app: the status/notch/bottom-indicator chrome only serves
+  to present screenshots; in code the operating system provides it. That is why the
+  presentation frame never uses fixed values as real design.
+- Reduced motion and screen readers: in the prototype, leave at least one path with no
+  complex animation and check that states do not depend on color alone.
 
-## Handoff a código
+## Handoff to code
 
-- Antes de implementar, escribe la **matriz de estados** de cada componente
+- Before implementing, write the **state matrix** for each component
   (`default`, `pressed`, `focus`, `disabled`, `loading`, `error`, `selected`,
-  `expanded`…) y qué variante visual le corresponde; lo que no esté en diseño, se
-  decide antes de programar.
-- Traduce el componente a una API de código explícita: props (`label`, `icon`,
-  `loading`, `selected`, `disabled`, `onPress`, `accessibilityLabel`...) y tokens,
-  no a valores mágicos copiados del archivo de diseño.
-- Reutiliza el componente del design system del proyecto si ya existe; si el
-  diseño propone una variante nueva, documéntala en el sistema antes de usarla.
-- Asegura los estados que el diseño suele omitir: vacío, carga, error, sin permiso,
-  offline, texto grande y reduced motion (ver `patrones-de-pantalla.md`).
-- Comprueba la correspondencia en el código con tests (RNTL) y en dispositivo; un
-  "se ve igual en Figma" no es una verificación de interacción.
-- No copies una estética concreta de un tutorial o de una app conocida: copia
-  principios, jerarquía y convenciones; la identidad sale del brief y de
+  `expanded`...) and which visual variant corresponds to each; whatever is not in design is
+  decided before coding.
+- Translate the component into an explicit code API: props (`label`, `icon`,
+  `loading`, `selected`, `disabled`, `onPress`, `accessibilityLabel`...) and tokens,
+  not magic values copied from the design file.
+- Reuse the project's design system component if it already exists; if the
+  design proposes a new variant, document it in the system before using it.
+- Cover the states that design usually omits: empty, loading, error, permission denied,
+  offline, large text and reduced motion (see `patrones-de-pantalla.md`).
+- Check the correspondence in code with tests (RNTL) and on device; "it looks the same
+  in Figma" is not an interaction verification.
+- Do not copy a specific aesthetic from a tutorial or a known app: copy
+  principles, hierarchy and conventions; identity comes from the brief and from
   `direccion-de-arte.md`.
 
-## Qué evitar
+## What to avoid
 
-- Estilos sueltos y colores hex repetidos en componentes; componentes sin variantes
-  de estado.
-- Componentes de ancho fijo que se rompen en pantallas pequeñas o con texto grande.
-- Instancias separadas (sin componente) que divergen con cada cambio.
-- Prototipar solo el camino feliz y olvidar error, vacío, carga y teclado.
-- Animar capas por inercia al cambiar de pantalla; transiciones largas o rebotes.
-- Diseñar el chrome falso como si fuera UI real o copiar pantallas de terceros.
+- Loose styles and repeated hex colors in components; components with no state
+  variants.
+- Fixed-width components that break on small screens or with large text.
+- Separate instances (no component) that diverge with every change.
+- Prototyping only the happy path and forgetting error, empty, loading and keyboard.
+- Animating layers by inertia when changing screens; long transitions or bounces.
+- Designing the fake chrome as if it were real UI or copying third-party screens.
 
 ## Checklist
 
-- [ ] Archivo ordenado: sistema de diseño separado de flujos; capas y variantes
-      con nombres semánticos y descripción de uso.
-- [ ] Estilos de texto/color y tokens sincronizados con `tokens.md`; claro/oscuro.
-- [ ] Componentes con auto layout (`fill`, `hug`, `wrap`, altura mínima), propiedades
-      expuestas y variantes de estado; instancias anidadas documentadas.
-- [ ] Barra/navegación modelada una vez con variante de estado activo.
-- [ ] Prototipo probado en dispositivo/mirror: pressed, focus, expandir, error,
-      subpágina con scrim y back.
-- [ ] Sin animaciones no deseadas por coincidencia de capas; transiciones y reduced
-      motion definidos.
-- [ ] Matriz de estados y API de props escritas antes de programar; tokens y
-      componentes reutilizados.
-- [ ] Estados vacío/carga/error/sin permiso/offline y texto grande incluidos en el
-      diseño.
-- [ ] Chrome de sistema (status bar/indicador) no convertido en UI fija inventada.
-- [ ] Nada de copiar identidad o pantallas de terceros; solo principios y
-      convenciones.
+- [ ] Organized file: design system separate from flows; layers and variants
+      with semantic names and a usage description.
+- [ ] Text/color styles and tokens synchronized with `tokens.md`; light/dark.
+- [ ] Components with auto layout (`fill`, `hug`, `wrap`, minimum height), exposed
+      properties and state variants; nested instances documented.
+- [ ] Bar/navigation modeled once with an active-state variant.
+- [ ] Prototype tested on device/mirror: pressed, focus, expand, error,
+      subpage with scrim and back.
+- [ ] No unwanted animations from layer name matching; transitions and reduced
+      motion defined.
+- [ ] State matrix and props API written before coding; tokens and
+      components reused.
+- [ ] Empty/loading/error/permission denied/offline states and large text included in the
+      design.
+- [ ] System chrome (status bar/indicator) not turned into invented fixed UI.
+- [ ] No copying of identity or third-party screens; only principles and
+      conventions.

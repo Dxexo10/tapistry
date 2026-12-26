@@ -1,137 +1,137 @@
-# Tokens de diseño móvil
+# Mobile design tokens
 
-Los tokens son el contrato visual del proyecto. Si existen, úsalos; si no, define
-esta base mínima antes de construir y deriva todo desde tokens semánticos.
+Tokens are the project's visual contract. If they exist, use them; if not, define
+this minimum base before building and derive everything from semantic tokens.
 
-## Espaciado y layout
+## Spacing and layout
 
-Grid de **4 pt**. Escala de referencia:
+**4 pt** grid. Reference scale:
 
-| Token | Valor | Uso |
+| Token | Value | Use |
 | --- | --- | --- |
-| `space-1` | 4 | Separación interna mínima, icono-texto |
-| `space-2` | 8 | Entre controles relacionados |
-| `space-3` | 12 | Padding interno de campos/chips |
-| `space-4` | 16 | Padding de pantalla, separación estándar |
-| `space-5` | 20 | Margen lateral de pantalla (por defecto) |
-| `space-6` | 24 | Entre grupos |
-| `space-8` | 32 | Entre secciones |
-| `space-12` | 48 | Bloque hero / respiro grande |
+| `space-1` | 4 | Minimum internal separation, icon-text |
+| `space-2` | 8 | Between related controls |
+| `space-3` | 12 | Internal padding of fields/chips |
+| `space-4` | 16 | Screen padding, standard separation |
+| `space-5` | 20 | Screen side margin (default) |
+| `space-6` | 24 | Between groups |
+| `space-8` | 32 | Between sections |
+| `space-12` | 48 | Hero block / large breathing room |
 
-- Márgenes de pantalla: 16–20; consistente en todo el flujo.
-- Contenido legible: no estires líneas más allá del ancho natural del teléfono.
-- Safe areas: respeta notch/status bar arriba y home indicator (34 pt iOS) abajo;
-  ningún control ni texto bajo el indicador ni bajo la barra.
+- Screen margins: 16–20; consistent across the whole flow.
+- Legible content: do not stretch lines beyond the phone's natural width.
+- Safe areas: respect notch/status bar at the top and home indicator (34 pt iOS) at the bottom;
+  no control or text under the indicator or under the bar.
 
-## Tamaños táctiles
+## Touch sizes
 
-| Token | Valor | Nota |
+| Token | Value | Note |
 | --- | --- | --- |
-| `touch.ios` | 44 pt | Mínimo de las convenciones de interacción de iOS |
-| `touch.android` | 48 dp | Mínimo Material 3 |
-| `touch.min` | 24 CSS px | Mínimo absoluto WCAG 2.5.8; nunca como objetivo |
-| `touch.hitSlop` | 12 | Ampliación invisible en iconos pequeños (4–12) |
-| `touch.gap` | 8 | Separación mínima entre targets adyacentes |
+| `touch.ios` | 44 pt | Minimum from iOS interaction conventions |
+| `touch.android` | 48 dp | Material 3 minimum |
+| `touch.min` | 24 CSS px | Absolute WCAG 2.5.8 minimum; never as a target |
+| `touch.hitSlop` | 12 | Invisible enlargement on small icons (4–12) |
+| `touch.gap` | 8 | Minimum separation between adjacent targets |
 
-- El área táctil real puede ser mayor que el visual (con `hitSlop`), pero el campo
-  visual y las etiquetas mantienen control sobre dónde se ve el toque.
+- The real touch area can be larger than the visual one (with `hitSlop`), but the visual
+  field and labels keep control over where the tap is seen.
 
-## Tipografía
+## Typography
 
-Usa la fuente del sistema de cada plataforma salvo marca definida. Escala base
-(ajustable al proyecto, pero fija, sin `clamp`):
+Use each platform's system font unless a brand is defined. Base scale
+(adjustable to the project, but fixed, no `clamp`):
 
-| Rol | Tamaño | Peso | Line-height | Uso |
+| Role | Size | Weight | Line-height | Use |
 | --- | --- | --- | --- | --- |
-| `display` | 34 | 700 | 1.15 | Números o títulos de portada puntuales |
-| `title` | 28 | 700 | 1.2 | Título de pantalla |
-| `title-2` | 22 | 600 | 1.25 | Sección principal |
-| `headline` | 17 | 600 | 1.3 | Encabezado de grupo/card |
-| `body` | 16 | 400 | 1.45 | Texto base |
-| `body-sm` | 14 | 400 | 1.4 | Texto secundario |
-| `label` | 13 | 500 | 1.3 | Labels de campos, botones |
-| `caption` | 12 | 400 | 1.35 | Metadatos, pies, ayuda |
+| `display` | 34 | 700 | 1.15 | Numbers or occasional cover titles |
+| `title` | 28 | 700 | 1.2 | Screen title |
+| `title-2` | 22 | 600 | 1.25 | Main section |
+| `headline` | 17 | 600 | 1.3 | Group/card heading |
+| `body` | 16 | 400 | 1.45 | Base text |
+| `body-sm` | 14 | 400 | 1.4 | Secondary text |
+| `label` | 13 | 500 | 1.3 | Field labels, buttons |
+| `caption` | 12 | 400 | 1.35 | Metadata, footers, help |
 
-- Cifras con `tabular-nums` para no bailar al cambiar.
-- Soporta Dynamic Type (`allowFontScaling`); prueba el tamaño máximo.
-- No reduzcas el tamaño para que quepa: recorta, divide o pagina.
-- Peso 500–600 para control; evita 700+ en párrafos.
+- Figures with `tabular-nums` so they do not jump when changing.
+- Support Dynamic Type (`allowFontScaling`); test the maximum size.
+- Do not shrink the size to make it fit: truncate, split or paginate.
+- Weight 500–600 for controls; avoid 700+ in paragraphs.
 
-## Color y contraste
+## Color and contrast
 
-Roles semánticos (los valores concretos salen del tema del proyecto):
+Semantic roles (the concrete values come from the project's theme):
 
-| Rol | Nota |
+| Role | Note |
 | --- | --- |
-| `background` | Fondo de pantalla |
-| `surface` | Superficie de sheet, card, campo |
-| `ink` | Texto e icono principal |
-| `inkSecondary` | Texto de apoyo, metadatos |
-| `inkTertiary` | Solo disabled/decorativo (≥3:1, no para texto); placeholder usa `inkSecondary` |
-| `border` | Filete decorativo/separador (no requiere 3:1) |
-| `fieldBorder` | Borde de campos y controles que deben distinguirse (≥3:1) |
-| `accent` | Único acento interactivo |
-| `accentInk` | Texto sobre `accent` |
-| `danger` / `success` / `warning` | Estados; nunca suplantan el acento |
-| `focus` | Anillo de foco visible (útil con teclado externo) |
+| `background` | Screen background |
+| `surface` | Sheet, card, field surface |
+| `ink` | Primary text and icon |
+| `inkSecondary` | Supporting text, metadata |
+| `inkTertiary` | Disabled/decorative only (≥3:1, not for text); placeholder uses `inkSecondary` |
+| `border` | Decorative hairline/separator (does not require 3:1) |
+| `fieldBorder` | Border of fields and controls that must be distinguishable (≥3:1) |
+| `accent` | Single interactive accent |
+| `accentInk` | Text over `accent` |
+| `danger` / `success` / `warning` | States; they never replace the accent |
+| `focus` | Visible focus ring (useful with an external keyboard) |
 
-Reglas:
+Rules:
 
-- Tema claro por defecto; oscuro solo si el brief lo pide y derivado de los mismos
-  tokens semánticos; mide el contraste por separado.
-- `border` es filete decorativo; `fieldBorder` identifica campos y controles y debe
-  cumplir ≥3:1 contra su superficie y fondo. No los mezcles.
-- Contraste mínimo: **4.5:1** texto normal, **3:1** texto grande, componentes,
-  bordes de campo y texto de placeholder. Mide cada pareja de roles con script
-  (incluidos `focus`, `fieldBorder` e `inkSecondary` como placeholder); pressed y
-  disabled aplican opacidad sobre ese par y se verifican en render. `inkTertiary` se
-  reserva para disabled/decorativo y debe mantener ≥3:1.
-- Un solo acento, como máximo ~10 % de la pantalla.
-- Estado nunca solo por color: va con icono, texto o forma.
-- Superficies del sistema (selección, caret, scrollbar, barra de estado) desde la
-  paleta, no del default azul/gris.
+- Light theme by default; dark only if the brief asks for it and derived from the same
+  semantic tokens; measure contrast separately.
+- `border` is a decorative hairline; `fieldBorder` identifies fields and controls and must
+  meet ≥3:1 against its surface and background. Do not mix them.
+- Minimum contrast: **4.5:1** normal text, **3:1** large text, components,
+  field borders and placeholder text. Measure every pair of roles with the script
+  (including `focus`, `fieldBorder` and `inkSecondary` as placeholder); pressed and
+  disabled apply opacity over that pair and are verified in render. `inkTertiary` is
+  reserved for disabled/decorative and must keep ≥3:1.
+- A single accent, at most ~10 % of the screen.
+- State never by color alone: it goes with an icon, text or shape.
+- System surfaces (selection, caret, scrollbar, status bar) from the
+  palette, not from the default blue/gray.
 
-## Radios y elevación
+## Radii and elevation
 
-| Token | Valor | Uso |
+| Token | Value | Use |
 | --- | --- | --- |
-| `radius-sm` | 8 | Campos, chips |
-| `radius-md` | 12 | Cards, botones, sheets |
-| `radius-full` | 999 | Pill, avatar (no para todo) |
+| `radius-sm` | 8 | Fields, chips |
+| `radius-md` | 12 | Cards, buttons, sheets |
+| `radius-full` | 999 | Pill, avatar (not for everything) |
 
-- Elevación: `0` plano con borde 1 px, `1` sombra muy sutil, `2` sheet/modal.
-- **Nunca** borde y sombra a la vez como "ghost card"; elige uno.
-- Sombras discretas: opacidad baja, blur amplio, nunca como decoración.
-- **Radios concéntricos:** al anidar una forma dentro de otra con padding, el radio
-  exterior = radio interior + inset (p. ej. card 12 con padding 4 → hijo 8). Si no
-  hay inset, comparten radio solo si están al ras; nunca un hijo con radio mayor
-  que el padre.
-- **Grosores:** un solo grosor (1 px/hairline) para filetes y contornos del sistema;
-  el anillo de foco (2–3 px) es la excepción intencional. No mezcles 1 y 2 px sin
-  razón.
-- **Iconos:** una sola familia y tamaño (24) con trazo consistente; variante clara u
-  oscura según el tema/token (no dos assets distintos si el tint basta). Los
-  direccionales se espejan en RTL (ver `i18n-rtl.md`); los logos/fotos no.
+- Elevation: `0` flat with 1 px border, `1` very subtle shadow, `2` sheet/modal.
+- **Never** border and shadow at the same time as a "ghost card"; choose one.
+- Discreet shadows: low opacity, wide blur, never as decoration.
+- **Concentric radii:** when nesting one shape inside another with padding, the outer
+  radius = inner radius + inset (e.g. card 12 with padding 4 → child 8). If there is
+  no inset, they share a radius only if they are flush; never a child with a greater radius
+  than the parent.
+- **Thicknesses:** a single thickness (1 px/hairline) for hairlines and system outlines;
+  the focus ring (2–3 px) is the intentional exception. Do not mix 1 and 2 px for no
+  reason.
+- **Icons:** a single family and size (24) with a consistent stroke; light or
+  dark variant according to the theme/token (not two different assets if the tint is enough). Directional
+  icons are mirrored in RTL (see `i18n-rtl.md`); logos/photos are not.
 
-## Movimiento (tokens)
+## Motion (tokens)
 
-| Token | Valor | Uso |
+| Token | Value | Use |
 | --- | --- | --- |
-| `press-in` | timing 90 ms, ease-out, escala 0.97 | Presionar cualquier control |
-| `press-out` | spring damping 18, stiffness 320, mass 0.7 | Soltar / cancelar |
-| `state-change` | timing 150 ms, ease-out | Cambios de estado, select, toast |
-| `transition` | timing 250–300 ms, ease-out | Transición de pantalla estándar |
-| `sheet` | spring damping 20, stiffness 260, mass 0.8 | Sheet arrastrable |
-| `stagger` | 30–50 ms por elemento | Entrada de lista corta, máximo 5–7 ítems |
-| `reduced-motion` | fade 120 ms o instantáneo | Reemplaza scale/parallax |
+| `press-in` | timing 90 ms, ease-out, scale 0.97 | Pressing any control |
+| `press-out` | spring damping 18, stiffness 320, mass 0.7 | Release / cancel |
+| `state-change` | timing 150 ms, ease-out | State changes, select, toast |
+| `transition` | timing 250–300 ms, ease-out | Standard screen transition |
+| `sheet` | spring damping 20, stiffness 260, mass 0.8 | Draggable sheet |
+| `stagger` | 30–50 ms per element | Short list entrance, at most 5–7 items |
+| `reduced-motion` | fade 120 ms or instant | Replaces scale/parallax |
 
-- Todo movimiento usa solo `transform` y `opacity`.
-- Todo token de movimiento se acompaña de su variante reduced-motion en
+- All motion uses only `transform` and `opacity`.
+- Every motion token is accompanied by its reduced-motion variant in
   `references/movimiento-y-gestos.md`.
-- Los valores son defaults; el proyecto puede sobrescribirlos. Nunca inventes
-  duraciones largas (>300 ms) en UI.
+- The values are defaults; the project can override them. Never invent long
+  durations (>300 ms) in UI.
 
-## Ejemplo mínimo en tokens (adaptable)
+## Minimal token example (adaptable)
 
 ```ts
 export const tokens = {
@@ -161,5 +161,5 @@ export const tokens = {
 } as const;
 ```
 
-La versión copiable y sincronizada está en `assets/tokens.ts`; el tema oscuro de
-referencia (preset `nocturno-suave`) se deriva de los mismos roles semánticos.
+The copyable, synchronized version is in `assets/tokens.ts`; the reference dark theme
+(preset `nocturno-suave`) is derived from the same semantic roles.

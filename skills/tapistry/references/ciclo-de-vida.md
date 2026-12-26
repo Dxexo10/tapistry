@@ -1,78 +1,80 @@
-# Ciclo de vida de la app
+# App lifecycle
 
-Una app móvil no vive en un único estado: entra y sale de primer plano, se
-interrumpe, rota, recibe enlaces y a veces el sistema la mata en silencio. Diseña
-para reanudar sin perder trabajo y sin consumir más de lo necesario.
+A mobile app doesn't live in a single state: it moves in and out of the
+foreground, gets interrupted, rotates, receives links, and sometimes the system
+kills it silently. Design to resume without losing work and without consuming more
+than necessary.
 
-## Estados de primer plano
+## Foreground states
 
-- `AppState` (`active` / `background` / `inactive` en iOS) y
-  `Appearance`/`useColorScheme`, `Dimensions`/`useWindowDimensions`, orientación y
-  low power mode si aplica.
-- **Al volver a `active`:** refresca solo lo que caduca (query stale), reconecta
-  sockets/cola, reanuda timers y revalida sesión si corresponde; no rehagáis la
-  pantalla desde cero ni recargues todo por defecto.
-- **Al ir a `background`/`inactive`:** pausa timers/animaciones/audio, guarda
-  borradores, marca el momento de salida y cubre contenido sensible si el producto
-  lo exige (app switcher).
-- Evita suscripciones duplicadas al volver de background: un listener por ciclo de
-  vida, no uno por re-render.
-- No dejes polling activo en background ni peticiones que no tengan sentido sin
-  pantalla visible; si el dominio requiere background, usa las APIs permitidas y
-  documenta la política del sistema.
+- `AppState` (`active` / `background` / `inactive` on iOS) and
+  `Appearance`/`useColorScheme`, `Dimensions`/`useWindowDimensions`, orientation
+  and low power mode if applicable.
+- **On returning to `active`:** refresh only what expires (stale query), reconnect
+  sockets/queue, resume timers and revalidate the session if applicable; don't
+  rebuild the screen from scratch or reload everything by default.
+- **On going to `background`/`inactive`:** pause timers/animations/audio, save
+  drafts, record the exit moment and cover sensitive content if the product
+  requires it (app switcher).
+- Avoid duplicated subscriptions when returning from background: one listener per
+  lifecycle, not one per re-render.
+- Don't leave polling active in the background or requests that make no sense
+  without a visible screen; if the domain requires background work, use the
+  allowed APIs and document the system policy.
 
-## Arranque (cold vs warm)
+## Startup (cold vs warm)
 
-- **Cold start:** splash → hidratación mínima (sesión, tokens, storage) → primer
-  frame útil; sin SDKs pesados ni esperas artificiales en el camino crítico.
-- **Warm start:** si el sistema recupera el estado, hidrátalo sin duplicar stacks
-  ni disparar dos veces la misma query.
-- Deep link o push pendiente al arrancar: guárdalo, hidrata sesión y **después**
-  navega; no pierdas el destino si aún se está comprobando auth.
-- Si el sistema mata la app en background, no asumas que había estado en memoria;
-  persiste lo que el usuario no debe perder y ofrece recuperación.
-- Splash coherente con el tema (ver `tema-y-sistema.md`) y `preventAutoHideAsync`
-  hasta el primer frame útil.
+- **Cold start:** splash → minimal hydration (session, tokens, storage) → first
+  useful frame; no heavy SDKs or artificial waits on the critical path.
+- **Warm start:** if the system restores state, hydrate it without duplicating
+  stacks or firing the same query twice.
+- Pending deep link or push on startup: store it, hydrate the session and **then**
+  navigate; don't lose the destination while auth is still being checked.
+- If the system kills the app in the background, don't assume there was state in
+  memory; persist what the user must not lose and offer recovery.
+- Splash consistent with the theme (see `tema-y-sistema.md`) and
+  `preventAutoHideAsync` until the first useful frame.
 
-## Interrupciones y cambios del sistema
+## Interruptions and system changes
 
-- Llamadas, notificaciones, Control Center, cambios de audio o permisos pueden
-  dejar `inactive`/background en iOS; reanuda sin asumir que hubo un `unmount`.
-- Rotación/plegado/multiwindow (`useWindowDimensions`): recalcula layout sin perder
-  estado ni campos a medio escribir.
-- Teclado abierto al volver de background: no fuerces foco si el usuario no lo pide;
-  conserva el contenido del formulario.
-- Cambio de tema/reduced motion/texto grande en caliente: re-render con tokens y
-  medidas actualizadas sin remontar la pantalla.
-- Batería baja / ahorro de energía: evita animaciones pesadas o polling agresivo si
-  el sistema lo limita.
+- Calls, notifications, Control Center, audio or permission changes can leave the
+  app `inactive`/background on iOS; resume without assuming there was an `unmount`.
+- Rotation/folding/multiwindow (`useWindowDimensions`): recalculate the layout
+  without losing state or half-written fields.
+- Keyboard open when returning from background: don't force focus unless the user
+  asks for it; keep the form content.
+- Live theme/reduced motion/large text change: re-render with updated tokens and
+  measurements without remounting the screen.
+- Low battery / power saving: avoid heavy animations or aggressive polling if the
+  system limits them.
 
-## Errores y observabilidad
+## Errors and observability
 
-- `ErrorBoundary` por grupo de ruta/pantalla con UI de recuperación (reintentar,
-  volver al inicio) y no pantalla en blanco.
-- Crash reporting/analítica configurado con contexto (pantalla, acción) y sin PII
-  ni tokens; respeta opt-out/consentimiento.
-- Loguea interrupciones relevantes sin ruido (no cada `AppState` en debug de prod).
-- Un fallo de red no debe parecer un crash; un crash no debe perderse en silencio.
-- Limpia listeners/timers/suscripciones en `unmount`/`beforeRemove` para no dejar
-  fugas en transiciones rápidas.
+- `ErrorBoundary` per route group/screen with recovery UI (retry, go back home) and
+  not a blank screen.
+- Crash reporting/analytics configured with context (screen, action) and no PII or
+  tokens; respect opt-out/consent.
+- Log relevant interruptions without noise (not every `AppState` in prod debug).
+- A network failure must not look like a crash; a crash must not be lost silently.
+- Clean up listeners/timers/subscriptions on `unmount`/`beforeRemove` so fast
+  transitions don't leave leaks.
 
-## Pruebas
+## Tests
 
-- Alterna app → background → active en medio de: formulario, lista, swipe, sheet,
-  video/audio, teclado abierto y navegación en detalle.
-- Mata la app desde el selector y reabre: comprueba restauración de sesión/borrador.
-- Prueba deep link/push con app cerrada, en background y en foreground.
-- Rota/pliega y cambia tema/texto grande durante la tarea.
-- Observa memoria y listeners tras 10–20 ciclos de entrada/salida.
+- Toggle app → background → active in the middle of: a form, a list, a swipe, a
+  sheet, video/audio, an open keyboard and detail navigation.
+- Kill the app from the app switcher and reopen it: check session/draft
+  restoration.
+- Test deep link/push with the app closed, in background and in foreground.
+- Rotate/fold and change theme/large text during the task.
+- Watch memory and listeners after 10–20 entry/exit cycles.
 
 ## Checklist
 
-- [ ] Refresco al volver a primer plano solo de lo que caduca; sin recargar todo.
-- [ ] Pausa de timers/audio/animaciones y guardado de borrador al salir.
-- [ ] Cold start con splash/tema/hidratación y sin SDKs pesados.
-- [ ] Deep link/push pendiente se navega **después** de hidratar sesión.
-- [ ] Interrupciones, rotación/plegado y cambios de tema/texto no rompen la tarea.
-- [ ] `ErrorBoundary` y crash reporting sin PII; listeners limpiados.
-- [ ] Probado matando/relanzando la app y con deep links en los tres estados.
+- [ ] Refresh on returning to the foreground only what expires; no full reload.
+- [ ] Pause timers/audio/animations and save the draft on exit.
+- [ ] Cold start with splash/theme/hydration and no heavy SDKs.
+- [ ] Pending deep link/push navigates **after** hydrating the session.
+- [ ] Interruptions, rotation/folding and theme/text changes don't break the task.
+- [ ] `ErrorBoundary` and crash reporting with no PII; listeners cleaned up.
+- [ ] Tested killing/relaunching the app and with deep links in all three states.

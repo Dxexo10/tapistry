@@ -63,7 +63,7 @@ export function ThemeProvider({ children }: PropsWithChildren) {
         }
       })
       .catch(() => {
-        /* storage no disponible: se queda en memoria */
+        /* storage unavailable: stays in memory */
       });
     return () => {
       cancelled = true;
@@ -73,7 +73,7 @@ export function ThemeProvider({ children }: PropsWithChildren) {
   const setPreference = useCallback((next: ThemePreference) => {
     setPreferenceState(next);
     void AsyncStorage.setItem(STORAGE_KEY, next).catch(() => {
-      /* cosmético: fallo tolerable */
+      /* cosmetic: failure is tolerable */
     });
   }, []);
 
@@ -96,7 +96,7 @@ export function ThemeProvider({ children }: PropsWithChildren) {
 export function useTheme(): ThemeState {
   const context = useContext(ThemeContext);
   if (!context) {
-    throw new Error('useTheme debe usarse dentro de ThemeProvider');
+    throw new Error('useTheme must be used inside ThemeProvider');
   }
   return context;
 }

@@ -1,96 +1,96 @@
-# Analytics, flags y observabilidad
+# Analytics, flags, and observability
 
-Los datos de uso sirven para decidir, no para rellenar dashboards. Define una
-taxonomía pequeña, consiente y anonimizada, mide lo que duele (errores, arranque,
-pasos del flujo) y hazlo sin filtrar PII. La privacidad es parte del contrato
+Usage data is for deciding, not for filling dashboards. Define a small,
+consented, anonymized taxonomy; measure what hurts (errors, startup, flow steps);
+and do it without leaking PII. Privacy is part of the contract
 (`seguridad-privacidad.md`).
 
-## Taxonomía de eventos
+## Event taxonomy
 
-- Nombres estables `objeto_accion` en snake_case (`project_created`,
-  `filters_applied`, `checkout_failed`); documenta cada evento, cuándo se dispara y
-  sus props en un catálogo del proyecto.
-- Props tipadas y acotadas: ids seudonimizados, enums cerrados, números/cantidades;
-  nunca emails, tokens, contraseñas, contenido libre, nombres de archivo ni PII.
-- Un evento por acción significativa; evita eventos por cada tecla/scroll y
-  duplicados por re-render.
-- Incluye contexto útil y estable: pantalla, origen de navegación, versión de app,
-  plataforma; no incluyas identificadores publicitarios sin consentimiento.
-- Los ids de usuario/anonimización deben ser consistentes pero reversibles solo si
-  el usuario consiente; rota/elimina según política de retención.
-- Trata todo dato de analytics como no confiable: valida/enums y descarta lo
-  inválido en el borde.
+- Stable names `object_action` in snake_case (`project_created`,
+  `filters_applied`, `checkout_failed`); document each event, when it fires, and
+  its props in a project catalog.
+- Typed and bounded props: pseudonymized ids, closed enums, numbers/counts;
+  never emails, tokens, passwords, free text, file names, or PII.
+- One event per meaningful action; avoid events per keystroke/scroll and
+  duplicates from re-renders.
+- Include useful, stable context: screen, navigation origin, app version,
+  platform; do not include advertising identifiers without consent.
+- User/anonymization ids must be consistent but reversible only if
+  the user consents; rotate/delete them according to the retention policy.
+- Treat all analytics data as untrusted: validate/enums and discard
+  invalid data at the edge.
 
-## Consentimiento y privacidad
+## Consent and privacy
 
-- Respeta **ATT** (iOS) y opt-out/consentimiento (GDPR/regiones): no inicialices
-  SDK de tracking antes de consentir; si rechaza, deshabilita recolección no
-  esencial y funcionalidad sin perder core.
-- Registra el estado de consentimiento y respeta cambios en caliente; no uses
-  patrones oscuros (botón "Aceptar" escondido o checkbox premarcado).
-- Minimiza: si una métrica no alimenta una decisión, no la recojas.
-- Documenta en la política de privacidad qué se recoge, para qué, cuánto se
-  retiene y cómo borrarlo; la eliminación de cuenta debe limpiar analytics
-  vinculables.
-- La app debe funcionar sin analytics; nunca bloquees el uso por no consentir.
+- Respect **ATT** (iOS) and opt-out/consent (GDPR/regions): do not initialize
+  tracking SDKs before consent; if the user declines, disable non-essential
+  collection and functionality without losing core.
+- Record consent state and honor changes at runtime; do not use
+  dark patterns (hidden "Accept" button or pre-checked checkbox).
+- Minimize: if a metric does not feed a decision, do not collect it.
+- Document in the privacy policy what is collected, for what, how long it is
+  retained, and how to delete it; account deletion must clear linkable
+  analytics.
+- The app must work without analytics; never block usage for not consenting.
 
-## Feature flags y experimentos
+## Feature flags and experiments
 
-- Un servicio/archivo de flags con **kill switch** y valores por defecto seguros
-  si la red falla o el flag no existe; la app no arranca rota por un flag.
-- Rollout gradual por porcentaje/segmento/determinista (hash de id) para no romper
-  cachés ni variar entre renders; evalúa una vez y propaga.
-- Evita flicker de UI por flags remotos: decide antes del primer frame relevante o
-  con estado de carga coherente.
-- Experimentos: una hipótesis, una métrica primaria, tamaño de muestra y duración
-  definidos; no cambies el experimento a mitad; gana la opción con mejor métrica
-  (y no peor accesibilidad/rendimiento).
-- Los flags antiguos se eliminan cuando termina el rollout; no acumules deuda de
-  `if (flag)` por todas partes.
+- A flag service/file with a **kill switch** and safe default values
+  if the network fails or the flag does not exist; the app does not start broken because of a flag.
+- Gradual rollout by percentage/segment/deterministic (id hash) to not break
+  caches or vary between renders; evaluate once and propagate.
+- Avoid UI flicker from remote flags: decide before the first relevant frame or
+  with a coherent loading state.
+- Experiments: one hypothesis, one primary metric, sample size, and duration
+  defined; do not change the experiment midway; the option with the better metric
+  wins (and not worse accessibility/performance).
+- Old flags are removed when the rollout ends; do not accumulate
+  `if (flag)` debt everywhere.
 
-## Errores, crashes y logging
+## Errors, crashes, and logging
 
-- `ErrorBoundary` + crash reporting con release/versión y símbolos/source maps
-  subidos; breadcrumbs de navegación/acciones **sin PII**.
-- Captura errores de red/API de forma agregada (status, endpoint, código) y
-  errores de dominio; no inunden el dashboard con ruido esperado (401/offline).
-- Logs estructurados (nivel, módulo, mensaje) y correlación por request; no
-  loguees tokens, cuerpos sensibles ni respuestas completas.
-- Monitoriza tasas de crash-free sessions, ANR/hangs y errores de inicio; alerta
-  con umbrales claros, no por cada evento.
-- Prueba el flujo de crash en staging (botón de debug en build internal) y verifica
-  símbolos.
+- `ErrorBoundary` + crash reporting with release/version and symbols/source maps
+  uploaded; navigation/action breadcrumbs **without PII**.
+- Capture network/API errors in aggregate (status, endpoint, code) and
+  domain errors; do not flood the dashboard with expected noise (401/offline).
+- Structured logs (level, module, message) and correlation per request; do not
+  log tokens, sensitive bodies, or full responses.
+- Monitor crash-free sessions rates, ANR/hangs, and startup errors; alert
+  with clear thresholds, not per event.
+- Test the crash flow in staging (debug button in internal build) and verify
+  symbols.
 
-## Rendimiento y producto
+## Performance and product
 
-- Métricas clave: tiempo a primer frame útil, time to interactive, éxito de
-  acciones críticas, latencias de red p50/p95, uso de memoria en flujos largos.
-- Pantallas/flows: funnel de onboarding, abandono en pasos, reintentos de mutación;
-  diseña eventos para responder a una pregunta concreta.
-- Dashboards: una vista por objetivo, con la definición de cada métrica; evita
-  métricas vanidad sin acción asociada.
-- A/B de rendimiento: mide en dispositivo medio/bajo, no solo flagship.
-- Aplica Pareto (80/20): instrumenta y prioriza el 20 % de flujos/errores que
-  genera el 80 % del valor o del abandono (ver [`leyes-ux.md`](leyes-ux.md)).
-- Alertas accionables con owner y enlace a runbook; evita fatiga de alertas.
+- Key metrics: time to first useful frame, time to interactive, success of
+  critical actions, network latencies p50/p95, memory usage in long flows.
+- Screens/flows: onboarding funnel, step abandonment, mutation retries;
+  design events to answer a concrete question.
+- Dashboards: one view per goal, with the definition of each metric; avoid
+  vanity metrics with no associated action.
+- Performance A/B: measure on a mid/low device, not only flagship.
+- Apply Pareto (80/20): instrument and prioritize the 20 % of flows/errors that
+  generate 80 % of the value or abandonment (see [`leyes-ux.md`](leyes-ux.md)).
+- Actionable alerts with an owner and a link to the runbook; avoid alert fatigue.
 
-## Debug y pruebas
+## Debug and testing
 
-- Pantalla de debug solo en builds `development`/`internal` (no accesible en
-  producción); nunca incluya datos reales/sensibles.
-- Tests de analytics: asserts de nombre/props permitidos; un test falla si se
-  filtran campos prohibidos.
-- Prueba consentimiento rechazado/concedido, sin red (cola offline), cambio de
-  flag en caliente, kill switch y experimento asignado de forma determinista.
-- Verifica que el SDK no añade latencia de arranque (mide antes/después) y que
-  sobrevive a background/cold start.
+- Debug screen only in `development`/`internal` builds (not accessible in
+  production); never include real/sensitive data.
+- Analytics tests: asserts on the name/allowed props; a test fails if
+  forbidden fields leak.
+- Test consent declined/granted, offline (offline queue), flag change
+  at runtime, kill switch, and an experiment assigned deterministically.
+- Verify the SDK does not add startup latency (measure before/after) and that it
+  survives background/cold start.
 
 ## Checklist
 
-- [ ] Catálogo de eventos estable y acotado; sin PII ni secretos.
-- [ ] Consentimiento ATT/GDPR antes de SDKs no esenciales; la app funciona sin ellos.
-- [ ] Flags con default seguro, kill switch, rollout determinista y sin flicker.
-- [ ] Crash reporting con símbolos/source maps; breadcrumbs sin PII; alertas útiles.
-- [ ] Métricas de rendimiento/flujo con definición y dashboards accionables.
-- [ ] Debug screen solo internal; tests impeden campos prohibidos.
-- [ ] Probado sin red, consentimiento rechazado, cambio de flag y cold start.
+- [ ] Stable, bounded event catalog; no PII or secrets.
+- [ ] ATT/GDPR consent before non-essential SDKs; the app works without them.
+- [ ] Flags with safe default, kill switch, deterministic rollout, and no flicker.
+- [ ] Crash reporting with symbols/source maps; breadcrumbs without PII; useful alerts.
+- [ ] Performance/flow metrics with a definition and actionable dashboards.
+- [ ] Debug screen internal only; tests prevent forbidden fields.
+- [ ] Tested offline, with consent declined, with a flag change, and on cold start.

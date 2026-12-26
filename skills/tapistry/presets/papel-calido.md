@@ -1,46 +1,47 @@
 # Preset: papel-calido
 
-Variante cálida y calmada del preset base: papel crema, tinta marrón oscura y acento
-bronce. Serio y minimalista, pero con más temperatura.
+A warm, calm variant of the base preset: cream paper, dark brown ink, and a bronze
+accent. Serious and minimalist, but with more warmth.
 
-## Carácter
+## Character
 
-Cuaderno/archivo: legible, tranquilo, sin estridencia. Útil cuando el contenido es
-texto largo, lectura o trabajo personal.
+Notebook/archive: legible, quiet, never loud. Useful when the content is long-form
+text, reading, or personal work.
 
 ## Tokens
 
-| Rol | Valor | Nota |
+| Role | Value | Note |
 | --- | --- | --- |
-| `background` | `#F5F1E8` | Papel cálido |
-| `surface` | `#FFFDF8` | Campos/sheets |
-| `ink` | `#1E1B16` | Texto principal |
-| `inkSecondary` | `#6B6255` | Texto de apoyo (~5,5:1 sobre papel) |
-| `inkTertiary` | `#877C6E` | Solo disabled/decorativo (≥3:1, no para texto) |
-| `border` | `#E4DCCB` | Filete 1 px decorativo |
-| `fieldBorder` | `#7D7264` | Borde de campo (≥3:1) |
-| `accent` | `#8A5A2B` | Bronce sobrio |
-| `accentInk` | `#FFFFFF` | Texto sobre acento (mide; ~5,8:1) |
-| `danger` | `#A92A1F` | Error/destructivo |
-| `success` | `#2F6B3F` | Éxito |
-| `warning` | `#8F5F00` | Advertencia |
-| `focus` | `#8A5A2B` | Anillo de foco |
+| `background` | `#F5F1E8` | Warm paper |
+| `surface` | `#FFFDF8` | Fields/sheets |
+| `ink` | `#1E1B16` | Primary text |
+| `inkSecondary` | `#6B6255` | Supporting text (~5.5:1 on paper) |
+| `inkTertiary` | `#877C6E` | Disabled/decorative only (≥3:1, not for text) |
+| `border` | `#E4DCCB` | 1 px decorative hairline |
+| `fieldBorder` | `#7D7264` | Field border (≥3:1) |
+| `accent` | `#8A5A2B` | Restrained bronze |
+| `accentInk` | `#FFFFFF` | Text on accent (measure; ~5.8:1) |
+| `danger` | `#A92A1F` | Error/destructive |
+| `success` | `#2F6B3F` | Success |
+| `warning` | `#8F5F00` | Warning |
+| `focus` | `#8A5A2B` | Focus ring |
 
-Ratios medidos en [`../references/contraste-medido.md`](../references/contraste-medido.md); ejecuta `node skills/tapistry/scripts/check-contrast.mjs` para verificarlos.
+Measured ratios in [`../references/contraste-medido.md`](../references/contraste-medido.md); run `node skills/tapistry/scripts/check-contrast.mjs` to verify them.
 
-## Tipografía y forma
+## Typography and shape
 
-- Fuente del sistema; si la marca lo permite, titular puntual en serif.
-- Radios: 8 / 12; sin pill decorativo.
-- Elevación: borde 1 px; sombra solo en sheets.
-- Mismo grid 4 pt que `tokens.md`.
+- System font; if the brand allows, occasional serif headings.
+- Radii: 8 / 12; no decorative pill.
+- Elevation: 1 px border; shadow only on sheets.
+- Same 4 pt grid as `tokens.md`.
 
-## Movimiento y tacto
+## Motion and touch
 
-- Mismos tokens que `tinta-minimal`; el preset cambia color/temperatura, no la física.
-- Haptics igual que el mapa de `tacto.md`.
+- Same tokens as `tinta-minimal`; the preset changes color/temperature, not
+  physics.
+- Haptics identical to the map in `tacto.md`.
 
-## Cuándo usarlo
+## When to use it
 
-- Lectura, notas, diario, educación, libros, herramientas personales.
-- Evítalo en operaciones densas que esperan tonos fríos (p. ej. analytics).
+- Reading, notes, journaling, education, books, personal tools.
+- Avoid it in dense operations that expect cool tones (e.g. analytics).

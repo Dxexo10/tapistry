@@ -1,34 +1,35 @@
-# Testing móvil
+# Mobile testing
 
-Pirámide: dominio puro → datos → componente/pantalla → E2E crítico → checklist
-manual de tacto/accesibilidad. Un test no sustituye ver el render en dispositivo.
+Pyramid: pure domain → data → component/screen → critical E2E → manual
+touch/accessibility checklist. A test does not replace seeing the render on a
+device.
 
-## Dominio (unit)
+## Domain (unit)
 
-- Reglas puras, agregaciones y formatos; sin React ni red.
-- Funciones puras; contenido de eventos y casos límite (vacío, cero, muy grande).
-- Este es el test más barato y más valioso; empieza por aquí.
+- Pure rules, aggregations and formats; no React or network.
+- Pure functions; event payloads and edge cases (empty, zero, very large).
+- This is the cheapest and most valuable test; start here.
 
-## Datos (contratos)
+## Data (contracts)
 
-- Testea adaptadores contra un mock HTTP/fixtures; errores, reintentos y validación
-  de respuestas (Zod).
-- Query hooks con `QueryClientProvider` de test, `renderHook` y estado de error/carga.
-- Mutaciones: optimista aplicado, rollback en error e invalidación correcta.
+- Test adapters against a mock HTTP/fixtures; errors, retries and response
+  validation (Zod).
+- Query hooks with a test `QueryClientProvider`, `renderHook` and error/loading state.
+- Mutations: optimistic applied, rollback on error and correct invalidation.
 
-## Componentes y pantallas (RNTL)
+## Components and screens (RNTL)
 
-- `@testing-library/react-native`; consulta por `role`, `label`, `text` visible, no
-  por `testID` salvo cuando no haya alternativa.
-- Usa `userEvent`/`fireEvent` sobre el control real, no sobre el bottom-level.
-- Verifica: press feedback (estado pressed visible), estado disabled/loading, se
-  dispara `onPress` solo una vez, haptic mock llamado (o no) según el mapa.
-- Mocks globales: `react-native-reanimated` (mock oficial), `react-native-gesture-handler`,
-  `expo-haptics`; `jest.setup` con limpieza.
-- Asíncronos con `findBy*`/`waitFor`; `act` solo cuando corresponda.
-- Accesibilidad: assert de `accessibilityRole`, `accessibilityState` y `accessibilityLabel` en cada control; estado seleccionado/deshabilitado.
+- `@testing-library/react-native`; query by `role`, `label`, visible `text`, not
+  by `testID` unless there is no alternative.
+- Use `userEvent`/`fireEvent` on the real control, not on the bottom-level.
+- Verify: press feedback (visible pressed state), disabled/loading state,
+  `onPress` fires only once, haptic mock called (or not) according to the map.
+- Global mocks: `react-native-reanimated` (official mock), `react-native-gesture-handler`,
+  `expo-haptics`; `jest.setup` with cleanup.
+- Async with `findBy*`/`waitFor`; `act` only when appropriate.
+- Accessibility: assert `accessibilityRole`, `accessibilityState` and `accessibilityLabel` on each control; selected/disabled state.
 
-Ejemplo de test de tacto:
+Touch test example:
 
 ```tsx
 import { render, userEvent } from '@testing-library/react-native';
@@ -37,32 +38,32 @@ import { PrimaryButton } from '../PrimaryButton';
 
 jest.mock('expo-haptics');
 
-it('dispara haptic medium al confirmar', async () => {
+it('fires a medium haptic on confirm', async () => {
   const onPress = jest.fn();
   const user = userEvent.setup();
-  const { getByRole } = render(<PrimaryButton label="Guardar" onPress={onPress} />);
+  const { getByRole } = render(<PrimaryButton label="Save" onPress={onPress} />);
 
-  await user.press(getByRole('button', { name: 'Guardar' }));
+  await user.press(getByRole('button', { name: 'Save' }));
 
   expect(onPress).toHaveBeenCalledTimes(1);
   expect(Haptics.impactAsync).toHaveBeenCalledWith('medium');
 });
 ```
 
-## Configuración reproducible
+## Reproducible setup
 
-- Configura Jest una vez en el proyecto: `jest.config`, `jest.setup`, mocks
-  oficiales y un helper de render. Sin esto, cada test inventa su setup.
-- Mocks globales en `jest.setup.ts`: `react-native-reanimated` (mock oficial),
+- Configure Jest once in the project: `jest.config`, `jest.setup`, official
+  mocks and a render helper. Without this, every test invents its own setup.
+- Global mocks in `jest.setup.ts`: `react-native-reanimated` (official mock),
   `react-native-gesture-handler`, `expo-haptics`, `react-native-safe-area-context`
-  y `expo-router`/navegador cuando aplique; limpia entre tests (`afterEach`).
-- Helper `renderWithProviders` con `SafeAreaProvider`, `ThemeProvider`, query client
-  de test y navegación en memoria; devuelve utilidades y no oculta el árbol.
-- `testID`/labels semánticos estables por componente; factorías de fixtures por
-  dominio (`makeTask`, `makeUser`) con overrides tipados.
-- Mocks HTTP (MSW o adaptador mock del repositorio); nunca red real en unit.
+  and `expo-router`/navigator when applicable; clean between tests (`afterEach`).
+- `renderWithProviders` helper with `SafeAreaProvider`, `ThemeProvider`, test query client
+  and in-memory navigation; returns utilities and does not hide the tree.
+- Stable semantic `testID`/labels per component; fixture factories per
+  domain (`makeTask`, `makeUser`) with typed overrides.
+- HTTP mocks (MSW or mock repository adapter); never real network in unit tests.
 
-Ejemplo de setup:
+Setup example:
 
 ```ts
 // jest.setup.ts
@@ -81,48 +82,48 @@ jest.mock('expo-haptics', () => ({
 }));
 ```
 
-## Navegación, deep links, permisos y offline
+## Navigation, deep links, permissions and offline
 
-- Tests de navegación con router en memoria: renderiza el layout real, navega,
-  comprueba back stack, params y redirect de guard; no asserts solo sobre utils
-  aisladas.
-- Deep links: `Linking.getInitialURL`/listener mockeados para cold start y
-  foreground; verifica ruta, auth y back stack (ver `enrutado-deep-links.md`).
-- Permisos/notificaciones: mockea `expo-notifications`, `expo-local-authentication`
-  y el permiso de cámara/ubicación; cubre concedido/denegado/bloqueado y
+- Navigation tests with in-memory router: render the real layout, navigate,
+  check back stack, params and guard redirect; no asserts only on isolated
+  utils.
+- Deep links: mocked `Linking.getInitialURL`/listener for cold start and
+  foreground; verify route, auth and back stack (see `enrutado-deep-links.md`).
+- Permissions/notifications: mock `expo-notifications`, `expo-local-authentication`
+  and the camera/location permission; cover granted/denied/blocked and
   `openSettings`.
-- Offline/reintento: simula error de red, timeout y recuperación; assert de estado
-  `offline`, reintento manual y rollback de mutación optimista.
-- Gestos: usa `fireEvent`/`userEvent` con Gesture Handler mock; si el gesto es
-  crítico, deja el E2E real para dispositivo (los unit mienten en física).
-- Auth/sesión: `checking → signedIn → expired → signedOut`, refresh fallido y
-  limpieza de tokens.
+- Offline/retry: simulate network error, timeout and recovery; assert `offline`
+  state, manual retry and optimistic mutation rollback.
+- Gestures: use `fireEvent`/`userEvent` with Gesture Handler mock; if the gesture
+  is critical, leave the real E2E for device (unit tests lie about physics).
+- Auth/session: `checking → signedIn → expired → signedOut`, failed refresh and
+  token cleanup.
 
-## E2E en el repo y CI
+## E2E in the repo and CI
 
-- Guarda los flujos Maestro en el repo (`.maestro/` o `e2e/`) por escenario
-  crítico; no los generes al azar.
-- Añade un script CI para tests unitarios/componentes en cada push y, si el
-  proyecto lo permite, E2E en nightly o en labels manuales (los E2E de dispositivo
-  sueltos son caros y flaky).
-- Incluye un `smoke` mínimo en pull request (arrancar, login/demo, navegación
-  principal) y ejecuta la suite completa en main/nightly.
-- Captura artefactos (screenshots, logs) solo en fallo; limita reintentos a 1
-  para no esconder flakiness.
-- Dataset de prueba controlado (cuentas de test, entorno staging); nunca apuntes
-  E2E a producción.
+- Keep Maestro flows in the repo (`.maestro/` or `e2e/`) per critical
+  scenario; do not generate them at random.
+- Add a CI script for unit/component tests on every push and, if the
+  project allows it, E2E on nightly or on manual labels (standalone device E2E
+  is expensive and flaky).
+- Include a minimal `smoke` on pull request (launch, login/demo, main
+  navigation) and run the full suite on main/nightly.
+- Capture artifacts (screenshots, logs) only on failure; limit retries to 1
+  so flakiness is not hidden.
+- Controlled test dataset (test accounts, staging environment); never point
+  E2E to production.
 
-## E2E (Maestro recomendado; Detox si el proyecto ya lo usa)
+## E2E (Maestro recommended; Detox if the project already uses it)
 
-- Cubre flujos críticos: login/entrada, crear/editar, navegación principal, error
-  recuperable. No automatices todo.
-- Maestro: YAML por flujo con `testID`/texto accesible; espera de elementos, no
-  `sleep` fijo.
-- Ejecuta en iOS y Android; un flujo por escenario; datos de prueba controlados.
-- Evita selectores frágiles por índice; usa labels/testID semánticos.
-- Reporta capturas en fallo; corrige el test inestable en vez de re-intentarlo a ciegas.
+- Cover critical flows: login/entry, create/edit, main navigation, recoverable
+  error. Do not automate everything.
+- Maestro: YAML per flow with `testID`/accessible text; wait for elements, not
+  a fixed `sleep`.
+- Run on iOS and Android; one flow per scenario; controlled test data.
+- Avoid fragile index selectors; use semantic labels/testID.
+- Report screenshots on failure; fix the flaky test instead of blindly re-retrying it.
 
-Ejemplo Maestro:
+Maestro example:
 
 ```yaml
 appId: com.example.app
@@ -132,48 +133,48 @@ appId: com.example.app
     id: "new-project-button"
 - inputText:
     id: "project-name-input"
-    text: "Casa"
-- tapOn: "Guardar"
-- assertVisible: "Casa"
+    text: "Home"
+- tapOn: "Save"
+- assertVisible: "Home"
 ```
 
-## Capturas y visual
+## Screenshots and visual
 
-- Snapshots en 320/375/430 px (y tablet si aplica) y en los temas soportados.
-- Revisa el diff visual de verdad; no apruebes snapshots a ciegas.
-- Verifica skeleton vs layout real, texto grande y estado vacío.
+- Snapshots at 320/375/430 px (and tablet if applicable) and in the supported themes.
+- Actually review the visual diff; do not approve snapshots blindly.
+- Verify skeleton vs real layout, large text and empty state.
 
-## Accesibilidad y manual
+## Accessibility and manual
 
-- Automated: asserts de roles/labels/states en RNTL; no hay axe completo para RN,
-  así que complementa con revisión manual.
-- Manual por release o al construir un componente crítico:
-  - VoiceOver (iOS) y TalkBack (Android): recorrido principal, estados, foco.
-  - Texto grande al máximo y reduced motion.
-  - Un solo pulgar, safe areas, teclado externo.
-  - Press feedback en dispositivo real y haptic al tacto.
+- Automated: role/label/state asserts in RNTL; there is no complete axe for RN,
+  so complement it with manual review.
+- Manual per release or when building a critical component:
+  - VoiceOver (iOS) and TalkBack (Android): main walkthrough, states, focus.
+  - Maximum large text and reduced motion.
+  - One thumb, safe areas, external keyboard.
+  - Press feedback on a real device and haptic on touch.
 
-## Iconos y comandos
+## Icons and commands
 
-Detecta los scripts reales:
+Detect the real scripts:
 
 ```bash
 npm run lint
 npm run typecheck
 npm run test
-npm run test:e2e       # Maestro/Detox según proyecto
+npm run test:e2e       # Maestro/Detox depending on the project
 npx maestro test .maestro/
 ```
 
-No informes una verificación sin ejecutarla y ver el resultado. Si falla, corrige
-antes de cerrar. Apaga simuladores/dev servers al terminar.
+Do not report a verification without running it and seeing the result. If it fails, fix it
+before closing. Shut down simulators/dev servers when done.
 
 ## Checklist
 
-- [ ] Dominio puro testeado; datos con mock HTTP.
-- [ ] `jest.setup` y `renderWithProviders` reproducibles; mocks oficiales.
-- [ ] Navegación/deep links/permisos/offline/auth cubiertos con mocks.
-- [ ] Componentes con RNTL: press, disabled/loading, haptic mock.
-- [ ] E2E de flujos críticos estable, en repo y con script CI.
-- [ ] Capturas en tamaños y temas soportados revisadas.
-- [ ] Checklist manual de tacto/accesibilidad completada o declarada pendiente.
+- [ ] Pure domain tested; data with HTTP mock.
+- [ ] Reproducible `jest.setup` and `renderWithProviders`; official mocks.
+- [ ] Navigation/deep links/permissions/offline/auth covered with mocks.
+- [ ] Components with RNTL: press, disabled/loading, haptic mock.
+- [ ] E2E of critical flows stable, in repo and with CI script.
+- [ ] Screenshots in supported sizes and themes reviewed.
+- [ ] Manual touch/accessibility checklist completed or declared pending.

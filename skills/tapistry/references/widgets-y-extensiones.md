@@ -1,78 +1,79 @@
-# Widgets, Live Activities y extensiones
+# Widgets, Live Activities, and extensions
 
-Las extensiones del sistema sacan la app de su ventana: widgets de inicio,
-actividades en vivo, atajos, menús y hojas de compartir. Son potentes porque
-reducen pasos, y caras porque viven con presupuestos del sistema, permisos y
-entitlements propios. Añádelas solo si la tarea gana de verdad.
+System extensions take the app out of its window: home screen widgets,
+live activities, shortcuts, menus, and share sheets. They are powerful because they
+reduce steps, and expensive because they live on system budgets, permissions, and
+their own entitlements. Add them only if the task genuinely gains.
 
-## Cuándo añadir una extensión
+## When to add an extension
 
-- **Widget:** dato o acción que el usuario quiere ver sin abrir la app (próximo
-  evento, saldo, progreso de hábito, "nuevo registro"). No para publicidad ni un
-  widget que solo abre la app.
-- **Live Activity / Dynamic Island (iOS):** procesos con inicio-fin visible
-  (entrega, viaje, temporizador, partido). No para notificaciones persistentes sin
-  evento real.
-- **App Shortcuts / Quick Actions:** acciones repetidas que se lanzan desde el
-  icono/assistant; 2–4 atajos, con deep link validado.
-- **Share Extension:** recibir contenido desde otras apps (texto/url/pantalla);
-  una acción clara y feedback antes de cerrar.
-- **App Intents/Widgets Android:** integra con el sistema (Glance/App Widgets) si
-  el producto lo pide y hay mantenimiento real.
+- **Widget:** data or an action the user wants to see without opening the app (next
+  event, balance, habit progress, "new entry"). Not for advertising or a
+  widget that only opens the app.
+- **Live Activity / Dynamic Island (iOS):** processes with a visible start-end
+  (delivery, trip, timer, match). Not for persistent notifications with no
+  real event.
+- **App Shortcuts / Quick Actions:** repeated actions launched from the
+  icon/assistant; 2–4 shortcuts, with a validated deep link.
+- **Share Extension:** receive content from other apps (text/url/screen);
+  one clear action and feedback before closing.
+- **App Intents/Android Widgets:** integrate with the system (Glance/App Widgets) if
+  the product asks for it and there is real maintenance.
 
-## Arquitectura y datos
+## Architecture and data
 
-- Las extensiones no comparten memoria con la app: sincroniza por **App Groups**
-  (iOS) / archivos o DataStore compartido (Android) o vía backend; define un
-  esquema/versionado de datos compartidos.
-- Guarda solo lo mínimo y sin secretos/PII innecesaria; la extensión lee de un
-  snapshot, no hace scraping/peticiones largas.
-- Separa la lógica de snapshot en código compartido (`domain`/`data`) y prueba
-  fuera de la UI. El widget no es un mini-app con red arbitraria.
-- El widget y la extensión escriben/leen al mismo store con locks o cola; cuida
-  condiciones de carrera y datos obsoletos (muestra "actualizado hace…").
-- Enlace profundo desde el widget/atajo a la pantalla exacta usando el validador de
-  rutas (`enrutado-deep-links.md`); si falta sesión, redirige a login y retoma.
-- Las extensiones pueden tener bundle id/entitlements/provisioning propios: documenta
-  credenciales y añádelos a perfiles EAS (`build-y-release.md`).
+- Extensions do not share memory with the app: sync through **App Groups**
+  (iOS) / shared files or DataStore (Android) or via the backend; define a
+  schema/versioning for shared data.
+- Store only the minimum and no unnecessary secrets/PII; the extension reads from a
+  snapshot, it does not scrape/long-poll.
+- Separate the snapshot logic into shared code (`domain`/`data`) and test
+  it outside the UI. The widget is not a mini-app with arbitrary network access.
+- The widget and the extension read/write the same store with locks or a queue; watch
+  race conditions and stale data (show "updated … ago").
+- Deep link from the widget/shortcut to the exact screen using the route validator
+  (`enrutado-deep-links.md`); if the session is missing, redirect to login and resume.
+- Extensions may have their own bundle id/entitlements/provisioning: document
+  credentials and add them to EAS profiles (`build-y-release.md`).
 
-## Presupuestos y sistema
+## Budgets and system
 
-- **Widgets iOS:** los refrescos son limitados (timeline); planifica actualizaciones
-  con `TimelineReloadPolicy`/timeline entries y pide reload desde la app al cambiar
-  los datos. No simules tiempo real en un widget.
-- **Widgets Android:** respeta `updatePeriodMillis`/WorkManager y ahorro de
-  batería; evita polling; widgets responsivos a tamaños; usa Glance si el proyecto
-  está en Compose.
-- **Live Activities:** duración y presupuesto limitados; actualiza solo con cambios
-  reales; cierre/finaliza al terminar; no uses por notificaciones sin fin.
-- **Atajos/menús:** 2–4 acciones, labels cortos, targets accesibles; no dupliques
-  todo el menú de la app.
-- **Share Extension:** UI mínima, no bloquees al sistema; maneja cancelar y errores;
-  valida datos recibidos (trata como externos no confiables).
-- Respeta tema (claro/oscuro), texto grande y reduced motion en la extensión;
-  widgets no animan en bucle.
+- **iOS widgets:** refreshes are limited (timeline); plan updates
+  with `TimelineReloadPolicy`/timeline entries and request a reload from the app when
+  the data changes. Do not simulate real time in a widget.
+- **Android widgets:** respect `updatePeriodMillis`/WorkManager and battery
+  saving; avoid polling; widgets responsive to sizes; use Glance if the project
+  is on Compose.
+- **Live Activities:** limited duration and budget; update only with real
+  changes; close/finalize when finished; do not use them for endless
+  notifications.
+- **Shortcuts/menus:** 2–4 actions, short labels, accessible targets; do not duplicate
+  the whole app menu.
+- **Share Extension:** minimal UI, do not block the system; handle cancel and errors;
+  validate received data (treat it as untrusted external input).
+- Respect theme (light/dark), large text, and reduced motion in the extension;
+  widgets do not loop animations.
 
-## Privacidad, permisos y seguridad
+## Privacy, permissions, and security
 
-- Las extensiones no deben exponer datos sensibles en la pantalla de inicio/bloqueo
-  sin control del usuario; permite ocultar detalles ("Privacidad en widget").
-- No pidas permisos nuevos en la extensión sin contexto; si necesita ubicación/
-  cámara, usa la app principal o explica y solicita en un flujo claro.
-- Valida todo input del share sheet/intent; no ejecutes URLs ni comandos.
-- No guardes tokens en el store compartido; si la extensión necesita auth, usa un
-  token específico de alcance mínimo (o comparte solo datos derivados).
-- Revisa que la extensión no filtre logs/PII a crash reports del proceso extensión.
+- Extensions must not expose sensitive data on the home/lock screen
+  without user control; allow hiding details ("Widget privacy").
+- Do not ask for new permissions in the extension without context; if it needs location/
+  camera, use the main app or explain and request it in a clear flow.
+- Validate all share sheet/intent input; do not execute URLs or commands.
+- Do not store tokens in the shared store; if the extension needs auth, use a
+  token with a minimal scope (or share only derived data).
+- Review that the extension does not leak logs/PII to the extension process's crash reports.
 
-## Pruebas y checklist
+## Testing and checklist
 
-- [ ] Extensión justifica la tarea (no abre la app sin más); 2–4 atajos si son cortos.
-- [ ] Snapshot/datos compartidos versionados por App Group/store; lógica probada.
-- [ ] Deep link/shortcut valida ruta y sesión; back stack coherente al abrir.
-- [ ] Presupuesto de refresco respetado (timeline iOS, WorkManager/period Android,
-      Live Activity finalizada).
-- [ ] Tema claro/oscuro, texto grande, reduced motion y RTL en el widget/extensión.
-- [ ] Privacidad en pantalla de bloqueo; sin secretos/PII en el store compartido.
-- [ ] Permisos/entitlements/provisioning documentados y en EAS.
-- [ ] Probado en dispositivo real y builds de tienda; estados vacío/error/obsoleto.
-- [ ] El share intent valida entrada externa; cancelar no rompe la app.
+- [ ] The extension justifies the task (does not just open the app); 2–4 shortcuts if short.
+- [ ] Shared snapshot/data versioned by App Group/store; logic tested.
+- [ ] Deep link/shortcut validates route and session; coherent back stack on open.
+- [ ] Refresh budget respected (iOS timeline, Android WorkManager/period,
+      Live Activity finalized).
+- [ ] Light/dark theme, large text, reduced motion, and RTL in the widget/extension.
+- [ ] Privacy on the lock screen; no secrets/PII in the shared store.
+- [ ] Permissions/entitlements/provisioning documented and in EAS.
+- [ ] Tested on a real device and store builds; empty/error/stale states.
+- [ ] The share intent validates external input; cancel does not break the app.

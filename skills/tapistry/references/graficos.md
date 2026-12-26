@@ -1,114 +1,114 @@
-# Gráficos y visualización de datos móvil
+# Mobile charts and data visualization
 
-Un gráfico móvil no es un dashboard de escritorio encogido: cabe en un pulgar,
-compite con el scroll y debe responder a una pregunta concreta del dominio. Si el
-gráfico no cambia una decisión, es decoración. La base de color/contraste está en
-`tokens.md` y `accesibilidad.md`.
+A mobile chart is not a shrunk desktop dashboard: it fits in a thumb,
+competes with scroll, and must answer a concrete domain question. If the
+chart does not change a decision, it is decoration. The color/contrast basis is in
+`tokens.md` and `accesibilidad.md`.
 
-## Elegir el gráfico
+## Choosing the chart
 
-| Pregunta del dominio | Gráfico | Evita |
+| Domain question | Chart | Avoid |
 | --- | --- | --- |
-| ¿Cómo cambia en el tiempo? | Línea o área ligera | Barras si son muchos puntos |
-| ¿Cómo se comparan categorías? | Barras horizontales (etiquetas largas) o verticales (pocas) | Tarta con >3 porciones |
-| ¿Cómo se reparte un total? | Barra apilada 100 % o lista con porcentajes | Tarta/donut de 3D |
-| ¿Cómo se distribuye? | Histograma/box plot si el dominio lo justifica | Promedio único como única verdad |
-| ¿Relación entre dos? | Scatter con pocos puntos o tabla | Líneas de tendencia inventadas |
-| ¿Un progreso/KPI? | Big number + sparkline o barra | Gráfico completo para un dato |
+| How does it change over time? | Line or light area | Bars if there are many points |
+| How do categories compare? | Horizontal bars (long labels) or vertical (few) | Pie with >3 slices |
+| How does a total split? | 100 % stacked bar or a list with percentages | 3D pie/donut |
+| How is it distributed? | Histogram/box plot if the domain justifies it | A single average as the only truth |
+| Relationship between two? | Scatter with few points or a table | Invented trend lines |
+| A progress/KPI? | Big number + sparkline or bar | A full chart for one data point |
 
-- Un gráfico = **una idea**. Si necesitas comparar cinco métricas, usa tarjetas de
-  KPI o pantallas separadas, no cinco ejes.
-- Empieza en cero en barras y áreas; los ejes truncados pueden mentir. Si usas
-  zoom, indícalo.
-- Sin doble eje Y, sin 3D, sin shadows/bevels, sin gradientes decorativas, sin
-  animaciones en bucle.
-- Con pocos datos (<5), considera lista/tabla en vez de gráfico; el número con
-  etiqueta es más claro.
+- One chart = **one idea**. If you need to compare five metrics, use KPI cards
+  or separate screens, not five axes.
+- Start at zero in bars and areas; truncated axes can lie. If you use
+  zoom, indicate it.
+- No dual Y axis, no 3D, no shadows/bevels, no decorative gradients, no
+  looping animations.
+- With little data (<5), consider a list/table instead of a chart; the number with
+  a label is clearer.
 
-## Layout y estética móvil
+## Mobile layout and aesthetics
 
-- Título claro + subtítulo con periodo/fuente; unidad visible (€, %, km) y formato
-  local con `Intl`/`tabular-nums`.
-- Pocas marcas y etiquetas: 3–5 ticks máximo; gira o reduce etiquetas sin volverlas
-  ilegibles; evita solapamiento.
-- Rejilla horizontal fina y discreta (`border`); sin rejilla vertical salvo
-  necesidad; sin caja alrededor de cada gráfico si la sección ya delimita.
-- Un solo acento para la serie principal; series secundarias con gris/tonos de
-  `inkSecondary` y patrones si compiten con daltonismo. Nada de paletas arcoíris.
-- Colores del tema (claro/oscuro) y contraste ≥3:1 para trazos/barras; texto con
-  contraste AA. Verifica en ambos temas.
-- Deja aire: el gráfico no toca los bordes; altura mínima 180–220 pt y responsive
-  al ancho; en landscape/tablet reconsidera el layout.
-- En RTL, el eje temporal puede seguir LTR (fechas/dirección del idioma según
-  convención del producto) pero etiquetas y leyenda se localizan; prueba.
+- Clear title + subtitle with period/source; visible unit (€, %, km) and local format
+  with `Intl`/`tabular-nums`.
+- Few marks and labels: 3–5 ticks maximum; rotate or reduce labels without making them
+  illegible; avoid overlap.
+- Fine, discreet horizontal grid (`border`); no vertical grid unless
+  needed; no box around each chart if the section already delimits it.
+- A single accent for the main series; secondary series with gray/`inkSecondary`
+  tones and patterns if they compete with color blindness. No rainbow palettes.
+- Theme colors (light/dark) and contrast ≥3:1 for strokes/bars; text with
+  AA contrast. Verify in both themes.
+- Leave breathing room: the chart does not touch the edges; minimum height 180–220 pt and responsive
+  to the width; in landscape/tablet reconsider the layout.
+- In RTL, the time axis may stay LTR (dates/language direction according to
+  product convention) but labels and legend are localized; test it.
 
-## Interacción táctil
+## Touch interaction
 
-- **Tap** selecciona una serie/punto y muestra un tooltip/detalle anclado cerca del
-  dedo, sin tapar el punto; un segundo tap o tocar fuera lo cierra. No hay hover.
-- Línea/crosshair: arrastre sobre el gráfico para inspeccionar valores con
-  `selection` haptic sutil opcional; no cambies el layout al mostrar el tooltip.
-- Leyenda interactiva (toggle de series) solo si aporta; botones ≥44 pt y estado
-  accesible; no dependas de ella para entender el gráfico.
-- Si hay zoom/pan, que sea con intención y con botón de reset; no pelees con el
-  scroll vertical de la pantalla.
-- `useReducedMotion`: sin animaciones de entrada de barras/puntos ni transiciones
-  largas; muestra el resultado final.
+- **Tap** selects a series/point and shows a tooltip/detail anchored near the
+  finger, without covering the point; a second tap or tapping outside closes it. There is no hover.
+- Line/crosshair: drag over the chart to inspect values with an optional
+  subtle `selection` haptic; do not change the layout when showing the tooltip.
+- Interactive legend (series toggle) only if it adds value; buttons ≥44 pt and an accessible
+  state; do not depend on it to understand the chart.
+- If there is zoom/pan, make it intentional and with a reset button; do not fight the
+  screen's vertical scroll.
+- `useReducedMotion`: no bar/point entrance animations or long transitions;
+  show the final result.
 
-## Estados y datos
+## States and data
 
-- `loading`: skeleton con la forma del gráfico (no spinner centrado); datos
-  parciales con indicador ("datos hasta hoy") y sin inventar huecos.
-- `empty`: explica por qué no hay datos y qué hacer (cambiar rango, crear el
-  primero); no dibujes un gráfico plano vacío sin explicación.
-- `error`: qué falló + reintentar; conserva el rango seleccionado.
-- Un solo rango/filtro por pantalla; opciones de rango con segmented/chip
-  accesible; conserva la selección al volver del detalle.
-- Data volume: downsample/agrega puntos para móvil (p. ej. ≤100 puntos visibles);
-  no pases 10 000 puntos a SVG.
-- Si el gráfico muestra datos sensibles, evita copiar al portapapeles/notificaciones
-  (ver `seguridad-privacidad.md`).
+- `loading`: skeleton with the shape of the chart (not a centered spinner); partial
+  data with an indicator ("data up to today") and without inventing gaps.
+- `empty`: explain why there is no data and what to do (change range, create the
+  first one); do not draw a flat empty chart without explanation.
+- `error`: what failed + retry; keep the selected range.
+- A single range/filter per screen; range options with an accessible segmented/chip
+  control; keep the selection when returning from the detail.
+- Data volume: downsample/aggregate points for mobile (e.g. ≤100 visible points);
+  do not pass 10 000 points to SVG.
+- If the chart shows sensitive data, avoid copying it to the clipboard/notifications
+  (see `seguridad-privacidad.md`).
 
-## Accesibilidad
+## Accessibility
 
-- Título y resumen textual del insight ("Ventas subieron 12 % vs. mes anterior");
-  el gráfico no es la única fuente.
-- Tabla o lista equivalente accesible (valores por periodo/categoría) detrás de
-  "Ver datos" o directamente debajo si el dominio lo pide.
-- Serie distinguible sin color: patrones/líneas discontinuas, etiquetas directas,
-  símbolos; contraste ≥3:1 de trazos.
-- Elementos enfocables con label/valor al seleccionar puntos; anuncia el valor
-  seleccionado con `AccessibilityInfo.announceForAccessibility` sin spam.
-- Gráficos decorativos ocultos al lector (`accessibilityElementsHidden`); los
-  informativos nunca dependen solo de la imagen.
+- Title and textual summary of the insight ("Sales rose 12 % vs. previous month");
+  the chart is not the only source.
+- An equivalent accessible table or list (values per period/category) behind
+  "View data" or directly below if the domain asks for it.
+- Series distinguishable without color: patterns/dashed lines, direct labels,
+  symbols; stroke contrast ≥3:1.
+- Focusable elements with label/value when selecting points; announce the
+  selected value with `AccessibilityInfo.announceForAccessibility` without spam.
+- Decorative charts hidden from the reader (`accessibilityElementsHidden`); informative
+  ones never depend on the image alone.
 
-## Rendimiento y librerías
+## Performance and libraries
 
-- Prefiere una librería mantenida con soporte de Reanimated/Skia del proyecto
-  (p. ej. victory-native, gifted-charts, react-native-svg/Skia según el repo).
-  No añadas dos librerías de gráficos.
-- Limita animaciones/Reanimated a datos visibles; memoiza series y formateadores;
-  evita recalcular escalas en cada render.
-- Mide FPS con scroll y cambio de rango en dispositivo medio; libera recursos al
-  salir de la pantalla.
+- Prefer a maintained library with Reanimated/Skia support from the project
+  (e.g. victory-native, gifted-charts, react-native-svg/Skia according to the repo).
+  Do not add two chart libraries.
+- Limit animations/Reanimated to visible data; memoize series and formatters;
+  avoid recalculating scales on every render.
+- Measure FPS with scroll and range change on a mid-range device; release resources when
+  leaving the screen.
 
-## Qué evitar
+## What to avoid
 
-- Tarta 3D, gradientes decorativos, sombras, iconos gigantes sin datos.
-- Ejes sin unidad, escalas truncadas sin indicación, doble eje.
-- Gráficos que solo se entienden con hover; leyendas minusculas imposibles de tocar.
-- Exceso de color/acentos; series que solo se distinguen por un color parecido.
-- Animaciones infinitas que no explican estado; gráficos decorativos en el
-  dashboard sin acción.
-- Datos de ejemplo sin etiquetar en producción o cifras inventadas.
+- 3D pie, decorative gradients, shadows, giant icons with no data.
+- Axes with no unit, truncated scales without indication, dual axis.
+- Charts that only make sense with hover; tiny legends impossible to tap.
+- Excess color/accents; series that are only distinguished by a similar color.
+- Infinite animations that do not explain state; decorative charts in the
+  dashboard with no action.
+- Unlabeled sample data in production or invented figures.
 
 ## Checklist
 
-- [ ] Un mensaje por gráfico; tipo adecuado a la pregunta y sin 3D/gradientes.
-- [ ] Unidades/periodo/localización visibles; eje base honesto; pocas etiquetas.
-- [ ] Paleta del tema, sin depender solo del color; contraste medido en claro/oscuro.
-- [ ] Interacción táctil con tooltip/detalle, sin hover; leyenda operable si existe.
-- [ ] Estados loading/empty/error/parcial con acción y sin datos falsos.
-- [ ] Título, resumen y tabla/lista alternativa accesible.
-- [ ] Puntos limitados/agregados; rendimiento medido en dispositivo real.
-- [ ] Reduced motion respetado; RTL y texto grande probados.
+- [ ] One message per chart; type suited to the question and no 3D/gradients.
+- [ ] Units/period/localization visible; honest base axis; few labels.
+- [ ] Theme palette, without relying on color alone; contrast measured in light/dark.
+- [ ] Touch interaction with tooltip/detail, no hover; legend operable if present.
+- [ ] loading/empty/error/partial states with an action and no fake data.
+- [ ] Title, summary, and an alternative accessible table/list.
+- [ ] Limited/aggregated points; performance measured on a real device.
+- [ ] Reduced motion respected; RTL and large text tested.

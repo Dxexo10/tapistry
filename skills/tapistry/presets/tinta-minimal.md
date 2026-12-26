@@ -1,49 +1,49 @@
 # Preset: tinta-minimal
 
-Predeterminado recomendado para productos serios y minimalistas. Superficie clara,
-tinta casi negra y **un solo acento azul profundo**; nada de sombreados decorativos.
+Recommended default for serious, minimalist products. Light surface, near-black
+ink, and **a single deep-blue accent**; no decorative shading.
 
-## Carácter
+## Character
 
-Editorial y sobrio: jerarquía por tipografía y espacio, separadores finos, cero
-ruido visual. El carácter viene del ritmo y del tacto, no del color.
+Editorial and restrained: hierarchy through typography and whitespace, fine
+dividers, zero visual noise. Character comes from rhythm and touch, not color.
 
 ## Tokens
 
-| Rol | Valor | Nota |
+| Role | Value | Note |
 | --- | --- | --- |
-| `background` | `#F7F7F5` | Blanco cálido muy leve |
-| `surface` | `#FFFFFF` | Sheets, campos |
-| `ink` | `#111111` | Texto/icono principal |
-| `inkSecondary` | `#6B6B6B` | Texto de apoyo (~5,3:1 sobre blanco) |
-| `inkTertiary` | `#8A8A8A` | Solo disabled/decorativo (≥3:1, no para texto) |
-| `border` | `#E4E4E1` | Filete 1 px decorativo |
-| `fieldBorder` | `#767676` | Borde de campo (≥3:1) |
-| `accent` | `#1D4ED8` | Único acento; botones/links/estado |
-| `accentInk` | `#FFFFFF` | Texto sobre acento (~6,7:1) |
-| `danger` | `#B42318` | Error/destructivo |
-| `success` | `#1F7A3E` | Éxito |
-| `warning` | `#9A6700` | Advertencia |
-| `focus` | `#1D4ED8` | Anillo de foco 2–3 px |
+| `background` | `#F7F7F5` | Very light warm white |
+| `surface` | `#FFFFFF` | Sheets, fields |
+| `ink` | `#111111` | Primary text/icon |
+| `inkSecondary` | `#6B6B6B` | Supporting text (~5.3:1 on white) |
+| `inkTertiary` | `#8A8A8A` | Disabled/decorative only (≥3:1, not for text) |
+| `border` | `#E4E4E1` | 1 px decorative hairline |
+| `fieldBorder` | `#767676` | Field border (≥3:1) |
+| `accent` | `#1D4ED8` | Single accent; buttons/links/state |
+| `accentInk` | `#FFFFFF` | Text on accent (~6.7:1) |
+| `danger` | `#B42318` | Error/destructive |
+| `success` | `#1F7A3E` | Success |
+| `warning` | `#9A6700` | Warning |
+| `focus` | `#1D4ED8` | Focus ring 2–3 px |
 
-Ratios medidos en [`../references/contraste-medido.md`](../references/contraste-medido.md); ejecuta `node skills/tapistry/scripts/check-contrast.mjs` para verificarlos.
+Measured ratios in [`../references/contraste-medido.md`](../references/contraste-medido.md); run `node skills/tapistry/scripts/check-contrast.mjs` to verify them.
 
-## Tipografía y forma
+## Typography and shape
 
-- Fuente del sistema de cada plataforma; variantes de `tokens.md`.
-- Radios: 8 (campos/chips), 12 (cards/sheets); `full` solo pill/avatar.
-- Elevación: borde 1 px por defecto; sombra muy sutil solo para sheets/fab.
-- Espaciado: grid de 4 pt; márgenes 16–20; secciones con 24–32 de aire.
+- Each platform's system font; variants of `tokens.md`.
+- Radii: 8 (fields/chips), 12 (cards/sheets); `full` only for pills/avatars.
+- Elevation: 1 px border by default; very subtle shadow only for sheets/fab.
+- Spacing: 4 pt grid; margins 16–20; sections with 24–32 of whitespace.
 
-## Movimiento y tacto
+## Motion and touch
 
 - Press-in 90 ms (`scale 0.97`, `opacity 0.92`), release spring
   `{ damping: 18, stiffness: 320, mass: 0.7 }`.
-- Transiciones nativas de plataforma; estado 150 ms.
-- Haptics: `selection` en tabs/chips, `light` en toggles/botones, `medium` en acción
-  primaria, `notification` en resultado. Nada en scroll/disabled.
+- Native platform transitions; state 150 ms.
+- Haptics: `selection` on tabs/chips, `light` on toggles/buttons, `medium` on
+  primary action, `notification` on result. None on scroll/disabled.
 
-## Cuándo usarlo
+## When to use it
 
-- Apps de productividad, gestión, finanzas sobrias, utilidades, lectura.
-- Públicos profesionales; interfaz que debe desaparecer tras la tarea.
+- Productivity apps, management, restrained finance, utilities, reading.
+- Professional audiences; an interface that should disappear behind the task.

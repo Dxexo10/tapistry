@@ -1,106 +1,111 @@
-# Notificaciones y permisos
+# Notifications and permissions
 
-Pedir permisos es una decisión de diseño: si llega en el momento equivocado, el
-usuario deniega y pierde confianza. Las notificaciones, si existen, deben ser
-pocas, útiles y respetar el sistema.
+Asking for permissions is a design decision: if it comes at the wrong moment, the
+user denies it and loses trust. Notifications, if they exist, must be few, useful
+and respectful of the system.
 
-## Permisos del sistema
+## System permissions
 
-- **En contexto:** solicita cámara al escanear, ubicación al abrir el mapa,
-  notificaciones cuando el usuario activa un recordatorio, contactos al invitar.
-  Nunca al abrir la app sin explicar antes.
-- **Pre-permiso:** una hoja/pantalla breve explica el beneficio y la acción; el
-  diálogo del sistema se pide tras la confirmación del usuario.
-- **Estados:** `notDetermined`, `granted`, `denied`, `blocked` (no preguntar de
-  nuevo). En denegado/bloqueado: explica qué falta, ofrece un fallback y un enlace
-  a Ajustes (`Linking.openSettings()`), con botón claro.
-- **Fallback funcional:** la tarea no debe morir por un permiso opcional (p. ej.
-  elegir foto de galería si la cámara está denegada).
-- No bloquees el onboarding exigiendo permisos; pídelos cuando aporten valor real.
-- A11y y copy: título corto, causa, acción; targets 44/48; no uses el diálogo del
-  sistema como única explicación.
+- **In context:** request camera when scanning, location when opening the map,
+  notifications when the user enables a reminder, contacts when inviting. Never on
+  app open without explaining first.
+- **Pre-permission:** a brief sheet/screen explains the benefit and the action; the
+  system dialog is requested after the user confirms.
+- **States:** `notDetermined`, `granted`, `denied`, `blocked` (don't ask again). In
+  denied/blocked: explain what's missing, offer a fallback and a link to Settings
+  (`Linking.openSettings()`), with a clear button.
+- **Functional fallback:** the task must not die because of an optional permission
+  (e.g. choosing a photo from the gallery if the camera is denied).
+- Don't block onboarding by demanding permissions; ask for them when they add real
+  value.
+- A11y and copy: short title, cause, action; 44/48 targets; don't use the system
+  dialog as the only explanation.
 
-## Notificaciones locales y push
+## Local and push notifications
 
-- **Locales:** recordatorios, eventos, temporizadores programados con la API del
-  proyecto (expo-notifications o equivalente); cancela los obsoletos y no dupliques.
-- **Push:** registra el token de forma perezosa (tras explicar el valor), maneja
-  foreground, background y cold start; si la app está abierta, muestra in-app o
-  banner discreto sin sonido doble.
-- **Al tocar:** valida el payload, navega con deep link seguro a la ruta correcta
-  y construye un back stack coherente; no abras pantallas sin sesión o permiso.
-- **Contenido:** título corto, cuerpo específico, datos reales y vigentes; agrupa
-  notificaciones relacionadas; nunca envíes secretos, tokens ni PII en el payload.
-- **Badges:** reflejan el estado real; no se inflan de forma artificial.
-- **Preferencias:** permite granularidad (por categoría) y respeta el ajuste del
-  sistema; no re-preguntes tras un rechazo. Un centro de notificaciones in-app es
-  el fallback cuando el permiso está denegado.
-- **Frecuencia:** cada notificación debe ser accionable o informativa; evita
-  recordatorios genéricos que entrenen al usuario a ignorar.
+- **Local:** reminders, events, timers scheduled with the project's API
+  (expo-notifications or equivalent); cancel obsolete ones and don't duplicate.
+- **Push:** register the token lazily (after explaining the value), handle
+  foreground, background and cold start; if the app is open, show in-app or a
+  discreet banner without double sound.
+- **On tap:** validate the payload, navigate with a safe deep link to the right
+  route and build a coherent back stack; don't open screens without a session or
+  permission.
+- **Content:** short title, specific body, real and current data; group related
+  notifications; never send secrets, tokens or PII in the payload.
+- **Badges:** reflect the real state; they aren't inflated artificially.
+- **Preferences:** allow granularity (per category) and respect the system
+  setting; don't ask again after a rejection. An in-app notification center is the
+  fallback when the permission is denied.
+- **Frequency:** every notification must be actionable or informative; avoid
+  generic reminders that train the user to ignore them.
 
-## Implementación (Expo / APIs nativas)
+## Implementation (Expo / native APIs)
 
-- **Canales Android:** crea un canal por categoría (importancia, sonido, vibración
-  y luz) antes de pedir el permiso; el usuario puede desactivar un canal y la app
-  debe reflejarlo. Usa `importance` alto solo para alertas que lo merecen;
-  recordatorios/ruido van a importancia baja. `POST_NOTIFICATIONS` (API 33+) se pide
-  en contexto.
-- **Categorías/acciones iOS:** define `UNNotificationCategory` con acciones
-  ("Marcar", "Posponer") y respuesta en background; no añadas acciones que no
-  funcionen sin abrir la app. Los permisos provisionales (`provisional`) son una
-  alternativa para baja fricción si el producto lo justifica; no los uses para
-  marketing.
-- **Handler en foreground:** `setNotificationHandler` con `shouldShowBanner`/
-  `shouldPlaySound`/`shouldSetBadge` coherentes; si la app está abierta, evita
-  doble aviso (banner del sistema + in-app). No muestres notificación local por
-  cada evento si ya hay UI visible.
-- **Token lifecycle:** registra dispositivo y token tras explicar valor; escucha
-  cambios de token (`addPushTokenListener`/equivalente) y reenvíalo al backend;
-  asocia token a la sesión y desregistra/revoca al cerrar sesión. Nunca hardcodees
-  tokens ni los loguees; no envíes el token al backend sin autenticación.
-- **Payload y deep link:** valida el payload con esquema (tipo, id, versión, tamaño
-  máximo) y mapa a una ruta whitelisted; no navegues a URLs arbitrarias. Un payload
-  puede llegar desde cold start, background o foreground: hidrata sesión antes de
-  navegar y construye back stack coherente (ver `enrutado-deep-links.md`).
-- **Badges:** `setBadgeCountAsync` con el conteo real de no leídos; limpia al abrir
-  la sección correspondiente; no infles el número. En Android el badge depende del
-  launcher; no prometas un punto exacto.
-- **Preferencias y quiet hours:** guarda preferencias por categoría y, si aplica,
-  horario de silencio; respeta el ajuste del sistema y no re-preguntes tras un
-  rechazo. Un centro de notificaciones in-app es el fallback y la fuente de verdad
-  visible.
-- **Programación local:** cancela notificaciones obsoletas al cambiar/eliminar el
-  recordatorio; evita duplicados por reprogramación y valida zona horaria/fecha.
-- **EAS/Expo:** configura `expo-notifications` (plugin, credenciales APNs/FCM) en
-  el proyecto; en Expo Go las notificaciones nativas/push tienen limitaciones —
-  usa un development build para probar push real.
-- **Pruebas:** concede/deniega/bloquea permiso, canales desactivados, token
-  rotado, cold start/background/foreground, badge, acciones iOS y deep link
-  validado. Verifica contenido sin PII en payload y en pantalla bloqueada.
+- **Android channels:** create one channel per category (importance, sound,
+  vibration and light) before requesting the permission; the user can disable a
+  channel and the app must reflect that. Use high `importance` only for alerts that
+  deserve it; reminders/noise go to low importance. `POST_NOTIFICATIONS` (API 33+)
+  is requested in context.
+- **iOS categories/actions:** define `UNNotificationCategory` with actions ("Mark",
+  "Snooze") and background handling; don't add actions that don't work without
+  opening the app. Provisional permissions (`provisional`) are a low-friction
+  alternative if the product justifies it; don't use them for marketing.
+- **Foreground handler:** `setNotificationHandler` with consistent
+  `shouldShowBanner`/`shouldPlaySound`/`shouldSetBadge`; if the app is open, avoid a
+  double alert (system banner + in-app). Don't show a local notification for every
+  event if there's already visible UI.
+- **Token lifecycle:** register device and token after explaining the value;
+  listen to token changes (`addPushTokenListener`/equivalent) and forward it to the
+  backend; associate the token with the session and unregister/revoke it on
+  logout. Never hardcode tokens or log them; don't send the token to the backend
+  without authentication.
+- **Payload and deep link:** validate the payload against a schema (type, id,
+  version, maximum size) and map it to a whitelisted route; don't navigate to
+  arbitrary URLs. A payload can arrive from cold start, background or foreground:
+  hydrate the session before navigating and build a coherent back stack (see
+  `enrutado-deep-links.md`).
+- **Badges:** `setBadgeCountAsync` with the real unread count; clear it when opening
+  the corresponding section; don't inflate the number. On Android the badge depends
+  on the launcher; don't promise an exact dot.
+- **Preferences and quiet hours:** store preferences per category and, if
+  applicable, a silence window; respect the system setting and don't ask again
+  after a rejection. An in-app notification center is the fallback and the visible
+  source of truth.
+- **Local scheduling:** cancel obsolete notifications when the reminder is
+  changed/deleted; avoid duplicates from rescheduling and validate
+  timezone/date.
+- **EAS/Expo:** configure `expo-notifications` (plugin, APNs/FCM credentials) in
+  the project; in Expo Go native/push notifications have limitations — use a
+  development build to test real push.
+- **Tests:** grant/deny/block the permission, disabled channels, rotated token,
+  cold start/background/foreground, badge, iOS actions and validated deep link.
+  Verify content without PII in the payload and on the lock screen.
 
-## Recomendaciones y qué evitar
+## Recommendations and what to avoid
 
-- No pidas notificaciones en el arranque ni tras el primer tap.
-- No dispares push de marketing por defecto sin opt-in explícito.
-- No uses la notificación como único canal para un error crítico o un dato
-  financiero; debe existir en la app.
-- No llames a `requestPermissionsAsync` en bucle; resuelve el estado con una
-  pantalla de ajustes cuando esté bloqueado.
+- Don't ask for notifications on startup or after the first tap.
+- Don't fire marketing push by default without explicit opt-in.
+- Don't use the notification as the only channel for a critical error or financial
+  data; it must exist in the app.
+- Don't call `requestPermissionsAsync` in a loop; resolve the state with a settings
+  screen when it is blocked.
 
 ## Testing
 
-- Simulador/emulador: prueba permisos concedidos, denegados y bloqueados; reinicia
-  la app entre estados.
-- Push en dispositivo real con las herramientas del proveedor (APNs/FCM) o el
-  servicio de pruebas de Expo.
-- Verifica cold start, foreground y tap con deep link.
-- A11y: notificaciones con VoiceOver/TalkBack; doesn't rely on color/sound alone.
+- Simulator/emulator: test granted, denied and blocked permissions; restart the
+  app between states.
+- Push on a real device with the provider tools (APNs/FCM) or the Expo testing
+  service.
+- Verify cold start, foreground and tap with a deep link.
+- A11y: notifications with VoiceOver/TalkBack; don't rely on color/sound alone.
 
 ## Checklist
 
-- [ ] Permisos pedidos en contexto, con pre-explicación y fallback.
-- [ ] Estados denegado/bloqueado con explicación y acceso a Ajustes.
-- [ ] Push perezoso, token seguro y contenido sin PII.
-- [ ] Tap con deep link validado y back stack coherente.
-- [ ] Preferencias por categoría; sin spam; badge fiel.
-- [ ] Probado en frío, background y foreground; lectores y texto grande.
+- [ ] Permissions requested in context, with a pre-explanation and fallback.
+- [ ] Denied/blocked states with an explanation and access to Settings.
+- [ ] Lazy push, secure token and content without PII.
+- [ ] Tap with validated deep link and a coherent back stack.
+- [ ] Per-category preferences; no spam; faithful badge.
+- [ ] Tested on cold start, background and foreground; screen readers and large
+      text.

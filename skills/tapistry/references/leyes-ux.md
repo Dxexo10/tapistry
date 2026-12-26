@@ -1,349 +1,349 @@
-# Leyes de UX aplicadas a móvil
+# UX laws applied to mobile
 
-Las leyes de UX son heurísticas basadas en cómo percibimos, decidimos y
-recordamos. No son dogma: se aplican al brief y al dominio, se verifican en
-dispositivo y no justifican patrones oscuros ni spam. Esta referencia traduce las
-12 leyes clásicas a decisiones concretas de interfaz móvil; complementa
+UX laws are heuristics based on how we perceive, decide and
+remember. They are not dogma: they are applied to the brief and the domain, verified on
+device and do not justify dark patterns or spam. This reference translates the
+12 classic laws into concrete mobile interface decisions; it complements
 [`fundamentos-visuales.md`](fundamentos-visuales.md), [`componentes.md`](componentes.md)
-y [`patrones-de-pantalla.md`](patrones-de-pantalla.md).
+and [`patrones-de-pantalla.md`](patrones-de-pantalla.md).
 
-| # | Ley | Idea en una línea |
+| # | Law | Idea in one line |
 | --- | --- | --- |
-| 1 | **Pregnancia** (Gestalt) | El cerebro simplifica y agrupa; diseña para la interpretación con menos esfuerzo |
-| 2 | **Hick** | Más opciones y complejidad = más tiempo para decidir |
-| 3 | **Tesler** | La complejidad irreducible existe: muévela al sistema, no la escondas |
-| 4 | **Proximidad** (Gestalt) | Lo cercano se percibe como un grupo; lo separado, como otro |
-| 5 | **Posición serial** | Se recuerda mejor el primer y el último elemento de una serie |
-| 6 | **Fitts** | El tiempo de alcanzar un objetivo depende de su distancia y tamaño |
-| 7 | **Parkinson** | La tarea se expande hasta llenar el tiempo disponible |
-| 8 | **Aislamiento** (Von Restorff) | Destaca solo lo que difiere del resto |
-| 9 | **Pareto** | ~20 % de causas genera ~80 % de resultados |
-| 10 | **Zeigarnik** | Las tareas incompletas se recuerdan y motivan a terminarse |
-| 11 | **Miller** | La memoria de trabajo maneja ~5–7 chunks a la vez |
-| 12 | **Jakob** | Los usuarios prefieren lo familiar y las convenciones conocidas |
+| 1 | **Pragnanz** (Gestalt) | The brain simplifies and groups; design for interpretation with the least effort |
+| 2 | **Hick** | More options and complexity = more time to decide |
+| 3 | **Tesler** | Irreducible complexity exists: move it to the system, do not hide it |
+| 4 | **Proximity** (Gestalt) | Things close together are perceived as one group; things apart, as another |
+| 5 | **Serial position** | The first and last item of a series are remembered better |
+| 6 | **Fitts** | The time to reach a target depends on its distance and size |
+| 7 | **Parkinson** | The task expands to fill the available time |
+| 8 | **Isolation** (Von Restorff) | Only what differs from the rest stands out |
+| 9 | **Pareto** | ~20 % of causes generate ~80 % of results |
+| 10 | **Zeigarnik** | Incomplete tasks are remembered and motivate you to finish them |
+| 11 | **Miller** | Working memory handles ~5–7 chunks at a time |
+| 12 | **Jakob** | Users prefer the familiar and known conventions |
 
-## 1. Pregnancia (Gestalt)
+## 1. Pragnanz (Gestalt)
 
-**Idea:** el cerebro tiende a simplificar estímulos complejos y a percibir la forma
-más simple posible; la interpretación con menos esfuerzo cognitivo gana.
+**Idea:** the brain tends to simplify complex stimuli and to perceive the
+simplest possible form; the interpretation with the least cognitive effort wins.
 
-**En móvil:**
+**On mobile:**
 
-- Una pantalla = un mensaje y un foco primario; si hay dos ideas compitiendo,
-  divide en secciones o pasos.
-- Agrupa elementos relacionados en bloques claros (tarjeta/filete/sección) y evita
-  ruido decorativo: iconos, líneas y badges que no comunican se quitan.
-- Prefiere formas cerradas y estructuras predecibles (misma alineación, mismos
-  márgenes); una silueta ambigua obliga a pensar.
-- En formularios, agrupa campos del mismo tema y oculta lo avanzado tras una
-  acción clara ("Opciones avanzadas").
-- Aplica la pasada de sustracción: si algo no ayuda a comprender o actuar, elimínalo.
+- One screen = one message and one primary focus; if two ideas compete,
+  split into sections or steps.
+- Group related elements into clear blocks (card/hairline/section) and avoid
+  decorative noise: icons, lines and badges that communicate nothing are removed.
+- Prefer closed shapes and predictable structures (same alignment, same
+  margins); an ambiguous silhouette forces you to think.
+- In forms, group fields on the same topic and hide advanced ones behind a clear
+  action ("Advanced options").
+- Apply the subtraction pass: if something does not help to understand or act, remove it.
 
-**Evita:** todo en negrita/acentos, iconos decorativos, tarjetas dentro de tarjetas,
-textos largos sin títulos ni separación, layouts que requieren adivinar dónde tocar.
+**Avoid:** everything in bold/accents, decorative icons, cards inside cards,
+long texts with no headings or separation, layouts that require guessing where to tap.
 
-Relacionado: [`direccion-de-arte.md`](direccion-de-arte.md),
+Related: [`direccion-de-arte.md`](direccion-de-arte.md),
 [`fundamentos-visuales.md`](fundamentos-visuales.md).
 
 ## 2. Hick
 
-**Idea:** el tiempo de decisión crece con el número y la complejidad de las
-alternativas. Menos opciones, mejor elegidas, deciden más rápido.
+**Idea:** decision time grows with the number and complexity of
+alternatives. Fewer options, better chosen, decide faster.
 
-**En móvil:**
+**On mobile:**
 
-- Máximo 3–5 opciones en una barra de navegación, 2–4 en un segmented/chips, 1
-  acción primaria por bloque visible; el resto va en secundario o menú.
-- Usa **defaults inteligentes** (la opción más común preseleccionada) y "recomendado"
-  cuando el dominio lo permite; el usuario puede cambiarlo.
-- **Progressive disclosure:** muestra lo básico primero; detalles, filtros avanzados
-  y ajustes secundarios en un sheet o pantalla aparte.
-- En acciones destructivas o de varios pasos, separa las decisiones (no un modal con
-  6 botones); agrupa por intención.
-- Si el usuario es experto, recuerda sus preferencias o atajos para reducir su coste
-  de decisión; no asumas que todos son expertos.
+- At most 3–5 options in a navigation bar, 2–4 in a segmented/chips control, 1
+  primary action per visible block; the rest goes in secondary or a menu.
+- Use **smart defaults** (the most common option preselected) and "recommended"
+  when the domain allows it; the user can change it.
+- **Progressive disclosure:** show the basics first; details, advanced filters
+  and secondary settings in a sheet or a separate screen.
+- In destructive or multi-step actions, separate the decisions (not one modal with
+  6 buttons); group by intention.
+- If the user is an expert, remember their preferences or shortcuts to reduce their decision
+  cost; do not assume everyone is an expert.
 
-**Evita:** menús con 10 acciones del mismo peso, diálogos con "Aceptar/Cancelar/
-Aplicar/Guardar/Cerrar", formularios con todos los campos opcionales abiertos,
-preguntar algo que ya se sabía o se puede inferir.
+**Avoid:** menus with 10 actions of the same weight, dialogs with "OK/Cancel/
+Apply/Save/Close", forms with all optional fields open,
+asking something that was already known or can be inferred.
 
-Relacionado: [`componentes.md`](componentes.md) (Button, SegmentedControl, Sheet),
+Related: [`componentes.md`](componentes.md) (Button, SegmentedControl, Sheet),
 [`formularios.md`](formularios.md), [`overlays.md`](overlays.md).
 
-## 3. Tesler (conservación de la complejidad)
+## 3. Tesler (conservation of complexity)
 
-**Idea:** todo sistema tiene una complejidad irreducible; simplificar está bien
-hasta que rompe la funcionalidad. La complejidad no desaparece: se mueve a otro
-sitio (sistema, default, automatización) o al usuario.
+**Idea:** every system has an irreducible complexity; simplifying is fine
+until it breaks functionality. Complexity does not disappear: it moves elsewhere
+(system, default, automation) or to the user.
 
-**En móvil:**
+**On mobile:**
 
-- Distingue **complejidad esencial** (datos/reglas que hacen útil el producto) de
-  **complejidad accidental** (pasos, campos o controles que no aportan).
-- Mueve complejidad al sistema: defaults sensatos, autocompletado/autofill, detección
-  de ubicación, recordar preferencias, validación en servidor con mensajes claros.
-- No recortes funciones necesarias solo para ver la pantalla "limpia"; divídelas en
-  pasos o secciones (ver Miller y Hick).
-- Si un campo se puede inferir, infiérelo y permite editarlo después; no lo pidas
-  de nuevo.
-- "Modo ligero" de la skill: simplifica la entrega sin eliminar estados ni reglas
-  de tacto/accesibilidad.
+- Distinguish **essential complexity** (data/rules that make the product useful) from
+  **accidental complexity** (steps, fields or controls that add nothing).
+- Move complexity to the system: sensible defaults, autocomplete/autofill, location
+  detection, remembering preferences, server-side validation with clear messages.
+- Do not cut necessary features just to see the screen "clean"; split them into
+  steps or sections (see Miller and Hick).
+- If a field can be inferred, infer it and allow editing it later; do not ask for it
+  again.
+- "Light mode" of the skill: simplify the delivery without removing states or
+  touch/accessibility rules.
 
-**Evita:** eliminar campos obligatorios y romper el flujo, esconder requisitos
-legales/datos en un "después", o usar un wizard para saltarse la validación real.
+**Avoid:** removing required fields and breaking the flow, hiding legal/data
+requirements in a "later", or using a wizard to skip real validation.
 
-Relacionado: [`formularios.md`](formularios.md), [`datos-y-estado.md`](datos-y-estado.md).
+Related: [`formularios.md`](formularios.md), [`datos-y-estado.md`](datos-y-estado.md).
 
-## 4. Proximidad (Gestalt)
+## 4. Proximity (Gestalt)
 
-**Idea:** los objetos próximos entre sí se perciben como un grupo; la distancia
-separa y crea jerarquía sin necesidad de líneas.
+**Idea:** objects close to each other are perceived as one group; distance
+separates and creates hierarchy without the need for lines.
 
-**En móvil:**
+**On mobile:**
 
-- Usa la escala de espacio: lo relacionado 8–12, grupos separados 24–32, márgenes
-  16–20. El aire es la primera herramienta de agrupación.
-- Agrupa por espacio **y** por encabezado/forma; el color es apoyo, no la única
-  señal. No pongas juntos un título y un control que no tienen relación.
-- Una acción destructiva va separada del resto y al final de la sección.
-- En filas con leading/trailing, el espacio y el separador sangrado indican qué
-  pertenece a cada ítem.
-- En ajustes, agrupa por secciones con encabezado y separador fino; no mezcles
-  apariencia, cuenta y datos.
+- Use the space scale: related 8–12, separate groups 24–32, margins
+  16–20. Whitespace is the first grouping tool.
+- Group by space **and** by heading/shape; color is support, not the only
+  signal. Do not put together a title and a control that have no relation.
+- A destructive action goes separated from the rest and at the end of the section.
+- In rows with leading/trailing content, space and the inset separator indicate what
+  belongs to each item.
+- In settings, group into sections with a heading and a thin separator; do not mix
+  appearance, account and data.
 
-**Evita:** separar con huecos enormes y luego compensar con líneas; agrupar por
-color únicamente; acciones críticas pegadas a acciones frecuentes.
+**Avoid:** separating with huge gaps and then compensating with lines; grouping by
+color only; critical actions glued to frequent actions.
 
-Relacionado: [`fundamentos-visuales.md`](fundamentos-visuales.md) (Whitespace),
-[`patrones-de-pantalla.md`](patrones-de-pantalla.md) (Ajustes).
+Related: [`fundamentos-visuales.md`](fundamentos-visuales.md) (Whitespace),
+[`patrones-de-pantalla.md`](patrones-de-pantalla.md) (Settings).
 
-## 5. Posición serial
+## 5. Serial position
 
-**Idea:** en una serie se recuerda mejor lo primero y lo último (y lo que destaca
-visualmente); lo del medio tiende a olvidarse.
+**Idea:** in a series, the first and last are remembered better (and whatever stands out
+visually); what is in the middle tends to be forgotten.
 
-**En móvil:**
+**On mobile:**
 
-- Coloca lo crítico en los **extremos**: primer ítem de una lista/menú o última
-  posición con CTA sticky/barra inferior; no entierres la acción principal entre
-  otras iguales.
-- En listas largas, ordena por relevancia: lo más importante arriba; lo destructivo
-  o administrativo al final y separado.
-- En onboarding/pasos, el primer paso debe captar el valor y el último cerrar con
-  la acción esperada ("Empezar").
-- Los tabs de los extremos se recuerdan mejor que los del centro; si hay una sección
-  clave, considera primer/último lugar o un acceso directo.
-- En un bottom sheet, el título/acción principal arriba y la acción de cierre abajo
-  con safe area; evita enterrar el CTA en scroll.
+- Put critical things at the **extremes**: first item of a list/menu or last
+  position with a sticky CTA/bottom bar; do not bury the primary action among
+  other identical ones.
+- In long lists, sort by relevance: the most important at the top; destructive
+  or administrative items at the end and separated.
+- In onboarding/steps, the first step must capture the value and the last must close with
+  the expected action ("Get started").
+- Tabs at the extremes are remembered better than those in the center; if there is a key
+  section, consider first/last place or a direct access.
+- In a bottom sheet, the title/primary action at the top and the closing action at the bottom
+  with safe area; avoid burying the CTA in scroll.
 
-**Evita:** poner 10 acciones equivalentes en fila y esperar que el usuario
-encuentre la correcta; esconder la acción primaria en el medio de un formulario.
+**Avoid:** putting 10 equivalent actions in a row and expecting the user
+to find the right one; hiding the primary action in the middle of a form.
 
-Relacionado: [`navegacion.md`](navegacion.md),
-[`patrones-de-pantalla.md`](patrones-de-pantalla.md) (Detalle, Lista).
+Related: [`navegacion.md`](navegacion.md),
+[`patrones-de-pantalla.md`](patrones-de-pantalla.md) (Detail, List).
 
 ## 6. Fitts
 
-**Idea:** el tiempo/error de alcanzar un objetivo depende de su tamaño y distancia;
-objetivos pequeños y lejanos son más difíciles.
+**Idea:** the time/error to reach a target depends on its size and distance;
+small, distant targets are harder.
 
-**En móvil:**
+**On mobile:**
 
-- Objetivo táctil mínimo **44 pt iOS / 48 dp Android**; iconos pequeños con
-  `hitSlop`; separación mínima 8 entre targets.
-- **Zona del pulgar:** acción principal y frecuente al alcanzable con una mano
-  (parte inferior/media), no en la esquina superior; en pantallas grandes considera
-  barra inferior o FAB al alcance.
-- Junta la acción con su campo: el submit va junto al último campo/bloque, no a
-  kilómetros ni escondido tras el teclado.
-- Los controles dentro de un flujo deben estar cerca del lugar donde termina la
-  interacción anterior (cadena de foco, "Siguiente" al final del paso).
-- Un target visual puede ser pequeño si el área real es amplia; no sacrifiques
-  separación por meter más filas.
+- Minimum touch target **44 pt iOS / 48 dp Android**; small icons with
+  `hitSlop`; minimum separation 8 between targets.
+- **Thumb zone:** primary and frequent actions within one-handed reach
+  (lower/middle part), not in the top corner; on large screens consider
+  a bottom bar or a FAB within reach.
+- Keep the action close to its field: the submit goes next to the last field/block, not
+  miles away nor hidden behind the keyboard.
+- Controls within a flow must be close to where the previous interaction ends
+  (focus chain, "Next" at the end of the step).
+- A visual target can be small if the real area is large; do not sacrifice
+  separation just to fit more rows.
 
-**Evita:** iconos de 20 px sin hit area, botones de cerrar en la esquina lejana para
-acciones frecuentes, CTAs diminutos al pie de una página larga sin sticky, tocar
-dos acciones vecinas con umbral ambiguo.
+**Avoid:** 20 px icons with no hit area, close buttons in the far corner for
+frequent actions, tiny CTAs at the foot of a long page without sticky, tapping
+two neighboring actions with an ambiguous threshold.
 
-Relacionado: [`accesibilidad.md`](accesibilidad.md),
+Related: [`accesibilidad.md`](accesibilidad.md),
 [`fundamentos-visuales.md`](fundamentos-visuales.md), [`tacto.md`](tacto.md).
 
 ## 7. Parkinson
 
-**Idea:** una tarea se dilata hasta ocupar todo el tiempo disponible. Si das más
-tiempo o esperas innecesarias, el usuario tarda más y abandona.
+**Idea:** a task expands to fill all the available time. If you give more
+time or unnecessary waits, the user takes longer and abandons.
 
-**En móvil:**
+**On mobile:**
 
-- Acorta la tarea: menos pasos, defaults, autofill y acciones directas; mide el
-  tiempo real de los flujos críticos.
-- No añadas esperas artificiales, splash largos, timers falsos ni animaciones que
-  retrasan la acción (respetar el press feedback y las transiciones del sistema).
-- Muestra feedback inmediato y progreso en tareas que tardan; el usuario no debe
-  preguntarse si el botón funcionó.
-- En onboarding/permisos, no alargues con pasos que no aportan; en formularios
-  largos, permite guardar y continuar donde quedó.
-- La carga en segundo plano debe seguir disponible; no bloquees la interacción con
-  un spinner centrado si puedes mostrar skeleton/contenido.
+- Shorten the task: fewer steps, defaults, autofill and direct actions; measure the
+  real time of critical flows.
+- Do not add artificial waits, long splash screens, fake timers or animations that
+  delay the action (respect press feedback and system transitions).
+- Show immediate feedback and progress on tasks that take a while; the user should not
+  wonder whether the button worked.
+- In onboarding/permissions, do not stretch with steps that add nothing; in long
+  forms, allow saving and continuing where they left off.
+- Background loading must stay available; do not block interaction with
+  a centered spinner if you can show a skeleton/content.
 
-**Evita:** "Cargando..." eterno sin estado, retrasar la navegación con animaciones
-de 1 s, pedir 5 confirmaciones para una acción reversible, forzar esperas para
-"simular realismo".
+**Avoid:** an eternal "Loading..." with no state, delaying navigation with 1 s
+animations, asking for 5 confirmations for a reversible action, forcing waits to
+"simulate realism".
 
-Relacionado: [`rendimiento.md`](rendimiento.md), [`copy.md`](copy.md),
+Related: [`rendimiento.md`](rendimiento.md), [`copy.md`](copy.md),
 [`ciclo-de-vida.md`](ciclo-de-vida.md).
 
-## 8. Aislamiento (Von Restorff)
+## 8. Isolation (Von Restorff)
 
-**Idea:** en un grupo de elementos similares se recuerda el que difiere del resto.
-Si todo destaca, nada destaca.
+**Idea:** in a group of similar elements, the one that differs from the rest is remembered.
+If everything stands out, nothing stands out.
 
-**En móvil:**
+**On mobile:**
 
-- Un solo foco visual y **un solo primary** por pantalla/bloque; un solo acento
-  (~10 % de superficie) y un solo elemento "especial" por grupo.
-- Diferencia con tamaño, peso, forma, posición o patrón además de color; no uses
-  solo el color (también por accesibilidad).
-- El elemento destacado debe ser el que importa para la tarea: acción primaria,
-  dato clave o advertencia, no decoración.
-- En listas, si una fila es crítica (error, no leída, destacada), que sea la única
-  con ese tratamiento; no pongas badges de colores en todas.
-- Estado seleccionado/activo con indicador claro y único; el resto en reposo.
+- One visual focus and **a single primary** per screen/block; a single accent
+  (~10 % of surface) and a single "special" element per group.
+- Differentiate with size, weight, shape, position or pattern in addition to color; do not use
+  color alone (also for accessibility).
+- The highlighted element must be the one that matters for the task: primary action,
+  key data or warning, not decoration.
+- In lists, if a row is critical (error, unread, highlighted), let it be the only
+  one with that treatment; do not put colored badges on all of them.
+- Selected/active state with a clear, unique indicator; the rest at rest.
 
-**Evita:** varios botones rellenos, múltiples acentos/badges compitiendo, resaltar
-todo con negrita o colores de marca, usar el mismo énfasis para primary y
-secundario.
+**Avoid:** several filled buttons, multiple competing accents/badges, highlighting
+everything with bold or brand colors, using the same emphasis for primary and
+secondary.
 
-Relacionado: [`tokens.md`](tokens.md), [`componentes.md`](componentes.md),
+Related: [`tokens.md`](tokens.md), [`componentes.md`](componentes.md),
 [`graficos.md`](graficos.md).
 
 ## 9. Pareto (80/20)
 
-**Idea:** aproximadamente el 20 % de las causas produce el 80 % de los resultados;
-enfoca el esfuerzo en ese 20 %.
+**Idea:** roughly 20 % of causes produce 80 % of results;
+focus the effort on that 20 %.
 
-**En móvil:**
+**On mobile:**
 
-- Identifica los **flujos, acciones, pantallas o errores** que generan el mayor
-  valor o abandono y prioriza su calidad de tacto, estados, accesibilidad y
-  rendimiento (enlaza con el triaje P0–P3 de `SKILL.md`).
-- En dashboards, destaca el KPI que de verdad mueve la decisión; en analytics,
-  instrumenta los eventos que permiten encontrar ese 20 %.
-- Audita: ¿qué pocas pantallas reciben la mayoría de los toques? Invierte ahí;
-  no pulas por igual un flujo raro y el core.
-- En performance, mide el arranque y el flujo crítico primero; el resto después.
-- Usa la ley para **priorizar**, no para ignorar casos minoritarios con riesgo
-  legal/accesibilidad (esos nunca se "recortan" por frecuencia).
+- Identify the **flows, actions, screens or errors** that generate the most
+  value or abandonment and prioritize their touch quality, states, accessibility and
+  performance (links to the P0–P3 triage in `SKILL.md`).
+- In dashboards, highlight the KPI that actually moves the decision; in analytics,
+  instrument the events that make it possible to find that 20 %.
+- Audit: which few screens receive most of the taps? Invest there;
+  do not polish a rare flow and the core equally.
+- In performance, measure startup and the critical flow first; the rest later.
+- Use the law to **prioritize**, not to ignore minority cases with
+  legal/accessibility risk (those are never "cut" for frequency).
 
-**Evita:** rediseñar todo por igual, añadir features por moda sin medir su uso,
-optimizar micro-detalles de una pantalla que casi nadie usa mientras el flujo
-principal falla.
+**Avoid:** redesigning everything equally, adding features for fashion without measuring their use,
+optimizing micro-details of a screen almost nobody uses while the main
+flow fails.
 
-Relacionado: [`analytics-y-observabilidad.md`](analytics-y-observabilidad.md),
-[`qa-y-compatibilidad.md`](qa-y-compatibilidad.md), `SKILL.md` (triaje).
+Related: [`analytics-y-observabilidad.md`](analytics-y-observabilidad.md),
+[`qa-y-compatibilidad.md`](qa-y-compatibilidad.md), `SKILL.md` (triage).
 
 ## 10. Zeigarnik
 
-**Idea:** las tareas incompletas o interrumpidas se recuerdan más y generan
-tensión para completarse; las terminadas se olvidan antes.
+**Idea:** incomplete or interrupted tasks are remembered more and generate
+tension to be completed; finished ones are forgotten sooner.
 
-**En móvil:**
+**On mobile:**
 
-- Muestra **progreso visible**: "Paso 2 de 4", barra/indicador, checklist con
-  elementos completados y pendientes.
-- Permite **reanudar donde se quedó**: borrador guardado, "Continuar" en dashboards,
-  onboarding retomable, formulario con datos conservados al volver.
-- Divide tareas largas en subobjetivos alcanzables (ver Miller) y celebra el
-  progreso de forma sobria (estado + haptic `Success`, sin ruido).
-- Recordatorios de tareas pendientes solo con consentimiento y en contexto, con
-  frecuencia contenida; nunca como spam ni patrones oscuros de urgencia falsa.
-- Un estado vacío puede invitar a iniciar una tarea concreta ("Crea tu primer
-  proyecto") pero sin bloquear la exploración.
+- Show **visible progress**: "Step 2 of 4", bar/indicator, checklist with
+  completed and pending items.
+- Allow **resuming where you left off**: saved draft, "Continue" in dashboards,
+  resumable onboarding, form with data kept when returning.
+- Split long tasks into achievable sub-goals (see Miller) and celebrate
+  progress soberly (state + `Success` haptic, no noise).
+- Reminders for pending tasks only with consent and in context, with
+  restrained frequency; never as spam or dark patterns of fake urgency.
+- An empty state can invite starting a specific task ("Create your first
+  project") but without blocking exploration.
 
-**Evita:** progreso falso o barras que no corresponden a datos reales, forzar
-onboarding obligatorio, notificaciones de culpa/urgencia artificial, ocultar el
-botón de terminar para alargar la sesión.
+**Avoid:** fake progress or bars that do not correspond to real data, forcing
+mandatory onboarding, guilt/artificial urgency notifications, hiding the
+finish button to lengthen the session.
 
-Relacionado: [`formularios.md`](formularios.md) (multi-paso y borradores),
+Related: [`formularios.md`](formularios.md) (multi-step and drafts),
 [`patrones-interaccion.md`](patrones-interaccion.md) (Onboarding),
 [`notificaciones-y-permisos.md`](notificaciones-y-permisos.md).
 
 ## 11. Miller
 
-**Idea:** la memoria de trabajo retiene unos 7±2 elementos (chunks); más
-información de golpe abruma y se procesa peor.
+**Idea:** working memory holds about 7±2 elements (chunks); more
+information at once overwhelms and is processed worse.
 
-**En móvil:**
+**On mobile:**
 
-- Agrupa la información en bloques de **5–7 elementos como máximo**; si hay más,
-  secciones, paginación, búsqueda o pasos.
-- Usa **progressive disclosure**: muestra el resumen y permite expandir/abrir
-  detalle; no vuelques toda la información en una sola pantalla.
-- En formularios largos, split en 2–4 pasos/secciones; en menús, divide en grupos;
-  en navegación, 3–5 tabs (ver Hick).
-- Presenta cifras/datos en chunks cortos y legibles; usa titulares y jerarquía en
-  lugar de párrafos densos.
-- En onboarding, una idea por paso y máximo ~3 pasos; en listas, no más de un
-  nivel de énfasis por fila.
+- Group information into blocks of **5–7 elements at most**; if there are more,
+  sections, pagination, search or steps.
+- Use **progressive disclosure**: show the summary and allow expanding/opening
+  detail; do not dump all the information on a single screen.
+- In long forms, split into 2–4 steps/sections; in menus, divide into groups;
+  in navigation, 3–5 tabs (see Hick).
+- Present figures/data in short, legible chunks; use headings and hierarchy
+  instead of dense paragraphs.
+- In onboarding, one idea per step and at most ~3 steps; in lists, no more than one
+  level of emphasis per row.
 
-**Evita:** una pantalla con 20 campos, 10 tabs o 15 acciones; listas de ajustes sin
-secciones; volcar todo el detalle de un pedido/documento sin quién lo lea.
+**Avoid:** a screen with 20 fields, 10 tabs or 15 actions; settings lists with no
+sections; dumping all the detail of an order/document on whoever reads it.
 
-Relacionado: [`componentes.md`](componentes.md), [`formularios.md`](formularios.md),
+Related: [`componentes.md`](componentes.md), [`formularios.md`](formularios.md),
 [`navegacion.md`](navegacion.md), [`patrones-de-pantalla.md`](patrones-de-pantalla.md).
 
 ## 12. Jakob
 
-**Idea:** los usuarios prefieren interfaces que ya conocen; aprenden un patrón
-nuevo solo si el beneficio es claro y la convención existente no basta.
+**Idea:** users prefer interfaces they already know; they learn a new
+pattern only if the benefit is clear and the existing convention is not enough.
 
-**En móvil:**
+**On mobile:**
 
-- Respeta las convenciones de la plataforma: back/swipe iOS, back/gesture Android,
-  ripple en Android, headers nativos, sheet/alert según sistema (ver
+- Respect platform conventions: back/swipe iOS, back/gesture Android,
+  ripple on Android, native headers, sheet/alert per system (see
   [`plataforma.md`](plataforma.md)).
-- Reutiliza los patrones del proyecto (módulo gold standard) y las librerías de UI
-  existentes; no inventes un componente paralelo para lo mismo.
-- Usa nombres y significados familiares: rojo/danger para destructivo, verde/éxito
-  para positivo, iconos estándar (lupa, hamburguesa, chevron), copy consistente.
-- Cambia una convención solo con una **razón de dominio** documentada y con
-  beneficio evidente; explica el cambio si altera un flujo conocido.
-- En deep links, atajos y notificaciones, usa destinos predecibles que el usuario
-  ya conoce; no "secuestres" el back ni cambies el orden de navegación sin motivo.
+- Reuse the project's patterns (gold standard module) and existing UI
+  libraries; do not invent a parallel component for the same thing.
+- Use familiar names and meanings: red/danger for destructive, green/success
+  for positive, standard icons (magnifier, hamburger, chevron), consistent copy.
+- Change a convention only with a documented **domain reason** and with
+  obvious benefit; explain the change if it alters a known flow.
+- In deep links, shortcuts and notifications, use predictable destinations the user
+  already knows; do not "hijack" back or change the navigation order without a reason.
 
-**Evita:** reinventar tabs/drawer/modales por moda, cambiar colores semánticos
-(rojo para éxito), esconder acciones estándar en gestos raros, copiar un patrón de
-otra plataforma sin adaptación.
+**Avoid:** reinventing tabs/drawer/modals for fashion, changing semantic colors
+(red for success), hiding standard actions in rare gestures, copying a pattern from
+another platform without adaptation.
 
-Relacionado: [`plataforma.md`](plataforma.md), [`navegacion.md`](navegacion.md),
+Related: [`plataforma.md`](plataforma.md), [`navegacion.md`](navegacion.md),
 [`direccion-de-arte.md`](direccion-de-arte.md).
 
-## Cómo usar estas leyes
+## How to use these laws
 
-- Elige 2–3 leyes relevantes para la pantalla en lugar de "aplicar las 12" de golpe;
-  las leyes se refuerzan entre sí, no se sustituyen.
-- Úsalas como diagnóstico en **Evaluate/Refine**: "aquí hay sobrecarga (Miller),
-  esto está buried (posición serial), este CTA está lejos del pulgar (Fitts)".
-- Valídalas con una prueba real (tareas con un pulgar, lector, texto grande) y con
-  los datos de `analytics-y-observabilidad.md`; no las conviertas en excusas para
-  patrones oscuros o para recortar accesibilidad.
-- En **Adapt** (tablet/foldable/landscape), revisa qué leyes cambian: más espacio
-  para grouping (proximidad), distancias mayores (Fitts), más contenido por
-  pantalla (Miller/Hick).
+- Choose 2–3 relevant laws for the screen instead of "applying all 12" at once;
+  the laws reinforce each other, they do not replace each other.
+- Use them as a diagnostic in **Evaluate/Refine**: "there is overload here (Miller),
+  this is buried (serial position), this CTA is far from the thumb (Fitts)".
+- Validate them with a real test (one-thumb tasks, screen reader, large text) and with
+  the data from `analytics-y-observabilidad.md`; do not turn them into excuses for
+  dark patterns or for cutting accessibility.
+- In **Adapt** (tablet/foldable/landscape), review which laws change: more space
+  for grouping (proximity), larger distances (Fitts), more content per
+  screen (Miller/Hick).
 
 ## Checklist
 
-- [ ] Pregnancia: una idea por pantalla; elementos no esenciales eliminados.
-- [ ] Hick: opciones por decisión limitadas, default/recomendado, avanzado oculto.
-- [ ] Tesler: no se perdió funcionalidad necesaria; complejidad movida a defaults/
-      automatización.
-- [ ] Proximidad: grupos definidos por espacio/forma, no solo por color.
-- [ ] Posición serial: lo crítico al inicio/final; CTA sticky o al alcance.
-- [ ] Fitts: 44/48 + separación 8; acción principal en zona del pulgar; hitSlop.
-- [ ] Parkinson: sin demoras/animaciones artificiales; tarea medida y acortada.
-- [ ] Aislamiento: un solo foco/acento/primary por pantalla o bloque.
-- [ ] Pareto: flujos críticos priorizados con datos; nada crítico recortado por
-      frecuencia.
-- [ ] Zeigarnik: progreso visible, borrador/reanudar, recordatorio no spam.
-- [ ] Miller: bloques de 5–7; pasos/secciones/progressive disclosure.
-- [ ] Jakob: convenciones de plataforma y patrones del proyecto respetados.
+- [ ] Pragnanz: one idea per screen; non-essential elements removed.
+- [ ] Hick: options per decision limited, default/recommended, advanced hidden.
+- [ ] Tesler: no necessary functionality was lost; complexity moved to defaults/
+      automation.
+- [ ] Proximity: groups defined by space/shape, not only by color.
+- [ ] Serial position: critical things at the start/end; sticky CTA or within reach.
+- [ ] Fitts: 44/48 + 8 separation; primary action in the thumb zone; hitSlop.
+- [ ] Parkinson: no artificial delays/animations; measured and shortened task.
+- [ ] Isolation: one focus/accent/primary per screen or block.
+- [ ] Pareto: critical flows prioritized with data; nothing critical was cut for
+      frequency.
+- [ ] Zeigarnik: visible progress, draft/resume, non-spam reminders.
+- [ ] Miller: blocks of 5–7; steps/sections/progressive disclosure.
+- [ ] Jakob: platform conventions and project patterns respected.

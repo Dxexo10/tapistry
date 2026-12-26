@@ -1,83 +1,82 @@
-# Enrutado y deep links
+# Routing and deep links
 
-Las rutas son la columna vertebral de la app: navegación, back, deep links,
-notificaciones y restauración de estado pasan por ellas. Define rutas reales,
-tipadas, protegidas y verificables. La estructura base está en
+Routes are the backbone of the app: navigation, back, deep links,
+notifications and state restoration all go through them. Define real, typed,
+protected and verifiable routes. The base structure is in
 [`navegacion.md`](navegacion.md).
 
-## Rutas y params
+## Routes and params
 
-- Una ruta por pantalla real; params tipados (`/projects/[id]`, `/orders/[orderId]`).
-- Valida **todo** param antes de usarlo: id con formato/whitelist, query string
-  permitido, nunca interpolado en una URL sin codificar.
-- Params que son estado (filtros, búsqueda, tab activo) se pueden poner en la URL
-  para que el deep link y el back funcionen; el estado efímero (teclado, modal)
-  no va en la URL.
-- `notFound`/estado vacío cuando el id no existe o no es accesible; no pantallas en
-  blanco ni crash.
-- Agrupa por dominio (`app/(tabs)/...`, `app/projects/[id].tsx`) y usa grupos de
-  layout para providers y guards, sin duplicar headers.
+- One route per real screen; typed params (`/projects/[id]`, `/orders/[orderId]`).
+- Validate **every** param before using it: id with format/whitelist, allowed
+  query string, never interpolated into a URL without encoding.
+- Params that are state (filters, search, active tab) can go in the URL
+  so that the deep link and back work; ephemeral state (keyboard, modal)
+  doesn't go in the URL.
+- `notFound`/empty state when the id doesn't exist or isn't accessible; no blank
+  screens or crashes.
+- Group by domain (`app/(tabs)/...`, `app/projects/[id].tsx`) and use layout
+  groups for providers and guards, without duplicating headers.
 
-## Enrutado protegido
+## Protected routing
 
-- Comprueba sesión/permiso **antes de renderizar** la pantalla profunda; si falta,
-  redirige a login/permiso con el destino preservado (`redirect`/returnTo).
-- Mientras se hidrata la sesión, muestra splash/skeleton, no un flash de login.
-- Guard a nivel de layout/grupo (p. ej. `(tabs)/_layout`), no repeticiones por
-  pantalla; una pantalla puede añadir su comprobación fina de permiso.
-- Un usuario autenticado que abre `/login` se redirige a la home; evita bucles de
-  redirección con un estado explícito (`checking | signedIn | signedOut`).
-- No lleves el token en la URL ni en params; la sesión vive en SecureStore.
+- Check session/permission **before rendering** the deep screen; if missing,
+  redirect to login/permission with the destination preserved (`redirect`/returnTo).
+- While the session is hydrating, show a splash/skeleton, not a flash of login.
+- Guard at layout/group level (e.g. `(tabs)/_layout`), not repeated per
+  screen; a screen can add its own fine-grained permission check.
+- An authenticated user who opens `/login` is redirected to home; avoid redirect
+  loops with an explicit state (`checking | signedIn | signedOut`).
+- Don't carry the token in the URL or in params; the session lives in SecureStore.
 
-## Deep links: configuración operativa
+## Deep links: operational configuration
 
-- **Scheme propio** (`myapp://`), **universal links** (`https://myapp.example/...`)
-  y **App Links** documentados en el proyecto.
-- `app.config.ts`/`app.json` (Expo Router) con `scheme`, `associatedDomains` (iOS)
-  y `intentFilters` (Android); no dupliques configuración en dos sitios.
-- Para universal links/App Links publica y verifica `apple-app-site-association`
-  (iOS) y `.well-known/assetlinks.json` (Android) en el dominio; comprueba la
-  verificación con las herramientas del sistema, no asumas que "ya funciona".
-- `Linking.createURL`/`getInitialURL` para cold start; si la app ya está abierta,
-  el listener de URL debe navegar sin remontar la app.
-- Llega con back stack coherente: un link a `/projects/42` debe dejar atrás
-  `tabs → projects → project 42`, no cerrar la app al dar atrás.
-- Deep links desde notificaciones/push usan el mismo validador de rutas y
-  permisos; el payload se valida antes de navegar.
-- Prueba con la app cerrada (cold start), en background y en foreground, en iOS y
-  Android; documenta URLs de prueba por entorno.
+- **Own scheme** (`myapp://`), **universal links** (`https://myapp.example/...`)
+  and **App Links** documented in the project.
+- `app.config.ts`/`app.json` (Expo Router) with `scheme`, `associatedDomains` (iOS)
+  and `intentFilters` (Android); don't duplicate configuration in two places.
+- For universal links/App Links publish and verify `apple-app-site-association`
+  (iOS) and `.well-known/assetlinks.json` (Android) on the domain; check
+  verification with the system tools, don't assume "it already works".
+- `Linking.createURL`/`getInitialURL` for cold start; if the app is already open,
+  the URL listener must navigate without remounting the app.
+- Arrive with a coherent back stack: a link to `/projects/42` must leave behind
+  `tabs → projects → project 42`, not close the app on going back.
+- Deep links from notifications/push use the same route and permission
+  validator; the payload is validated before navigating.
+- Test with the app closed (cold start), in background and in foreground, on iOS and
+  Android; document test URLs per environment.
 
-## Estado, back y protección
+## State, back and protection
 
-- Conserva el estado de cada tab al alternar (no remontes sin motivo); el scroll
-  de la lista puede restaurarse al volver del detalle.
-- `useLocalSearchParams` (o params tipados del navigator) con fallback cuando el
-  param falta o es inválido.
-- Sheet/modal con ruta propia (`presentation: 'modal'`/`'formSheet'` si el router
-  lo soporta) para flujos profundos; los sheets de tarea corta pueden no tener
-  ruta si no necesitan deep link.
-- Protección de cambios sin guardar: `usePreventRemove`/guard del navigator con
-  confirmación accesible; no uses `BackHandler` para bloquear el back sistemático
-  sin motivo.
-- `BackHandler` solo para confirmación/limpieza real; en Android respeta el
-  predictive back y no lo secuestres.
-- Restauración de estado de navegación si el sistema mata la app en segundo plano
-  (si el proyecto lo soporta): hidrata sin duplicar stack.
+- Keep each tab's state when switching (don't remount without a reason); the list
+  scroll can be restored when returning from detail.
+- `useLocalSearchParams` (or typed navigator params) with a fallback when the
+  param is missing or invalid.
+- Sheet/modal with its own route (`presentation: 'modal'`/`'formSheet'` if the router
+  supports it) for deep flows; short-task sheets may not have a route if they don't need a deep link.
+- Unsaved changes protection: `usePreventRemove`/navigator guard with
+  accessible confirmation; don't use `BackHandler` to block system back
+  without a reason.
+- `BackHandler` only for real confirmation/cleanup; on Android respect
+  predictive back and don't hijack it.
+- Navigation state restoration if the system kills the app in the background
+  (if the project supports it): hydrate without duplicating the stack.
 
-## Seguridad de enlaces
+## Link security
 
-- Trata cualquier URL entrante como no confiable: esquema permitido, host
-  permitido, ruta en whitelist.
-- No abras WebViews ni URLs externas desde un deep link sin confirmación; valida
-  antes de `Linking.openURL`.
-- No incluyas tokens, PII ni secretos en la URL; si un enlace de auth lleva un
-  código temporal, valídalo y cadúcalo.
-- Detalle en [`seguridad-privacidad.md`](seguridad-privacidad.md).
+- Treat any incoming URL as untrusted: allowed scheme, allowed host,
+  whitelisted route.
+- Don't open WebViews or external URLs from a deep link without confirmation; validate
+  before `Linking.openURL`.
+- Don't include tokens, PII or secrets in the URL; if an auth link carries a
+  temporary code, validate it and expire it.
+- Details in [`seguridad-privacidad.md`](seguridad-privacidad.md).
 
-## Ejemplo de configuración
+## Configuration example
 
 ```ts
-// app.config.ts (extracto)
+// app.config.ts (excerpt)
 export default {
   expo: {
     scheme: 'myapp',
@@ -97,7 +96,7 @@ export default {
 ```
 
 ```tsx
-// app/(app)/_layout.tsx (extracto)
+// app/(app)/_layout.tsx (excerpt)
 export default function ProtectedLayout() {
   const { status } = useSession();
   if (status === 'checking') return <SplashGate />;
@@ -108,16 +107,16 @@ export default function ProtectedLayout() {
 }
 ```
 
-- Usa la API real de tu versión de Expo Router/React Navigation; los nombres de
-  los ejemplos son orientativos.
-- Enlaza el código anterior con la gestión de sesión de [`auth-y-sesion.md`](auth-y-sesion.md).
+- Use the real API of your Expo Router/React Navigation version; the names in
+  the examples are illustrative.
+- Link the code above with session management in [`auth-y-sesion.md`](auth-y-sesion.md).
 
-## Pruebas y checklist
+## Testing and checklist
 
-- [ ] Rutas reales, params tipados y validados; `notFound`/vacío con salida.
-- [ ] Guard de sesión/permiso en layout; splash durante hidratación; sin bucles.
-- [ ] `scheme`, universal links/App Links configurados y verificados en dominio.
-- [ ] Cold start, background y foreground probados en ambas plataformas.
-- [ ] Back stack coherente en deep links y sheets/modales con ruta.
-- [ ] Cambios sin guardar protegidos; back del sistema funcionando.
-- [ ] URLs entrantes validadas; sin secretos/PII en la URL.
+- [ ] Real routes, typed and validated params; `notFound`/empty with an exit.
+- [ ] Session/permission guard in layout; splash during hydration; no loops.
+- [ ] `scheme`, universal links/App Links configured and verified on the domain.
+- [ ] Cold start, background and foreground tested on both platforms.
+- [ ] Coherent back stack on deep links and sheets/modals with a route.
+- [ ] Unsaved changes protected; system back working.
+- [ ] Incoming URLs validated; no secrets/PII in the URL.

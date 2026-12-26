@@ -1,17 +1,17 @@
-# Recetas de código
+# Code recipes
 
-Snippets de referencia para los cinco patrones de `patrones-interaccion.md` y su
-capa táctil. Son orientativos: adáptalos a la versión de las librerías y a los
-tokens del proyecto. Las plantillas completas están en `assets/`.
+Reference snippets for the five patterns in `patrones-interaccion.md` and their
+touch layer. They are guidance only: adapt them to the library version and to the
+project's tokens. The complete templates are in `assets/`.
 
-Dependencias de referencia: `react-native-reanimated`,
+Reference dependencies: `react-native-reanimated`,
 `react-native-gesture-handler`, `@gorhom/bottom-sheet`, `expo-haptics`,
-`react-native-safe-area-context`, `expo-router` o `@react-navigation/native`.
+`react-native-safe-area-context`, `expo-router` or `@react-navigation/native`.
 
-## Base: tokens, haptics y TactilePressable
+## Base: tokens, haptics and TactilePressable
 
-Usa `assets/tokens.ts`, `assets/haptics.ts` y `assets/tactile-pressable.tsx`
-tal cual o adaptados. El press feedback es:
+Use `assets/tokens.ts`, `assets/haptics.ts` and `assets/tactile-pressable.tsx`
+as is or adapted. The press feedback is:
 
 ```tsx
 // onPressIn: withTiming(1, { duration: 90 })
@@ -19,8 +19,8 @@ tal cual o adaptados. El press feedback es:
 // transform: scale(1 - pressed * 0.03), opacity: 1 - pressed * 0.08
 ```
 
-`TactilePressable` ya aplica el haptic en `onPress` y respeta `disabled`,
-`accessibilityState` y reduced motion.
+`TactilePressable` already applies the haptic in `onPress` and respects `disabled`,
+`accessibilityState` and reduced motion.
 
 ## 01. Tab Bar item
 
@@ -54,9 +54,9 @@ function TabItem({
 }
 ```
 
-- El contenedor de la barra respeta `Math.max(insets.bottom, 8)`.
-- Activo: `color: accent` + indicador; inactivo: `inkSecondary`.
-- No pongas haptic cuando el tab ya está activo.
+- The bar container respects `Math.max(insets.bottom, 8)`.
+- Active: `color: accent` + indicator; inactive: `inkSecondary`.
+- Do not fire a haptic when the tab is already active.
 
 ## 02. Bottom sheet
 
@@ -81,10 +81,10 @@ const sheetRef = useRef<BottomSheet>(null);
       <TactilePressable
         haptic="light"
         accessibilityRole="button"
-        accessibilityLabel="Cerrar"
+        accessibilityLabel="Close"
         onPress={() => sheetRef.current?.close()}
       >
-        {/* icono de cerrar */}
+        {/* close icon */}
       </TactilePressable>
     </View>
     {children}
@@ -92,10 +92,10 @@ const sheetRef = useRef<BottomSheet>(null);
 </BottomSheet>
 ```
 
-- Envuelve la app en `GestureHandlerRootView` y ten Reanimated configurado.
-- Alternativa accesible al arrastre: botón de cerrar + back del sistema.
-- El contenido scrolleable va dentro del sheet (FlatList/ScrollView propio).
-- Al cerrar, devuelve el foco al disparador.
+- Wrap the app in `GestureHandlerRootView` and have Reanimated configured.
+- Accessible alternative to drag: a close button + the system back.
+- Scrollable content goes inside the sheet (its own FlatList/ScrollView).
+- On close, return focus to the trigger.
 
 ## 03. Swipe Cards
 
@@ -138,19 +138,19 @@ function SwipeCard({ onDecide }: { onDecide: (d: 'accept' | 'reject') => void })
   return (
     <GestureDetector gesture={pan}>
       <Animated.View style={[styles.card, animatedStyle]}>
-        {/* contenido */}
+        {/* content */}
       </Animated.View>
     </GestureDetector>
   );
 }
 ```
 
-- Los botones aceptar/rechazar son obligatorios como alternativa accesible y
-  para usuarios de lector de pantalla.
-- Anuncia la carta y su posición ("Carta 2 de 8"); tras decidir, enfoca la
-  siguiente o los botones.
-- Reduced motion: sin rotación; transición de fade/deslizamiento corto.
-- Mantén el mazo en `FlatList`/`View` con solo la carta superior animada.
+- The accept/reject buttons are mandatory as an accessible alternative and
+  for screen reader users.
+- Announce the card and its position ("Card 2 of 8"); after deciding, focus the
+  next one or the buttons.
+- Reduced motion: no rotation; short fade/slide transition.
+- Keep the deck in a `FlatList`/`View` with only the top card animated.
 
 ## 04. Onboarding Carousel
 
@@ -165,7 +165,7 @@ function Onboarding({ slides }: { slides: Slide[] }) {
     setIndex(clamped);
     void playHaptic('selection');
     AccessibilityInfo.announceForAccessibility(
-      `Paso ${clamped + 1} de ${slides.length}`,
+      `Step ${clamped + 1} of ${slides.length}`,
     );
   };
 
@@ -208,23 +208,23 @@ function Onboarding({ slides }: { slides: Slide[] }) {
         <TactilePressable
           haptic="light"
           accessibilityRole="button"
-          accessibilityLabel="Saltar"
+          accessibilityLabel="Skip"
           onPress={() => goTo(slides.length - 1)}
         >
-          <Text style={styles.secondary}>Saltar</Text>
+          <Text style={styles.secondary}>Skip</Text>
         </TactilePressable>
       ) : null}
       <TactilePressable
         haptic="medium"
         accessibilityRole="button"
-        accessibilityLabel={index === slides.length - 1 ? 'Empezar' : 'Siguiente'}
+        accessibilityLabel={index === slides.length - 1 ? 'Get started' : 'Next'}
         onPress={() =>
           index === slides.length - 1 ? onDone() : goTo(index + 1)
         }
         style={styles.primary}
       >
         <Text style={styles.primaryLabel}>
-          {index === slides.length - 1 ? 'Empezar' : 'Siguiente'}
+          {index === slides.length - 1 ? 'Get started' : 'Next'}
         </Text>
       </TactilePressable>
     </View>
@@ -232,10 +232,10 @@ function Onboarding({ slides }: { slides: Slide[] }) {
 }
 ```
 
-- Máximo 3 páginas; "Saltar" visible; sin autoplay.
-- Los dots son decorativos para el lector (`accessibilityElementsHidden`) y
-  siempre hay botones de avance.
-- Persiste el completado para no repetir el onboarding.
+- Maximum 3 pages; "Skip" visible; no autoplay.
+- The dots are decorative for the screen reader (`accessibilityElementsHidden`) and
+  there are always advance buttons.
+- Persist completion so the onboarding is not repeated.
 
 ## 05. Floating Action Button
 
@@ -255,17 +255,17 @@ function Fab({ onPress, icon, label }: { onPress: () => void; icon: React.ReactN
 }
 ```
 
-- Un solo FAB por pantalla; 56 dp; margen 16–24 sobre la safe area/tab bar.
-- Posición: esquina inferior derecha; por encima de snackbars y del teclado.
-- Si expande un speed dial: 2–4 hijos etiquetados, `accessibilityState` expanded
-  en el disparador, `Escape`/tap fuera cierra y devuelve foco.
-- No dupliques la acción en un botón primario visible de la misma pantalla.
+- A single FAB per screen; 56 dp; 16–24 margin above the safe area/tab bar.
+- Position: bottom right corner; above snackbars and the keyboard.
+- If it expands a speed dial: 2–4 labeled children, `accessibilityState` expanded
+  on the trigger, `Escape`/tap outside closes and returns focus.
+- Do not duplicate the action in a visible primary button on the same screen.
 
-## Comprobación rápida
+## Quick check
 
-- [ ] Press feedback en todos los controles (misma física que `tacto.md`).
-- [ ] Haptic según `HAPTIC_MAP`; nada en scroll/disabled.
-- [ ] Alternativa accesible en cada gesto (sheet, swipe, carousel).
-- [ ] Safe areas e insets en tab bar, sheet, carousel y FAB.
-- [ ] Reduced motion probado.
-- [ ] Listas virtualizadas y solo lo necesario animado en el hilo UI.
+- [ ] Press feedback on every control (same physics as `tacto.md`).
+- [ ] Haptic according to `HAPTIC_MAP`; nothing on scroll/disabled.
+- [ ] Accessible alternative for each gesture (sheet, swipe, carousel).
+- [ ] Safe areas and insets on tab bar, sheet, carousel and FAB.
+- [ ] Reduced motion tested.
+- [ ] Virtualized lists and only what is necessary animated on the UI thread.

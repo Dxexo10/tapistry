@@ -1,100 +1,100 @@
-# Build, release y tiendas
+# Build, release and stores
 
-Construir la pantalla es la mitad; publicar sin romper la app es la otra. Define
-entornos, versionado, credenciales y políticas de actualización antes del primer
-release, y automatiza lo repetible. La base de rendimiento está en
-`rendimiento.md`; permisos en `permisos-y-capacidades.md`.
+Building the screen is half the work; publishing without breaking the app is the other half. Define
+environments, versioning, credentials and update policies before the first
+release, and automate what is repeatable. The performance baseline is in
+`rendimiento.md`; permissions in `permisos-y-capacidades.md`.
 
-## Configuración y entornos
+## Configuration and environments
 
-- Usa `app.config.ts` (no solo `app.json`) y define un entorno por perfil
-  (`development`, `preview`, `production`): bundle id/applicationId, nombre, scheme,
-  URLs de API, deep links y flags.
-- Claves y secretos de API que no pueden ir en el cliente viven en el backend;
-  las variables públicas de Expo se inyectan en build y **no** son secretos.
-  Guarda secretos de build en EAS Secrets/CI vault, no en el repo.
-- Versionado: `version` visible (semver) + `ios.buildNumber`/`android.versionCode`
-  incrementados por build; configura `runtimeVersion`/política de compatibilidad
-  si usas actualizaciones OTA.
-- Fija la versión de Expo SDK/RN y revisa `expo doctor`/`npx expo install --check`;
-  no actualices SDK y publices en el mismo cambio sin probar.
-- Credenciales: EAS maneja certificados/provisioning y keystore; si son manuales,
-  documenta dónde viven y rota cuando toque. Nunca subas `.p12`/`.jks` al repo.
+- Use `app.config.ts` (not just `app.json`) and define one environment per profile
+  (`development`, `preview`, `production`): bundle id/applicationId, name, scheme,
+  API URLs, deep links and flags.
+- API keys and secrets that cannot live on the client live in the backend;
+  public Expo variables are injected at build time and are **not** secrets.
+  Store build secrets in EAS Secrets/CI vault, not in the repo.
+- Versioning: visible `version` (semver) + `ios.buildNumber`/`android.versionCode`
+  incremented per build; configure `runtimeVersion`/compatibility policy
+  if you use OTA updates.
+- Pin the Expo SDK/RN version and check `expo doctor`/`npx expo install --check`;
+  do not upgrade the SDK and publish in the same change without testing.
+- Credentials: EAS handles certificates/provisioning and keystore; if they are manual,
+  document where they live and rotate when due. Never commit `.p12`/`.jks` to the repo.
 
-## EAS Build y Submit
+## EAS Build and Submit
 
-- Perfiles EAS típicos: `development` (development client), `preview` (distribución
-  interna/TestFlight/Internal track), `production` (tiendas). Un perfil, un canal
-  EAS Update.
-- `eas build` en local/CI reproducible; limpia caché si un build falla por deps y
-  registra logs de fallo.
-- `eas submit` a App Store Connect/Play Console; usa internal testing/staged rollout
-  antes de 100 %; prueba el binario exacto que subes (no solo dev/preview).
-- Firma y credenciales: verifica expiración y perfiles; deja instrucciones para
-  rotar y recuperar.
-- Conecta el build a CI (tag/rama) y guarda el artefacto/enlace; evita builds
-  manuales sin trazabilidad.
+- Typical EAS profiles: `development` (development client), `preview` (internal
+  distribution/TestFlight/Internal track), `production` (stores). One profile, one
+  EAS Update channel.
+- `eas build` reproducible locally/CI; clear the cache if a build fails due to deps and
+  record failure logs.
+- `eas submit` to App Store Connect/Play Console; use internal testing/staged rollout
+  before 100%; test the exact binary you upload (not just dev/preview).
+- Signing and credentials: verify expiration and profiles; leave instructions to
+  rotate and recover.
+- Connect the build to CI (tag/branch) and keep the artifact/link; avoid manual
+  builds without traceability.
 
 ## EAS Update / OTA
 
-- Solo actualiza JS y assets compatibles con el binario nativo; si cambias módulos
-  nativos/dependencias nativas, necesitas build nuevo.
-- Versiónalo por canal (`production`, `staging`), prueba en staging con el mismo
-  `runtimeVersion` y promueve; documenta cómo **revertir** una actualización.
-- No envíes OTA que cambien lógica de negocio sin tests; verifica que la app
-  arranca y que el splash/ErrorBoundary cubre fallos.
-- Comprueba que el usuario ve la versión que espera; evita forzar update sin
-  explicar si es crítica ("Esta versión necesita actualizarse").
+- Only update JS and assets compatible with the native binary; if you change
+  native modules/native dependencies, you need a new build.
+- Version it per channel (`production`, `staging`), test in staging with the same
+  `runtimeVersion` and promote; document how to **roll back** an update.
+- Do not ship OTA updates that change business logic without tests; verify that the app
+  launches and that the splash/ErrorBoundary covers failures.
+- Make sure the user sees the version they expect; avoid forcing an update without
+  explaining whether it is critical ("This version needs to update").
 
-## Iconos, splash y assets
+## Icons, splash and assets
 
-- Iconos en todos los tamaños del sistema; Android adaptive icon con
-  foreground/background/monochrome; iOS sin transparencia y sin alfa donde no se
-  permite.
-- Splash/logo por tema si el brief lo pide; coincide con `expo-splash-screen` y el
-  fondo inicial (ver `tema-y-sistema.md`).
-- Assets fuente (SVG/PNG grandes) fuera del bundle si no se usan; imágenes de
-  tienda comprimidas y correctas.
+- Icons at all system sizes; Android adaptive icon with
+  foreground/background/monochrome; iOS without transparency and without alpha where it is not
+  allowed.
+- Splash/logo per theme if the brief asks for it; match `expo-splash-screen` and the
+  initial background (see `tema-y-sistema.md`).
+- Source assets (large SVG/PNG) out of the bundle if unused; store images
+  compressed and correct.
 
-## Tiendas, privacidad y cumplimiento
+## Stores, privacy and compliance
 
-- **App Store:** capturas por tamaño obligatorio, descripción, keywords, política
-  de privacidad pública, datos de contacto; `PrivacyInfo.xcprivacy` (privacy
-  manifest) con dominios/reasons de APIs; Tracking Transparency si hay tracking y
-  ATT declarado.
-- **Play Store:** Data Safety, declaración de permisos sensibles (ubicación,
-  notificaciones, cámara, etc.) coherente con la matriz de permisos; target SDK
-  exigido por la tienda; famílias si aplica; Play Integrity si corresponde.
-- Revisa guidelines de revisión (metadata engañosa, permisos sin justificar, login
-  obligatorio sin demo account si aplica). Prepara cuenta demo/reviewer notes.
-- Copy y capturas representan la app real: sin promesas ni cifras inventadas.
-- Revisa strings de permisos localizados (ver `i18n-rtl.md`) y justificación de
-  cada permiso.
-- Documenta en privacy policy qué sale del dispositivo y cómo se borra la cuenta.
+- **App Store:** screenshots for required sizes, description, keywords, public
+  privacy policy, contact data; `PrivacyInfo.xcprivacy` (privacy
+  manifest) with domains/reasons for APIs; Tracking Transparency if there is tracking and
+  ATT declared.
+- **Play Store:** Data Safety, declaration of sensitive permissions (location,
+  notifications, camera, etc.) consistent with the permissions matrix; target SDK
+  required by the store; families where applicable; Play Integrity where applicable.
+- Review the review guidelines (misleading metadata, unjustified permissions, mandatory
+  login without a demo account if applicable). Prepare a demo account/reviewer notes.
+- Copy and screenshots represent the real app: no invented promises or figures.
+- Review localized permission strings (see `i18n-rtl.md`) and the justification of
+  each permission.
+- Document in the privacy policy what leaves the device and how the account is deleted.
 
-## Verificación antes de publicar
+## Verification before publishing
 
-- [ ] Build de **release** probado en dispositivo físico iOS/Android, no solo dev.
-- [ ] Iconos/splash/status bar/edge-to-edge correctos en ambos temas.
-- [ ] Deep links/universal links/App Links verificados en el dominio de producción
-      (AASA/assetlinks desplegados); probados cold start/foreground.
-- [ ] Push real con credenciales APNs/FCM de producción; canales Android/categorías
-      iOS (ver `notificaciones-y-permisos.md`).
-- [ ] Crash reporting con símbolos/source maps; un crash de prueba aparece legible.
-- [ ] Permisos y strings justificados en tiendas; privacy manifest/Data Safety al día.
-- [ ] Actualización OTA probada y rollback documentado.
-- [ ] `app.json`/`app.config.ts` sin secretos; repo sin certificados/keystores.
-- [ ] `expo doctor`/chequeos de versiones limpios; tamaño del bundle dentro del
-      presupuesto (`rendimiento.md`).
-- [ ] Checklist manual de tacto/accesibilidad de `testing.md` superado.
-- [ ] Plan de staged rollout, monitoreo de crashes y criterio de pausa/rollback.
+- [ ] **Release** build tested on a physical iOS/Android device, not just dev.
+- [ ] Icons/splash/status bar/edge-to-edge correct in both themes.
+- [ ] Deep links/universal links/App Links verified on the production domain
+      (AASA/assetlinks deployed); tested on cold start/foreground.
+- [ ] Real push with production APNs/FCM credentials; Android channels/iOS
+      categories (see `notificaciones-y-permisos.md`).
+- [ ] Crash reporting with symbols/source maps; a test crash appears readable.
+- [ ] Permissions and strings justified in the stores; privacy manifest/Data Safety up to date.
+- [ ] OTA update tested and rollback documented.
+- [ ] `app.json`/`app.config.ts` without secrets; repo without certificates/keystores.
+- [ ] `expo doctor`/version checks clean; bundle size within
+      budget (`rendimiento.md`).
+- [ ] Manual touch/accessibility checklist from `testing.md` passed.
+- [ ] Staged rollout plan, crash monitoring and pause/rollback criteria.
 
-## Qué evitar
+## What to avoid
 
-- Subir a tiendas un build no probado en dispositivo físico o con credenciales de
-  desarrollo.
-- Guardar secretos/certificados en el repo o en variables `EXPO_PUBLIC_*`.
-- Mezclar OTA con cambios nativos sin subir versión de runtime.
-- Declarar permisos/datos que la app no usa o incompletos en Data Safety/ATT.
-- Capturas de otra versión o pantallas ficticias.
-- Publicar 100 % a todos sin staging ni canal interno.
+- Uploading to stores a build not tested on a physical device or with
+  development credentials.
+- Storing secrets/certificates in the repo or in `EXPO_PUBLIC_*` variables.
+- Mixing OTA with native changes without bumping the runtime version.
+- Declaring permissions/data the app does not use or declaring them incompletely in Data Safety/ATT.
+- Screenshots from another version or fictitious screens.
+- Publishing 100% to everyone without staging or an internal channel.

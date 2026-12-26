@@ -1,4 +1,4 @@
-// Tokens de referencia (preset tinta-minimal). Sustituye por los del proyecto.
+// Reference tokens (tinta-minimal preset). Replace with your project's.
 export const tokens = {
   color: {
     background: '#F7F7F5',

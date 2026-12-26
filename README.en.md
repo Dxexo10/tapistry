@@ -86,7 +86,7 @@ cmd skills add Dxexo10/tapistry --global
 
 Optimized for **React Native + Expo + TypeScript** (Reanimated, Gesture Handler,
 FlashList, expo-haptics, RNTL, Maestro/Detox). The touch, token, accessibility and
-pattern principles apply to any mobile platform; see "Alcance y stack" in `SKILL.md`.
+pattern principles apply to any mobile platform; see "Scope and stack" in `SKILL.md`.
 
 ## Quick start
 

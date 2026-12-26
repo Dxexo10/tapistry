@@ -1,106 +1,109 @@
-# Plataforma iOS y Android
+# iOS and Android platform
 
-Las convenciones nativas forman parte del tacto: un usuario siente que una app
-"es correcta" cuando respeta las reglas de su sistema. Comparte la mayor parte
-del diseño y adapta solo lo que el sistema espera. La ley de Jakob (preferir lo
-familiar) está detallada en [`leyes-ux.md`](leyes-ux.md).
+Native conventions are part of the feel: a user feels an app "is right" when it
+respects their system's rules. Share most of the design and adapt only what the
+system expects. Jakob's law (prefer the familiar) is detailed in
+[`leyes-ux.md`](leyes-ux.md).
 
-## Tabla comparativa
+## Comparison table
 
-| Aspecto | iOS (HIG) | Android (Material 3) |
+| Aspect | iOS (HIG) | Android (Material 3) |
 | --- | --- | --- |
-| Fuente | Del sistema | Del sistema |
-| Target mínimo | 44 pt | 48 dp |
-| Estado pressed | Cambio de opacidad/tono; sin ripple | Ripple nativo (`android_ripple`) + estado |
-| Back | Swipe desde el borde + botón back | Botón/gesto back + predictive back |
-| Transición | Push/pop lateral | Fade / shared axis |
-| Header | Título centrado o large title | Título a la izquierda |
+| Font | System font | System font |
+| Minimum target | 44 pt | 48 dp |
+| Pressed state | Opacity/tone change; no ripple | Native ripple (`android_ripple`) + state |
+| Back | Edge swipe + back button | Back button/gesture + predictive back |
+| Transition | Lateral push/pop | Fade / shared axis |
+| Header | Centered title or large title | Left-aligned title |
 | Haptics | `UIImpactFeedbackGenerator`/selection/notification | `HapticFeedbackConstants`/vibration API |
-| Barras | Safe area notch + home indicator (34 pt) | Edge-to-edge API 35+; insets de sistema |
-| Elevación | Sombra sutil | Tonos dinámicos/elevation; evita imitar sombras iOS |
-| Picker | Wheel/sheet | Bottom sheet / diálogo M3 |
-| Superficies | Claras, separadores finos | Tonal surfaces; bordes sutiles |
+| Bars | Safe area notch + home indicator (34 pt) | Edge-to-edge API 35+; system insets |
+| Elevation | Subtle shadow | Dynamic tones/elevation; avoid imitating iOS shadows |
+| Picker | Wheel/sheet | M3 bottom sheet / dialog |
+| Surfaces | Light, thin separators | Tonal surfaces; subtle borders |
 
 ## iOS
 
-- Respeta el swipe-back de borde; no añadas overlays que lo bloqueen.
-- Large title en pantallas de nivel superior si el producto lo permite; colapsa al
-  scrollear.
-- Sheet con detents (`medium`/`large`), grabber visible y swipe para cerrar.
-- Contenido bajo el home indicator con inset; barra de acción sobre la safe area.
-- Límites de selección/texto: usa `selectable` con intención, no por defecto.
-- Haptics discretos; el usuario iOS espera trayectoria física y poco ruido.
+- Respect the edge swipe-back; don't add overlays that block it.
+- Large title on top-level screens if the product allows it; collapse on scroll.
+- Sheet with detents (`medium`/`large`), visible grabber and swipe to close.
+- Content under the home indicator with an inset; action bar over the safe area.
+- Selection/text limits: use `selectable` intentionally, not by default.
+- Discreet haptics; the iOS user expects physical trajectory and little noise.
 
 ## Android
 
-- **Edge-to-edge** (API 35+): consume insets (`useSafeAreaInsets`) en barras y
-  contenido; no pintes texto bajo la barra de estado/navegación sin padding.
-- Ripple en superficies táctiles: `Pressable.android_ripple` o Material `Button`;
-  combínalo con el press state de escala si el proyecto lo hace, sin duplicar ruido.
-- Predictive back/gesture: no interceptes `BackHandler` salvo confirmación real;
-  anima la salida si puedes (predictive back).
-- Material 3: superficies tonales, corners consistentes, tipografía Roboto; color
-  dinámico opcional solo si el proyecto lo pide.
-- Bottom sheet M3 para tareas cortas; diálogo M3 para confirmación.
-- La barra de navegación/gesto de sistema se respeta con padding inferior.
+- **Edge-to-edge** (API 35+): consume insets (`useSafeAreaInsets`) in bars and
+  content; don't paint text under the status/navigation bar without padding.
+- Ripple on touch surfaces: `Pressable.android_ripple` or Material `Button`;
+  combine it with the scale press state if the project does, without duplicating
+  noise.
+- Predictive back/gesture: don't intercept `BackHandler` except for real
+  confirmation; animate the exit if you can (predictive back).
+- Material 3: tonal surfaces, consistent corners, Roboto typography; optional
+  dynamic color only if the project asks for it.
+- M3 bottom sheet for short tasks; M3 dialog for confirmation.
+- The system navigation/gesture bar is respected with bottom padding.
 
-## Código compartido
+## Shared code
 
-- Usa `Platform.select` **solo** para diferencias reales de comportamiento (back,
-  ripple, haptics, insets); no para crear dos apps con pieles distintas.
-- Tokens y sistema visual compartidos; variantes por plataforma solo cuando la
-  convención lo exige.
-- Detecta plataforma en archivos `*.ios.tsx`/`*.android.tsx` si el comportamiento
-  diverge mucho; mantén la API común del componente.
-- Fuentes: usa el sistema; si la marca exige una fuente propia, empaquétala y
-  pruébala con Dynamic Type y Android.
+- Use `Platform.select` **only** for real behavior differences (back, ripple,
+  haptics, insets); not to create two apps with different skins.
+- Shared tokens and visual system; platform variants only when the convention
+  demands it.
+- Detect the platform in `*.ios.tsx`/`*.android.tsx` files if the behavior
+  diverges a lot; keep the component's common API.
+- Fonts: use the system font; if the brand demands its own font, bundle it and
+  test it with Dynamic Type and Android.
 
-## Tamaños y orientación
+## Sizes and orientation
 
-- Diseña primero para 375–390 pt de ancho; verifica 320 (mínimo operable), 430 y,
-  si aplica, tablet.
-- Landscape solo si el producto lo soporta; si no, bloquea/ajusta con intención.
-- Prueba en pantallas pequeñas y con notch/islas (safe areas superiores).
+- Design first for 375–390 pt wide; verify 320 (minimum operable), 430 and, if
+  applicable, tablet.
+- Landscape only if the product supports it; if not, block/adjust intentionally.
+- Test on small screens and with notch/islands (top safe areas).
 
-## Teclado y entrada
+## Keyboard and input
 
-- iOS: `KeyboardAvoidingView` con `behavior="padding"`, `automaticallyAdjustKeyboardInsets`
-  en ScrollView; teclado no tapa el campo activo.
-- Android: ajuste nativo (`windowSoftInputMode="adjustResize"`) y edge-to-edge
-  considerado; prueba en ambos.
-- Selector de fecha/hora: usa nativo (wheel/calendario) o sheet coherente.
-- Comparte `inputMode`, `autoComplete` y `textContentType` correctos por plataforma.
+- iOS: `KeyboardAvoidingView` with `behavior="padding"`,
+  `automaticallyAdjustKeyboardInsets` in ScrollView; the keyboard doesn't cover
+  the active field.
+- Android: native adjustment (`windowSoftInputMode="adjustResize"`) and
+  edge-to-edge taken into account; test on both.
+- Date/time picker: use the native one (wheel/calendar) or a consistent sheet.
+- Share the right `inputMode`, `autoComplete` and `textContentType` per platform.
 
-## Permisos
+## Permissions
 
-- Pide permisos en contexto (cámara al escanear, ubicación al usar el mapa), con
-  explicación breve antes del diálogo del sistema.
-- Maneja denegado/no preguntar: explica cómo activarlo en Ajustes y ofrece un fallback.
-- No bloquees toda la app por un permiso opcional.
+- Ask for permissions in context (camera when scanning, location when using the
+  map), with a brief explanation before the system dialog.
+- Handle denied/never ask: explain how to enable it in Settings and offer a
+  fallback.
+- Don't block the whole app because of an optional permission.
 
-## Tablets, foldables y multiwindow
+## Tablets, foldables and multiwindow
 
-- **Breakpoints:** móvil compacto 320–430; tablet 768+; pantallas grandes 1024+.
-  El layout cambia de estructura (más columnas, paneles), no solo se estira.
-- Usa el **12-column grid** (`fundamentos-visuales.md`): en tablet reparte 6/6 o
-  4/4/4, márgenes 24–32 y ancho máximo de texto (680–720) y de dashboard (≈1200).
-- **Tablet:** considera layout de dos paneles (lista + detalle) si el dominio lo
-  pide; si no, una columna centrada con márgenes amplios.
-- **Foldable/multiwindow:** escucha `useWindowDimensions` y redimensiona sin
-  romper; evita asumir orientación fija; prueba plegado/desplegado y split-screen.
-- **Landscape:** si no hay diseño específico, mantén la tarea usable y no bloquees
-  la orientación sin razón; alturas no deben cortar contenido.
-- **Teclado/ratón externo:** foco visible, hover opcional discreto, targets que
-  siguen siendo táctiles; `Escape` cierra overlays.
-- En Android, edge-to-edge y barras siguen aplicando; en tablet comprueba insets
-  laterales (algunos dispositivos los usan para navegación).
+- **Breakpoints:** compact mobile 320–430; tablet 768+; large screens 1024+.
+  The layout changes structure (more columns, panels), it doesn't just stretch.
+- Use the **12-column grid** (`fundamentos-visuales.md`): on tablet split 6/6 or
+  4/4/4, margins 24–32 and max width for text (680–720) and dashboard (≈1200).
+- **Tablet:** consider a two-panel layout (list + detail) if the domain asks for
+  it; if not, a centered column with wide margins.
+- **Foldable/multiwindow:** listen to `useWindowDimensions` and resize without
+  breaking; avoid assuming a fixed orientation; test folded/unfolded and
+  split-screen.
+- **Landscape:** if there is no specific design, keep the task usable and don't
+  block orientation without reason; heights must not cut off content.
+- **External keyboard/mouse:** visible focus, optional discreet hover, targets
+  that remain touch-friendly; `Escape` closes overlays.
+- On Android, edge-to-edge and bars still apply; on tablet check lateral insets
+  (some devices use them for navigation).
 
 ## Checklist
 
-- [ ] Target 44/48 y feedback pressed nativo en cada plataforma.
-- [ ] Back/swipe del sistema funciona sin bloqueos innecesarios.
-- [ ] Insets/safe areas correctos en ambas, incluido Android edge-to-edge.
-- [ ] Haptics coherentes con la plataforma.
-- [ ] Teclado no tapa campos en iOS ni Android.
-- [ ] Header/transiciones respetan convenciones nativas.
-- [ ] Permisos pedidos en contexto y con fallback.
+- [ ] 44/48 target and native pressed feedback on each platform.
+- [ ] System back/swipe works without unnecessary blocks.
+- [ ] Correct insets/safe areas on both, including Android edge-to-edge.
+- [ ] Haptics consistent with the platform.
+- [ ] Keyboard doesn't cover fields on iOS or Android.
+- [ ] Header/transitions respect native conventions.
+- [ ] Permissions requested in context and with a fallback.

@@ -1,77 +1,81 @@
-# Media y archivos
+# Media and files
 
-Elegir, ver, grabar y subir media es donde más apps móviles fallan en UX: permisos
-sin contexto, imágenes enormes en memoria, subidas sin feedback y reproductores que
-siguen sonando al salir. Trata cada archivo como una tarea con estados, no como un
-botón mágico.
+Choosing, viewing, recording and uploading media is where most mobile apps fail in
+UX: permissions without context, huge images in memory, uploads with no feedback
+and players that keep playing on exit. Treat each file as a task with states, not
+as a magic button.
 
-## Seleccionar imágenes y cámara
+## Selecting images and camera
 
-- Usa el **picker nativo** (`expo-image-picker` o equivalente): galería, cámara o
-  ambos en un sheet claro ("Tomar foto", "Elegir de galería").
-- Pide permiso en contexto y con pre-explicación (ver `permisos-y-capacidades.md`);
-  si el permiso está bloqueado, ofrece enlace a Ajustes y una alternativa (p. ej.
-  elegir de galería si cámara está denegada).
-- Permite **selección múltiple** solo si el dominio la necesita; muestra el límite
-  y lo restante.
-- Compresión y recorte: comprime/redimensiona antes de subir (p. ej. lado máximo
-  1200–2000 px según uso, calidad 0.7–0.85, EXIF según política); recorte solo si
-  el encuadre es parte de la tarea y con preview clara.
-- Vista previa: miniatura con relación real, botón quitar accesible, estado "sin
-  adjuntos" con acción; no ocultes el error de un archivo inválido.
-- Formatos y límites: valida tipo/tamaño en cliente y servidor; explica el límite
-  antes de aceptar, no tras un fallo silencioso.
-- **Accesibilidad:** botón de adjuntar con label; cada miniatura con alt/descrípcion
-  ("Foto de fachada", "Recibo de enero"); el alt no es el nombre del archivo.
+- Use the **native picker** (`expo-image-picker` or equivalent): gallery, camera or
+  both in a clear sheet ("Take photo", "Choose from gallery").
+- Ask for the permission in context and with a pre-explanation (see
+  `permisos-y-capacidades.md`); if the permission is blocked, offer a link to
+  Settings and an alternative (e.g. choosing from the gallery if the camera is
+  denied).
+- Allow **multiple selection** only if the domain needs it; show the limit and
+  what remains.
+- Compression and cropping: compress/resize before uploading (e.g. max side
+  1200–2000 px depending on use, quality 0.7–0.85, EXIF per policy); crop only if
+  framing is part of the task and with a clear preview.
+- Preview: thumbnail with the real aspect ratio, accessible remove button, "no
+  attachments" state with an action; don't hide the error of an invalid file.
+- Formats and limits: validate type/size on client and server; explain the limit
+  before accepting, not after a silent failure.
+- **Accessibility:** attach button with a label; each thumbnail with alt/description
+  ("Photo of the facade", "January receipt"); the alt is not the file name.
 
-## Subir archivos
+## Uploading files
 
-- Estado por archivo: `queued → uploading → done | error`, visible con progreso y
-  opción **cancelar**; nunca subas sin feedback.
-- Conserva el archivo mientras reintenta; reintento manual en error y backoff; la
-  cancelación no pierde el resto de la cola.
-- Cola secuencial o limitada (2–3 concurrentes) para no saturar red/memoria; en
-  offline, encola o deshabilita con mensaje claro (ver `datos-y-estado.md`).
-- URL firmada/upload resumible si el backend lo permite; no reintentes desde cero
-  un archivo grande sin necesidad.
-- No dejes archivos temporales huérfanos; limpia caché temporal al terminar/cancelar.
-- Prepara la UI para reintento parcial: muestra "subido", "reintentar", "quitar".
+- State per file: `queued → uploading → done | error`, visible with progress and a
+  **cancel** option; never upload without feedback.
+- Keep the file while it retries; manual retry on error and backoff; cancellation
+  doesn't lose the rest of the queue.
+- Sequential or limited queue (2–3 concurrent) to avoid saturating network/memory;
+  offline, queue or disable it with a clear message (see `datos-y-estado.md`).
+- Signed URL/resumable upload if the backend allows it; don't restart a large file
+  from scratch unnecessarily.
+- Don't leave orphaned temporary files; clean up the temporary cache on
+  finish/cancel.
+- Prepare the UI for partial retry: show "uploaded", "retry", "remove".
 
-## Imágenes, video y audio
+## Images, video and audio
 
-- **Imágenes:** `expo-image` con `cachePolicy`/`recyclingKey`, tamaño servido real,
-  placeholder (blurhash/miniatura) y `contentFit` correcto; no uses el original en
-  listas; ver `rendimiento.md`.
-- **Video:** póster/primera frame, controles nativos si basta, sin autoplay con
-  sonido; pausa al salir de pantalla y al ir a background; libera el player al
-  desmontar; respeta reduced motion con pausa/control.
-- **Audio/grabación:** muestra estado (grabando/parado), duración y botón cancelar;
-  pide micrófono en contexto; no grabes en background sin necesidad y para al
-  desmontar; indica si el audio se envía a servidor (privacidad).
-- **Documentos:** `expo-document-picker` para archivos; comparte con share sheet
-  nativo (`Share`/share intent) en vez de reinventar; valida tipo/tamaño y muestra
-  nombre + icono.
-- **Caché y memoria:** no cargues varias imágenes originales grandes a la vez;
-  miniatura en lista, original solo en detalle; evita fugas de blob/URI tras
-  desmontar.
+- **Images:** `expo-image` with `cachePolicy`/`recyclingKey`, the real served size,
+  placeholder (blurhash/thumbnail) and correct `contentFit`; don't use the original
+  in lists; see `rendimiento.md`.
+- **Video:** poster/first frame, native controls if enough, no autoplay with sound;
+  pause on leaving the screen and when going to background; release the player on
+  unmount; respect reduced motion with pause/control.
+- **Audio/recording:** show the state (recording/stopped), duration and cancel
+  button; ask for the microphone in context; don't record in background
+  unnecessarily and stop on unmount; indicate whether the audio is sent to a
+  server (privacy).
+- **Documents:** `expo-document-picker` for files; share with the native share
+  sheet (`Share`/share intent) instead of reinventing it; validate type/size and
+  show name + icon.
+- **Cache and memory:** don't load several large original images at once;
+  thumbnail in lists, original only in detail; avoid blob/URI leaks after unmount.
 
-## Privacidad y seguridad
+## Privacy and security
 
-- Minimiza el acceso: photo picker/document picker antes que permisos completos.
-- No copies archivos sensibles a caché pública ni a logs; revisa metadatos EXIF si
-  pueden revelar ubicación.
-- Respeta la política de la app para capturas/portapapeles (ver
-  `seguridad-privacidad.md`); pide confirmación antes de compartir documentos
-  sensibles y no los envíes a dominios ajenos sin validar.
-- Muestra claramente qué archivo se envía y cuándo; no subas en background sin
-  indicación si el usuario espera control.
+- Minimize access: photo picker/document picker before full permissions.
+- Don't copy sensitive files to public cache or logs; review EXIF metadata if it
+  can reveal location.
+- Respect the app policy for screenshots/clipboard (see `seguridad-privacidad.md`);
+  ask for confirmation before sharing sensitive documents and don't send them to
+  third-party domains without validating.
+- Clearly show what file is sent and when; don't upload in the background without
+  indication if the user expects control.
 
-## Pruebas y checklist
+## Tests and checklist
 
-- [ ] Picker nativo con sheet cámara/galería/archivo; permiso contextual y fallback.
-- [ ] Compresión/redimensionado y límites validados en cliente y servidor.
-- [ ] Progreso por archivo, cancelar, reintento, cola y offline claros.
-- [ ] Miniatura con relación real, quitar accesible y alt/descripción.
-- [ ] Video/audio pausan al salir y liberan recursos; reduced motion respetado.
-- [ ] Document picker/share sheet nativos; sin caché pública de datos sensibles.
-- [ ] Probado con archivo grande, sin red, permiso denegado, lector y texto grande.
+- [ ] Native picker with a camera/gallery/file sheet; contextual permission and
+      fallback.
+- [ ] Compression/resizing and limits validated on client and server.
+- [ ] Per-file progress, cancel, retry, queue and offline states clear.
+- [ ] Thumbnail with real aspect ratio, accessible remove and alt/description.
+- [ ] Video/audio pause on exit and free resources; reduced motion respected.
+- [ ] Native document picker/share sheet; no public cache of sensitive data.
+- [ ] Tested with a large file, no network, denied permission, screen reader and
+      large text.

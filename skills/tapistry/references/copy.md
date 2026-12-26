@@ -1,77 +1,77 @@
-# Copy de interfaz móvil
+# Mobile interface copy
 
-La voz es sobria, directa y útil: cada texto dice qué pasa y qué puede hacer el
-usuario. El copy no adorna; orienta. Escribe en el idioma del producto (por defecto
-español en este repo).
+The voice is sober, direct and useful: every text says what's happening and what the
+user can do. Copy doesn't decorate; it guides. Write in the product's language (Spanish
+by default in this repo).
 
-## Principios
+## Principles
 
-- **Claro antes que ingenioso.** Si una frase puede leerse de dos formas, reescríbela.
-- **Verbo concreto en botones:** "Guardar cambios", "Crear proyecto", "Enviar
-  factura"; evita "Aceptar"/"OK" cuando existe una acción específica.
-- **Consistente:** el mismo concepto se llama igual en toda la app (no "ítem" y
-  "elemento" a la vez).
-- **Breve:** labels de 1–3 palabras si caben; explica solo lo necesario.
-- **Sin promesas ni cifras inventadas.** No inventes features, porcentajes ni testimonios.
-- **Sin gritar:** no uses mayúsculas en botones ni párrafos (salvo etiqueta de sección
-  cuando el estilo del producto lo permite).
+- **Clear before clever.** If a sentence can be read two ways, rewrite it.
+- **Concrete verb in buttons:** "Save changes", "Create project", "Send
+  invoice"; avoid "Accept"/"OK" when a specific action exists.
+- **Consistent:** the same concept is called the same throughout the app (not "item" and
+  "element" at the same time).
+- **Brief:** labels of 1–3 words if they fit; explain only what's necessary.
+- **No invented promises or figures.** Don't invent features, percentages or testimonials.
+- **No shouting:** don't use uppercase in buttons or paragraphs (except section labels
+  when the product's style allows it).
 
-## Botones y acciones
+## Buttons and actions
 
-- Label = resultado de la acción: "Guardar", "Reintentar", "Eliminar proyecto".
-- Destructivo: verbos explícitos + consecuencia; confirmación con el nombre del
-  objeto ("¿Eliminar este proyecto?").
-- Accesibilidad: `accessibilityLabel` puede ser más descriptivo que el label visible
-  ("Cerrar" → "Cerrar panel de filtros"), pero mismo significado.
-- Loading: mantén el label o cámbialo a "Guardando…" solo si el contexto lo necesita;
-  mantén el ancho.
-- Evita signos de exclamación y emoji en textos de sistema.
+- Label = result of the action: "Save", "Retry", "Delete project".
+- Destructive: explicit verbs + consequence; confirmation with the object's
+  name ("Delete this project?").
+- Accessibility: `accessibilityLabel` can be more descriptive than the visible label
+  ("Close" → "Close filters panel"), but same meaning.
+- Loading: keep the label or change it to "Saving…" only if the context needs it;
+  keep the width.
+- Avoid exclamation marks and emoji in system texts.
 
-## Estructura
+## Structure
 
-- Títulos: sustantivo o frase corta ("Proyectos", "Nuevo proyecto").
-- Subtítulos: una línea de contexto; no repitas el título.
-- Ayuda de campo: una frase imperativa o de formato ("2–20 caracteres").
-- Separadores: sentido, sin punto final si es etiqueta corta.
-- Fechas y números: formato local del proyecto, con unidad y sin ambigüedad.
+- Titles: noun or short phrase ("Projects", "New project").
+- Subtitles: one line of context; don't repeat the title.
+- Field help: one imperative or format sentence ("2–20 characters").
+- Separators: meaningful, no final period if it's a short label.
+- Dates and numbers: the project's local format, with unit and without ambiguity.
 
-## Errores
+## Errors
 
-- Explica **qué pasó** + **cómo recuperar**: "No se pudo guardar. Revisa la conexión
-  e inténtalo de nuevo."
-- Errores de campo: directos y junto al campo ("El correo no es válido").
-- Sin culpar al usuario ni jerga técnica; conserva el mensaje y el reintento.
-- Anuncia errores al lector de pantalla (`announceForAccessibility`/live region).
+- Explain **what happened** + **how to recover**: "Couldn't save. Check your connection
+  and try again."
+- Field errors: direct and next to the field ("The email isn't valid").
+- Without blaming the user or technical jargon; keep the message and the retry.
+- Announce errors to the screen reader (`announceForAccessibility`/live region).
 
-## Estados vacíos
+## Empty states
 
-- Qué está vacío + por qué/o en qué ayuda + una acción concreta.
-- Ej.: "Aún no hay proyectos. Crea el primero para empezar." + botón "Nuevo proyecto".
-- Sin "Sin resultados" desnudo: añade cómo recuperar (limpiar filtros, cambiar búsqueda).
-- Sin datos: nunca rellenes con cifras inventadas; si es demo, rótulo "datos de ejemplo".
+- What is empty + why/or what it helps with + a concrete action.
+- E.g.: "No projects yet. Create your first one to get started." + "New project" button.
+- No bare "No results": add how to recover (clear filters, change the search).
+- No data: never fill with invented figures; if it's a demo, label it "sample data".
 
-## Destructivos
+## Destructive actions
 
-- Confirma con una frase que describa lo que se perderá; acción destructiva en danger,
-  opción cancelar clara.
-- Si es posible, ofrece "Deshacer" en snackbar en lugar de solo confirmar.
-- Haptic `heavy` al confirmar; `success` si la acción se completa.
+- Confirm with a sentence that describes what will be lost; destructive action in danger,
+  clear cancel option.
+- If possible, offer "Undo" in a snackbar instead of only confirming.
+- `heavy` haptic on confirm; `success` if the action completes.
 
-## Cargando y éxito
+## Loading and success
 
-- Carga: skeleton/indicador con texto solo si tarda; no uses "Cargando..." en cada
-  listín.
-- Éxito: feedback visual breve; evita toast cuando el cambio ya es evidente en pantalla.
-- No inventes demoras artificiales; no ocultes errores con "Casi listo".
+- Loading: skeleton/indicator with text only if it's slow; don't use "Loading..." on every
+  list.
+- Success: brief visual feedback; avoid a toast when the change is already evident on screen.
+- Don't invent artificial delays; don't hide errors with "Almost done".
 
 ## Checklist
 
-- [ ] Botones con verbo y objeto concretos; consistentes.
-- [ ] Errores con causa y recuperación.
-- [ ] Vacíos con acción; sin resultados con cómo salir.
-- [ ] Labels visibles y accesibles coherentes; sin placeholder como label.
-- [ ] Sin mayúsculas grito, exclamaciones ni emoji en sistema.
-- [ ] Sin datos/cifras/promesas inventadas.
+- [ ] Buttons with concrete verb and object; consistent.
+- [ ] Errors with cause and recovery.
+- [ ] Empties with action; no results with how to get out.
+- [ ] Visible and accessible labels coherent; no placeholder as label.
+- [ ] No shouting uppercase, exclamation marks or emoji in system text.
+- [ ] No invented data/figures/promises.
 
-Para dirección RTL, formatos locales y longitudes de texto, ver
+For RTL direction, local formats and text lengths, see
 [`i18n-rtl.md`](i18n-rtl.md).

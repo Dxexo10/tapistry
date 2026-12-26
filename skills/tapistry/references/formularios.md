@@ -1,131 +1,131 @@
-# Formularios móviles
+# Mobile forms
 
-Un formulario móvil se diseña para ser completado con un pulgar, sin teclado
-externo, con interrupciones y con errores recuperables. Simple por defecto:
-etiqueta visible, un campo por fila, teclado correcto y validación que no
-castiga mientras escribes. El comportamiento del teclado está en
-[`teclado-y-formularios.md`](teclado-y-formularios.md). Las reglas de decisión,
-memoria y progreso están en [`leyes-ux.md`](leyes-ux.md).
+A mobile form is designed to be completed with a thumb, without an external
+keyboard, with interruptions and with recoverable errors. Simple by default:
+visible label, one field per row, correct keyboard and validation that doesn't
+punish while you type. Keyboard behavior is in
+[`teclado-y-formularios.md`](teclado-y-formularios.md). Decision, memory and
+progress rules are in [`leyes-ux.md`](leyes-ux.md).
 
-## Estructura
+## Structure
 
-- **Una columna**, label **siempre visible** encima del campo; placeholder
-  solo como ejemplo, nunca como label.
-- Altura mínima 44/48; padding interno 12–14; radio 8; `fieldBorder` ≥3:1.
-- Ayuda debajo del campo en una frase; error debajo con texto + icono, reservando
-  espacio para no mover el layout.
-- Formularios largos: divide en secciones tituladas o pasos (stepper 2–4); no
-  apiles 15 campos seguidos sin jerarquía.
-- Campos relacionados pueden compartir fila solo si ambos caben con texto grande
-  (p. ej. dos fechas cortas); si no, apila.
-- Un solo botón primary por bloque visible; acciones secundarias ("Cancelar")
-  separadas y con label explícito.
-- Marca qué es obligatorio (`required` + indicador accesible) y no uses asteriscos
-  sin explicación.
+- **One column**, label **always visible** above the field; placeholder
+  only as an example, never as a label.
+- Minimum height 44/48; internal padding 12–14; radius 8; `fieldBorder` ≥3:1.
+- Help below the field in one sentence; error below with text + icon, reserving
+  space so the layout doesn't shift.
+- Long forms: split into titled sections or steps (2–4 stepper); don't
+  stack 15 fields in a row without hierarchy.
+- Related fields can share a row only if both fit with large text
+  (e.g. two short dates); otherwise stack them.
+- One primary button per visible block; secondary actions ("Cancel")
+  separated and with an explicit label.
+- Mark what is required (`required` + accessible indicator) and don't use asterisks
+  without explanation.
 
-## Tipos de campo
+## Field types
 
-| Campo | Reglas móviles |
+| Field | Mobile rules |
 | --- | --- |
-| `Text` | `autoCapitalize` según dato; `maxLength` si el servidor lo limita; sin `onChange` que dispare red |
-| `TextArea` | Multi-línea con contador si aplica; crece hasta un máximo y luego scroll |
-| `Select` / `Picker` | Sheet con lista/buscador para >4 opciones; 2–4 opciones pueden ser segmented/chips |
-| `Date` / `Time` | Picker nativo (iOS wheel/calendario, Android date/time) o sheet coherente; nunca un texto libre sin formato |
-| `OTP` | `textContentType="oneTimeCode"` (iOS) / `autoComplete="one-time-code"` (Android); un solo slot visual con caret o campos que avanzan; pegar funciona |
-| `Teléfono` | `inputMode="tel"`; teclado telefónico; formato local al perder foco; prefijo/país si aplica |
-| `Número/Moneda` | `inputMode="decimal"`; separadores locales; rechaza letras sin borrar lo escrito; céntimos en entero |
-| `Contraseña` | `secureTextEntry` con toggle accesible de mostrar/ocultar; autofill de gestor de contraseñas; no bloquees pegar |
-| `Checkbox`/`Radio` | Área táctil completa de la fila; label junto al control; radio para opciones excluyentes |
-| `Switch` | Solo para preferencias de efecto inmediato; si requiere guardar, usa checkbox/radio |
-| `Fotos/Documentos` | Botón de adjuntar con sheet (cámara/galería/archivo), vista previa y quitar; ver `media-y-archivos.md` |
+| `Text` | `autoCapitalize` according to data; `maxLength` if the server limits it; no `onChange` that triggers network |
+| `TextArea` | Multi-line with counter if applicable; grows up to a maximum and then scrolls |
+| `Select` / `Picker` | Sheet with list/search for >4 options; 2–4 options can be segmented/chips |
+| `Date` / `Time` | Native picker (iOS wheel/calendar, Android date/time) or consistent sheet; never free text without format |
+| `OTP` | `textContentType="oneTimeCode"` (iOS) / `autoComplete="one-time-code"` (Android); a single visual slot with caret or fields that advance; paste works |
+| `Phone` | `inputMode="tel"`; phone keyboard; local format on blur; prefix/country if applicable |
+| `Number/Currency` | `inputMode="decimal"`; local separators; rejects letters without erasing what was written; cents as integer |
+| `Password` | `secureTextEntry` with accessible show/hide toggle; password manager autofill; don't block paste |
+| `Checkbox`/`Radio` | Full touch area of the row; label next to the control; radio for mutually exclusive options |
+| `Switch` | Only for preferences with immediate effect; if it requires saving, use checkbox/radio |
+| `Photos/Documents` | Attach button with sheet (camera/gallery/file), preview and remove; see `media-y-archivos.md` |
 
-- Autofill: `textContentType` (iOS) + `autoComplete` (Android) por campo
+- Autofill: `textContentType` (iOS) + `autoComplete` (Android) per field
   (`emailAddress`, `password`, `newPassword`, `username`, `name`, `tel`,
-  `postalCode`, `streetAddress`, `oneTimeCode`). No lo omitas en login/alta.
-- `OTP` y códigos: no mostrar teclado de texto, no aplicar corrección automática ni
-  autocapitalize, y no guardar el código como texto plano en logs.
+  `postalCode`, `streetAddress`, `oneTimeCode`). Don't omit it on login/signup.
+- `OTP` and codes: don't show the text keyboard, don't apply autocorrect or
+  autocapitalize, and don't store the code as plain text in logs.
 
-## Validación
+## Validation
 
-- **Al salir del campo** y **al enviar**; no marques error en cada tecla mientras
-  el usuario aún está escribiendo (salvo validación de formato en vivo que ayude).
-- Valida en el cliente para dar feedback inmediato y en el servidor como fuente de
-  verdad; mapea errores del servidor de vuelta a campos concretos.
-- Errores: qué pasó + cómo corregir, junto al campo, con icono/tono y anuncio al
-  lector. No solo borde rojo.
-- **Resumen de errores** en formularios largos/multi-paso: lista de errores al
-  enviar, con foco al primer error o al resumen; cada entrada enlaza al campo.
-- Validación asíncrona (email/username): debounce, cancela peticiones anteriores,
-  muestra estado "comprobando" sin bloquear el resto; un resultado obsoleto no debe
-  pisar el actual.
-- Cambios en el campo tras un error: limpia el error cuando el valor pasa a ser
-  válido, sin esperar al siguiente submit.
-- No ocultes el submit como única señal de error; el usuario debe ver qué falla
-  incluso con teclado cerrado.
+- **On leaving the field** and **on submit**; don't mark an error on every keystroke while
+  the user is still typing (unless live format validation helps).
+- Validate on the client for immediate feedback and on the server as the source of
+  truth; map server errors back to specific fields.
+- Errors: what happened + how to fix it, next to the field, with icon/tone and an
+  announcement to the reader. Not just a red border.
+- **Error summary** in long/multi-step forms: list of errors on
+  submit, with focus to the first error or to the summary; each entry links to the field.
+- Async validation (email/username): debounce, cancel previous requests,
+  show a "checking" state without blocking the rest; a stale result must not
+  overwrite the current one.
+- Changes to the field after an error: clear the error when the value becomes
+  valid, without waiting for the next submit.
+- Don't hide the submit as the only error signal; the user must see what fails
+  even with the keyboard closed.
 
-## Envío, estado y cambios sin guardar
+## Submit, state and unsaved changes
 
-- Estado de submit: `idle → submitting → success | error`; deshabilita el botón
-  mientras envía (mantén el ancho), muestra spinner en el lugar del icono y evita
-  doble submit por doble tap.
-- Idempotencia o clave de idempotencia en acciones críticas; no confíes solo en el
-  botón deshabilitado.
-- **Cambios sin guardar:** lleva estado `dirty`/`pristine`; si vuelve atrás o se
-  cierra un flujo, confirma con un dialog accesible ("Descartar cambios") y
-  preserva lo escrito si el usuario se arrepiente.
-- **Borradores:** si el flujo es largo, autoguarda borrador local (storage) y
-  restáuralo al volver; indica "borrador guardado" sin interrumpir.
-- Éxito: feedback breve (visual + haptic `Success`); si el cambio ya es evidente,
-  no lo repitas con toast.
-- Tras enviar, navega al destino esperado y elimina el estado del formulario o
-  restáuralo con intención; evita que volver atrás reintroduzca datos duplicados.
+- Submit state: `idle → submitting → success | error`; disable the button
+  while submitting (keep the width), show a spinner in place of the icon and avoid
+  double submit from a double tap.
+- Idempotency or idempotency key on critical actions; don't rely only on the
+  disabled button.
+- **Unsaved changes:** keep `dirty`/`pristine` state; if the user goes back or
+  closes a flow, confirm with an accessible dialog ("Discard changes") and
+  preserve what was written if the user changes their mind.
+- **Drafts:** if the flow is long, autosave a local draft (storage) and
+  restore it on return; indicate "draft saved" without interrupting.
+- Success: brief feedback (visual + `Success` haptic); if the change is already obvious,
+  don't repeat it with a toast.
+- After submitting, navigate to the expected destination and clear the form state or
+  restore it intentionally; avoid going back reintroducing duplicate data.
 
-## Formularios multi-paso
+## Multi-step forms
 
-- Stepper visible con número de paso y progreso accesible ("Paso 2 de 4").
-- Valida el paso actual antes de avanzar; no bloquees el paso por campos que el
-  usuario aún no ha visto.
-- Conserva lo escrito al volver atrás; un paso opcional se puede saltar con
-  claridad.
-- No pidas permisos en el primer paso ni al abrir el formulario; pídelos en el
-  paso donde aportan valor.
-- Guarda borrador entre pasos y permite salir y volver sin perder datos.
+- Visible stepper with step number and accessible progress ("Step 2 of 4").
+- Validate the current step before advancing; don't block the step for fields the
+  user hasn't seen yet.
+- Keep what was written when going back; an optional step can be skipped
+  clearly.
+- Don't ask for permissions on the first step or when opening the form; ask for them in the
+  step where they add value.
+- Save a draft between steps and allow leaving and returning without losing data.
 
-## Accesibilidad
+## Accessibility
 
-- Labels visibles y asociados; errores anunciados; orden de foco lógico; foco al
-  primer error tras submit fallido.
-- No dependas del color; usa icono/texto y `accessibilityState` correcto
+- Visible and associated labels; announced errors; logical focus order; focus to the
+  first error after a failed submit.
+- Don't rely on color; use icon/text and correct `accessibilityState`
   (`checked`, `disabled`, `busy`).
-- Texto grande: campos multilínea no tienen altura fija; labels no se recortan;
-  mascaras/formatos no parten el texto.
-- Prueba con teclado externo y lector: Tab/Enter y anuncio de errores.
+- Large text: multi-line fields don't have a fixed height; labels aren't clipped;
+  masks/formats don't break the text.
+- Test with an external keyboard and reader: Tab/Enter and error announcement.
 
-## Qué evitar
+## What to avoid
 
-- Placeholder como único label; labels flotantes que desaparecen al escribir.
-- Validar todo en el submit y dejar el formulario en silencio si falla.
-- Pedir contraseña en un campo `secureTextEntry` sin toggle ni autofill.
-- `onChange` que lanza fetch por cada tecla sin debounce/cancelación.
-- Limpiar el formulario antes de confirmar la creación o perder datos al volver.
-- Ocultar el error de un campo cuando el usuario no lo ve (p. ej. arriba fuera de
-  pantalla) sin hacer scroll/resumen.
-- Reutilizar un `Dialog` para formularios medianos; usa sheet o pantalla.
+- Placeholder as the only label; floating labels that disappear when typing.
+- Validating everything on submit and leaving the form silent if it fails.
+- Asking for a password in a `secureTextEntry` field without a toggle or autofill.
+- `onChange` that fires a fetch on every keystroke without debounce/cancellation.
+- Clearing the form before confirming creation or losing data on return.
+- Hiding a field's error when the user can't see it (e.g. above, off
+  screen) without scrolling/summarizing.
+- Reusing a `Dialog` for medium-sized forms; use a sheet or screen.
 
-## Elementos de la plantilla
+## Template elements
 
-- [`../assets/tactile-pressable.tsx`](../assets/tactile-pressable.tsx) para botones
-  con press feedback y estados.
-- `ejemplo-pantalla-minima.md` muestra lista/estado; el formulario puede seguir el
-  mismo contrato de tokens y estados.
-- Reglas de componentes: [`componentes.md`](componentes.md).
+- [`../assets/tactile-pressable.tsx`](../assets/tactile-pressable.tsx) for buttons
+  with press feedback and states.
+- `ejemplo-pantalla-minima.md` shows the list/state; the form can follow the
+  same token and state contract.
+- Component rules: [`componentes.md`](componentes.md).
 
 ## Checklist
 
-- [ ] Label visible por campo; ayuda y error reservan espacio.
-- [ ] `inputMode`/`keyboardType`/autofill/returnKey correctos.
-- [ ] Validación al salir y al enviar; error por campo y resumen si hace falta.
-- [ ] Submit único, estado submitting, idempotencia y error recuperable.
-- [ ] Dirty guard y borrador si el flujo es largo.
-- [ ] Multi-paso con stepper accesible y datos conservados.
-- [ ] Probado con una mano, texto grande, lector y teclado abierto.
+- [ ] Visible label per field; help and error reserve space.
+- [ ] Correct `inputMode`/`keyboardType`/autofill/returnKey.
+- [ ] Validation on leaving and on submit; error per field and summary if needed.
+- [ ] Single submit, submitting state, idempotency and recoverable error.
+- [ ] Dirty guard and draft if the flow is long.
+- [ ] Multi-step with accessible stepper and preserved data.
+- [ ] Tested with one hand, large text, reader and keyboard open.

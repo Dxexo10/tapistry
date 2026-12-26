@@ -1,85 +1,85 @@
-# Overlays y capas
+# Overlays and layers
 
-Un overlay es cualquier cosa que se superpone a la pantalla: sheet, dialog, action
-sheet, alert nativo, snackbar/toast, tooltip, menú contextual, teclado, FAB y
-tab bar. Cada capa tiene una responsabilidad y un orden; si compiten, se rompe el
-foco, el back y la lectura del lector de pantalla.
+An overlay is anything that sits on top of the screen: sheet, dialog, action
+sheet, native alert, snackbar/toast, tooltip, contextual menu, keyboard, FAB and
+tab bar. Each layer has a responsibility and an order; if they compete, focus,
+back and screen reader reading break.
 
-## Elección del contenedor
+## Container choice
 
-| Necesidad | Contenedor | Notas |
+| Need | Container | Notes |
 | --- | --- | --- |
-| Tarea corta, contextual, con formulario | `Bottom sheet` | Detents, handle, arrastre + botón cerrar; `accessibilityViewIsModal` |
-| Confirmación crítica/destructiva | `Dialog` | Título, explicación, cancelar + destructiva; no formularios |
-| Elegir entre 2–5 acciones cortas | `ActionSheet`/menú nativo | Confirma destructivas si hace falta |
-| Aviso informativo/éxito | `Snackbar`/`Toast` | Uno a la vez, auto-dismiss ~4 s, opcional "Deshacer" |
-| Ayuda contextual breve | `Tooltip` | Tap/press largo, uno a la vez, no para acciones |
-| Aviso bloqueante del sistema | `Alert` nativo | Solo si el sistema lo exige o el producto es nativo puro |
-| Tarea profunda con ruta | Pantalla/modal full-screen | Ruta propia, back stack y deep link |
+| Short, contextual task with a form | `Bottom sheet` | Detents, handle, drag + close button; `accessibilityViewIsModal` |
+| Critical/destructive confirmation | `Dialog` | Title, explanation, cancel + destructive; no forms |
+| Choose between 2–5 short actions | `ActionSheet`/native menu | Confirm destructive actions if needed |
+| Informative/success notice | `Snackbar`/`Toast` | One at a time, auto-dismiss ~4 s, optional "Undo" |
+| Brief contextual help | `Tooltip` | Tap/long press, one at a time, not for actions |
+| Blocking system notice | Native `Alert` | Only if the system requires it or the product is purely native |
+| Deep task with a route | Screen/full-screen modal | Own route, back stack and deep link |
 
-- Por defecto: sheet para tareas cortas y dialog para confirmaciones; no uses
-  dialog como primera opción para formularios ni sheets para confirmaciones críticas.
-- Sigue la convención de plataforma (sheet M3/hig, alert nativo) cuando el producto
-  la pide; no mezcles dos estilos de overlay en la misma app.
-- Un overlay por vez salvo snackbar/tooltip; si ya hay un sheet abierto, no abras
-  otro encima sin cierre explícito del anterior.
+- By default: sheet for short tasks and dialog for confirmations; don't use
+  dialog as the first option for forms or sheets for critical confirmations.
+- Follow the platform convention (M3/hig sheet, native alert) when the product
+  calls for it; don't mix two overlay styles in the same app.
+- One overlay at a time except snackbar/tooltip; if a sheet is already open, don't open
+  another on top without explicitly closing the previous one.
 
-## Orden de capas (z-index)
+## Layer order (z-index)
 
-- Define una escala única en el proyecto (p. ej. `base 0` → `tabbar 5` → `scrim 10`
+- Define a single scale in the project (e.g. `base 0` → `tabbar 5` → `scrim 10`
   → `sheet 11` → `dialog 12` → `snackbar 13` → `tooltip 14`).
-- El **snackbar** va por encima de sheet/dialog y por debajo de teclado/alert del
-  sistema; colócalo sobre la safe area inferior y por encima de tab bar/FAB.
-- El **teclado** siempre gana: un campo o botón tapado por el teclado se corrige con
-  layout/scroll, no subiendo z-index.
-- **FAB** no tapa el último ítem de la lista, la tab bar ni el snackbar; reposiciona
-  o oculta durante acciones.
-- Evita `zIndex` sueltos por pantalla; usa tokens/constantes del sistema.
+- The **snackbar** goes above sheet/dialog and below keyboard/system alert;
+  place it above the bottom safe area and above tab bar/FAB.
+- The **keyboard** always wins: a field or button covered by the keyboard is fixed with
+  layout/scroll, not by raising z-index.
+- **FAB** doesn't cover the last item in the list, the tab bar or the snackbar; reposition
+  or hide it during actions.
+- Avoid stray `zIndex` per screen; use system tokens/constants.
 
-## Foco, fondo e interacción
+## Focus, background and interaction
 
-- Al abrir sheet/dialog: bloquea el fondo (`inert`, `pointerEvents="none"` o scrim
-  con captura de toque), enfoca el primer control/título y atrapa Tab en teclado
-  externo; en iOS `accessibilityViewIsModal`, en Android enfoca el primer elemento.
-- Al cerrar: devuelve el foco al disparador y libera el fondo; `Escape` cierra,
-  back del sistema cierra, scrim cierra si no hay cambios sin guardar.
-- Si el overlay tiene formulario con cambios, el cierre pide confirmación
+- When opening a sheet/dialog: block the background (`inert`, `pointerEvents="none"` or scrim
+  capturing touch), focus the first control/title and trap Tab on an external
+  keyboard; on iOS `accessibilityViewIsModal`, on Android focus the first element.
+- When closing: return focus to the trigger and release the background; `Escape` closes,
+  system back closes, scrim closes if there are no unsaved changes.
+- If the overlay has a form with changes, closing asks for confirmation
   (`formularios.md`).
-- No uses `Modal` nativo dentro de otro `Modal` sin comprobar el comportamiento en
-  iOS/Android; prefiere un portal/root único y un solo estado de overlay abierto.
-- El scrim no debe bloquear el lector del contenido que el overlay explica; mantén
-  el fondo inerte pero accesible al cerrar.
+- Don't use a native `Modal` inside another `Modal` without checking the behavior on
+  iOS/Android; prefer a single portal/root and a single open-overlay state.
+- The scrim must not block the reader from the content the overlay explains; keep
+  the background inert but accessible when closing.
 
-## Cola y ciclo de vida de avisos
+## Notice queue and lifecycle
 
-- **Snackbar/Toast:** uno visible a la vez; cola FIFO si llegan varios, o descarta
-  los obsoletos. No muestres un snackbar por cada mutación exitosa si el cambio ya
-  es evidente.
-- Acción "Deshacer" clara, con haptic `light` y confirmación visual; al deshacer
-  restaura el estado y anuncia "restaurado".
-- **Persistente** para errores recuperables (hasta descartar o reintentar);
-  auto-dismiss ~4 s para informativos.
-- Anuncia el mensaje con `AccessibilityInfo.announceForAccessibility`/live region;
-  no muevas el foco al snackbar salvo que sea una decisión crítica.
-- Oculta el snackbar al navegar a otra pantalla si ya no aplica, o mantenlo si es
-  global y no tapa acciones.
+- **Snackbar/Toast:** one visible at a time; FIFO queue if several arrive, or discard
+  the obsolete ones. Don't show a snackbar for every successful mutation if the change is already
+  obvious.
+- Clear "Undo" action, with `light` haptic and visual confirmation; undoing
+  restores the state and announces "restored".
+- **Persistent** for recoverable errors (until dismissed or retried);
+  auto-dismiss ~4 s for informative ones.
+- Announce the message with `AccessibilityInfo.announceForAccessibility`/live region;
+  don't move focus to the snackbar unless it's a critical decision.
+- Hide the snackbar when navigating to another screen if it no longer applies, or keep it if it is
+  global and doesn't cover actions.
 
-## Animación y tacto
+## Animation and touch
 
-- Entrada/salida del sheet: spring del sistema (`motion.sheet`), arrastre con
-  física y umbral; reduced motion → fade 120 ms o instantáneo.
-- Dialog: fade/scale contenido ≤3 %; sin rebotes largos.
-- Snackbar: entra desde abajo 180 ms; no bloquea toques del fondo.
-- `Escape`/back con animación de salida y limpieza de estado; no dejes overlays
-  "fantasma" en el árbol.
+- Sheet entry/exit: system spring (`motion.sheet`), drag with
+  physics and threshold; reduced motion → fade 120 ms or instant.
+- Dialog: contained fade/scale ≤3 %; no long bounces.
+- Snackbar: enters from the bottom in 180 ms; doesn't block background touches.
+- `Escape`/back with exit animation and state cleanup; don't leave "ghost"
+  overlays in the tree.
 
-## Pruebas y checklist
+## Testing and checklist
 
-- [ ] Contenedor elegido según la tabla; sin dialog para formularios ni sheet para
-      confirmaciones críticas.
-- [ ] Escala de z-index única; snackbar sobre sheet/dialog, bajo teclado/alert.
-- [ ] Fondo inerte, foco atrapado, foco devuelto al cerrar; `Escape`/back cierran.
-- [ ] Un overlay a la vez; estado de overlay en un solo sitio.
-- [ ] Snackbar: cola, auto-dismiss/persistente, acción Deshacer y anuncio accesible.
-- [ ] Sheet arrastrable con detents y reduced motion; sin rebotes largos.
-- [ ] Probado con teclado, texto grande, lector y en ambas plataformas.
+- [ ] Container chosen per the table; no dialog for forms or sheet for
+      critical confirmations.
+- [ ] Single z-index scale; snackbar above sheet/dialog, below keyboard/alert.
+- [ ] Inert background, trapped focus, focus returned on closing; `Escape`/back close.
+- [ ] One overlay at a time; overlay state in a single place.
+- [ ] Snackbar: queue, auto-dismiss/persistent, Undo action and accessible announcement.
+- [ ] Draggable sheet with detents and reduced motion; no long bounces.
+- [ ] Tested with keyboard, large text, reader and on both platforms.

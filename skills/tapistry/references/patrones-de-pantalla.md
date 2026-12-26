@@ -1,109 +1,109 @@
-# Patrones de pantalla móvil
+# Mobile screen patterns
 
-Reglas por patrón. Los valores concretos (debounce, tamaño de página, umbral de
-virtualización) son defaults ajustables al proyecto. Aplica las decisiones de
-opciones, agrupación y progreso de [`leyes-ux.md`](leyes-ux.md).
+Rules per pattern. Concrete values (debounce, page size, virtualization
+threshold) are defaults adjustable to the project. Apply the decisions on
+options, grouping and progress from [`leyes-ux.md`](leyes-ux.md).
 
-## Lista
+## List
 
-- Lista virtualizada (FlashList/SectionList); nunca `ScrollView` para listas largas.
-- Filas de 56 pt mínimo; separador con filete de 1 px; sin tarjetas con sombra.
-- Encabezado fijo o sticky; opcional búsqueda y filtros.
-- **Filtros:** en sheet o chips removibles; estado en navegación/estado local.
-  Búsqueda con debounce 250–300 ms.
-- **Paginación:** infinite scroll con umbral (~50 % de la lista) o paginación
-  explícita; mantén la posición al volver.
-- **Pull-to-refresh** con indicador nativo; haptic ninguno.
-- Distingue **"sin datos"** (vacío inicial) de **"sin resultados de filtro"**; ambos
-  con mensaje y acción de recuperación.
-- Press feedback en fila si navega; haptic `light`.
-- Swipe solo para acciones secundarias; alternativa accesible en menú.
-- Contadores/títulos con truncación; skeleton con la forma de las filas.
+- Virtualized list (FlashList/SectionList); never `ScrollView` for long lists.
+- Rows of at least 56 pt; separator with a 1 px hairline; no cards with shadow.
+- Fixed or sticky header; optional search and filters.
+- **Filters:** in a sheet or as removable chips; state in navigation/local state.
+  Search with 250–300 ms debounce.
+- **Pagination:** infinite scroll with a threshold (~50 % of the list) or explicit
+  pagination; keep the position when returning.
+- **Pull-to-refresh** with native indicator; no haptic.
+- Distinguish **"no data"** (initial empty) from **"no filter results"**; both
+  with a message and a recovery action.
+- Press feedback on the row if it navigates; `light` haptic.
+- Swipe only for secondary actions; accessible alternative in a menu.
+- Counters/titles with truncation; skeleton with the shape of the rows.
 
-## Detalle
+## Detail
 
-- Cabecera con back y acciones (overflow si >2); título truncado de forma elegante.
-- Secciones con encabezados claros; no metas todo en una card.
-- Se abre como push en el stack (con url/ruta real si hay deep link); no en drawer.
-- Si hay una acción primaria, barra inferior fija con safe area; el contenido
-  scrollea por debajo sin taparse.
-- Preserva scroll al volver a la lista; invalida solo lo necesario tras mutaciones.
-- Estado de carga con skeleton; error con reintento; sin permiso con explicación.
+- Header with back and actions (overflow if >2); title truncated elegantly.
+- Sections with clear headings; don't put everything in one card.
+- Opens as a push in the stack (with a real url/route if there is a deep link); not in a drawer.
+- If there is a primary action, fixed bottom bar with safe area; content
+  scrolls underneath without being covered.
+- Preserve scroll when returning to the list; invalidate only what is necessary after mutations.
+- Loading state with skeleton; error with retry; permission denied with explanation.
 
-## Formulario
+## Form
 
-- Stack: React Hook Form + Zod (o equivalentes del proyecto).
-- Label visible encima del campo; placeholder solo como ejemplo, no como etiqueta.
-- Teclado: `KeyboardAvoidingView`/`automaticallyAdjustKeyboardInsets`; `inputMode`,
-  `autoComplete`, `textContentType`, `returnKeyType` correctos; foco salta al
-  siguiente campo.
-- Validación al salir del campo y al enviar; resumen de errores accesible al inicio
-  si hay varios.
-- Errores mapeados a su campo (servidor incluido); texto + icono, no solo borde.
-- Botón submit: ancho completo en móvil, loading estable, disabled si no hay cambios
-  o mientras envía.
-- **Protección de cambios sin guardar** al volver (confirmación).
-- Tras enviar: navega o muestra éxito con `notificationAsync(Success)`; no cierres
-  sin confirmación visible.
-- Un formulario largo: divide en pasos breves o secciones; guarda progreso si aplica.
-- Cierre del teclado: tocar fuera sin bloquear scroll; no pierdas datos.
+- Stack: React Hook Form + Zod (or project equivalents).
+- Visible label above the field; placeholder only as an example, not as a label.
+- Keyboard: `KeyboardAvoidingView`/`automaticallyAdjustKeyboardInsets`; correct
+  `inputMode`, `autoComplete`, `textContentType`, `returnKeyType`; focus jumps to
+  the next field.
+- Validation on leaving the field and on submit; accessible error summary at the start
+  if there are several.
+- Errors mapped to their field (server included); text + icon, not just border.
+- Submit button: full width on mobile, stable loading, disabled if there are no changes
+  or while submitting.
+- **Unsaved changes protection** on going back (confirmation).
+- After submitting: navigate or show success with `notificationAsync(Success)`; don't close
+  without visible confirmation.
+- For a long form: split into short steps or sections; save progress if applicable.
+- Closing the keyboard: tap outside without blocking scroll; don't lose data.
 
-## Dashboard móvil
+## Mobile dashboard
 
-- Un KPI destacado + máximo 4 datos en rejilla de 2 columnas; una sola fuente por
-  cifra (misma función pura para lista, gráfico y exportación).
-- Gráficos simples (barras, línea corta, anillo); ejes con unidad y etiqueta legible;
-  resumen accesible + tabla alternativa.
-- No apiles tarjetas; usa separadores y jerarquía.
-- Estado vacío del dashboard con acción para crear datos.
+- One highlighted KPI + at most 4 data points in a 2-column grid; a single source per
+  number (same pure function for list, chart and export).
+- Simple charts (bars, short line, ring); axes with unit and readable label;
+  accessible summary + alternative table.
+- Don't stack cards; use dividers and hierarchy.
+- Dashboard empty state with an action to create data.
 
-## Onboarding y permisos
+## Onboarding and permissions
 
-- Máximo 3 pasos; cada uno con una idea; se puede omitir.
-- No pidas permisos al abrir: pídelos en contexto cuando se usan, con explicación
-  breve.
-- Sin datos falsos ni cifras inventadas.
-- CTAs claros: "Empezar", "Saltar" (solo si no rompe la tarea).
+- At most 3 steps; each with one idea; can be skipped.
+- Don't ask for permissions on open: ask for them in context when they are used, with a brief
+  explanation.
+- No fake data or invented numbers.
+- Clear CTAs: "Get started", "Skip" (only if it doesn't break the task).
 
-## Ajustes
+## Settings
 
-- Lista agrupada por secciones con encabezados; separadores finos; sin cards.
-- Toggle con efecto inmediato + haptic `light`; si requiere guardado, indícalo.
-- Acciones destructivas al final, separadas, en color danger y con confirmación.
-- Valores de fila a la derecha; chevron si navega.
-- Abre sub-pantallas en stack; no drawers.
+- List grouped into sections with headings; thin separators; no cards.
+- Toggle with immediate effect + `light` haptic; if it requires saving, say so.
+- Destructive actions at the end, separated, in danger color and with confirmation.
+- Row values on the right; chevron if it navigates.
+- Open sub-screens in the stack; no drawers.
 
-## Búsqueda
+## Search
 
-- Pantalla o barra de búsqueda dedicada; foco automático con teclado abierto.
-- Debounce 250–300 ms; muestra resultados por categoría si aplica.
-- Búsquedas recientes como chips; botón limpiar; estado "sin resultados" con sugerencia.
-- No despides la pantalla al tocar un resultado: navega y al volver conserva la query.
+- Dedicated search screen or bar; automatic focus with keyboard open.
+- 250–300 ms debounce; show results by category if applicable.
+- Recent searches as chips; clear button; "no results" state with a suggestion.
+- Don't dismiss the screen when tapping a result: navigate and keep the query when returning.
 
-## Sheets y modales
+## Sheets and modals
 
-- Sheet para tareas cortas/opcionales (filtros, picker, detalle rápido).
-- Modal full-screen solo si tiene ruta propia o flujo profundo.
-- Nada de modal como primera opción para un formulario simple.
-- El sheet tiene título, cierre, safe area y arrastre; no anida sheets.
+- Sheet for short/optional tasks (filters, picker, quick detail).
+- Full-screen modal only if it has its own route or a deep flow.
+- No modal as the first option for a simple form.
+- The sheet has a title, close, safe area and drag; don't nest sheets.
 
-## Estados de datos
+## Data states
 
-| Estado | Patrón |
+| State | Pattern |
 | --- | --- |
-| Carga | Skeleton con forma real; no spinner centrado |
-| Vacío inicial | Icono sobrio, mensaje, CTA para crear |
-| Sin resultados | Mensaje de filtro + "Limpiar filtros" |
-| Error | Mensaje claro + "Reintentar"; preserva datos si es refresco |
-| Sin permiso | Explica qué falta y cómo obtenerlo; sin botón falso |
-| Offline | Banner discreto + datos en caché; reintento al volver |
-| Éxito | Feedback visual breve + haptic `Success`; no toast si es obvio |
+| Loading | Skeleton with real shape; no centered spinner |
+| Initial empty | Understated icon, message, CTA to create |
+| No results | Filter message + "Clear filters" |
+| Error | Clear message + "Retry"; preserve data if refreshing |
+| Permission denied | Explain what is missing and how to get it; no fake button |
+| Offline | Discreet banner + cached data; retry on return |
+| Success | Brief visual feedback + `Success` haptic; no toast if obvious |
 
-## Checklist del patrón
+## Pattern checklist
 
-- [ ] Tarea primaria alcanzable con una mano y un foco claro.
-- [ ] Todos los estados existen y se anuncian accesiblemente.
-- [ ] Press feedback y haptic según `tacto.md`.
-- [ ] Scroll largo virtualizado; posición preservada al volver.
-- [ ] Safe areas y teclado manejados.
-- [ ] Texto grande y reduced motion verificados.
+- [ ] Primary task reachable with one hand and with a clear focus.
+- [ ] All states exist and are announced accessibly.
+- [ ] Press feedback and haptics per `tacto.md`.
+- [ ] Long scroll virtualized; position preserved when returning.
+- [ ] Safe areas and keyboard handled.
+- [ ] Large text and reduced motion verified.

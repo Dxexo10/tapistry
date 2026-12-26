@@ -1,169 +1,169 @@
-# Accesibilidad móvil
+# Mobile accessibility
 
-Objetivo: **WCAG 2.2 AA** aplicado a pantallas táctiles, con lectores de pantalla,
-texto grande, teclado y preferencias del sistema. La accesibilidad no es una capa
-final: se diseña con el flujo.
+Goal: **WCAG 2.2 AA** applied to touch screens, with screen readers, large text,
+keyboard, and system preferences. Accessibility is not a final layer: it is
+designed together with the flow.
 
-## Mapa WCAG 2.2 relevante en móvil
+## WCAG 2.2 map relevant on mobile
 
-| Criterio | Qué exige aquí |
+| Criterion | What it demands here |
 | --- | --- |
-| 1.4.3 / 1.4.11 Contraste | Texto 4.5:1 (normal) / 3:1 (grande); componentes y bordes de UI 3:1 |
-| 1.4.10 Reflow | Sin scroll horizontal con zoom/aumento de texto; contenido se reorganiza |
-| 2.1.1 Teclado | Todo operable con teclado externo/Switch Control; foco visible |
-| 2.4.11 Foco no oculto (AA, 2022) | El foco no queda tapado por header/sticky/barras |
-| 2.5.7 Arrastre (AA, 2022) | Todo gesto de arrastre tiene alternativa (botón/menú) |
-| 2.5.8 Tamaño de objetivo (AA, 2022) | Mínimo 24 CSS px; esta skill recomienda 44 pt / 48 dp |
-| 3.3.1/3.3.2 Errores | Errores identificados, descritos y asociados al campo |
-| 4.1.2 Nombre, rol, valor | Cada control expone rol, label y estado al lector |
-| 4.1.3 Mensajes de estado | Cambios (errores, éxito, carga) se anuncian sin mover el foco |
+| 1.4.3 / 1.4.11 Contrast | Text 4.5:1 (normal) / 3:1 (large); UI components and borders 3:1 |
+| 1.4.10 Reflow | No horizontal scroll with zoom/text enlargement; content reflows |
+| 2.1.1 Keyboard | Everything operable with an external keyboard/Switch Control; focus visible |
+| 2.4.11 Focus Not Obscured (AA, 2022) | Focus is not hidden by header/sticky/bars |
+| 2.5.7 Dragging Movements (AA, 2022) | Every drag gesture has an alternative (button/menu) |
+| 2.5.8 Target Size (AA, 2022) | Minimum 24 CSS px; this skill recommends 44 pt / 48 dp |
+| 3.3.1/3.3.2 Errors | Errors identified, described, and associated with the field |
+| 4.1.2 Name, role, value | Every control exposes role, label, and state to the reader |
+| 4.1.3 Status messages | Changes (errors, success, loading) are announced without moving focus |
 
-## Tamaño y separación de objetivos
+## Target size and spacing
 
-El tamaño y la distancia al objetivo importan (ley de Fitts, ver
+Target size and distance to the target matter (Fitts's law, see
 [`leyes-ux.md`](leyes-ux.md)).
 
-- Objetivo táctil real ≥ **44 pt iOS** / **48 dp Android**; mínimo absoluto 24 CSS px.
-- Iconos visualmente pequeños (20–24) se amplían con `hitSlop` sin agrandar el glifo.
-- Separación mínima de 8 entre objetivos; evita botones pegados en barras densas.
-- El press feedback puede encoger el visual, pero el área táctil se mantiene estable.
-- Botones y filas completos son objetivo, no solo el texto/icono.
+- Real touch target ≥ **44 pt iOS** / **48 dp Android**; absolute minimum 24 CSS px.
+- Visually small icons (20–24) are enlarged with `hitSlop` without enlarging the glyph.
+- Minimum spacing of 8 between targets; avoid adjacent buttons in dense bars.
+- Press feedback can shrink the visual, but the touch area stays stable.
+- Full buttons and rows are targets, not just the text/icon.
 
-## Lector de pantalla (VoiceOver / TalkBack)
+## Screen reader (VoiceOver / TalkBack)
 
 - `accessibilityRole`: `button`, `header`, `link`, `switch`, `checkbox`, `tab`,
-  `radio`, `image`, `adjustable` según el control real.
-- `accessibilityLabel`: nombre claro y corto; si el texto visible ya es claro, no
-  lo dupliques con una descripción rara.
-- `accessibilityHint`: solo cuando el resultado de la acción no es obvio.
+  `radio`, `image`, `adjustable` according to the real control.
+- `accessibilityLabel`: clear, short name; if the visible text is already clear, do
+  not duplicate it with an odd description.
+- `accessibilityHint`: only when the result of the action is not obvious.
 - `accessibilityState`: `disabled`, `selected`, `checked`, `busy`, `expanded`.
-- Agrupa información relacionada con `accessible`/`accessibilityLabel` combinada
-  en filas (título + subtítulo) si leídos por separado pierden sentido.
-- Orden de lectura lógico y sincronizado con el visual; evita elementos decorativos
-  en el orden (ocúltalos con `importantForAccessibility="no"` / `accessibilityElementsHidden`).
-- Anuncia cambios dinámicos: `AccessibilityInfo.announceForAccessibility(msg)` o el
-  equivalente, y `liveRegion` en Android cuando aplique.
-- Sheet/modal: `accessibilityViewIsModal` (iOS) y foco al primer control; al cerrar,
-  devuelve el foco al disparador.
-- Prueba real con VoiceOver (girar = enfocar elemento, deslizar = siguiente/anterior)
-  y TalkBack (explorar por toque); no solo confíes en props.
+- Group related information with `accessible`/`accessibilityLabel` combined
+  in rows (title + subtitle) if read separately they lose meaning.
+- Logical reading order synchronized with the visual; avoid decorative elements
+  in the order (hide them with `importantForAccessibility="no"` / `accessibilityElementsHidden`).
+- Announce dynamic changes: `AccessibilityInfo.announceForAccessibility(msg)` or the
+  equivalent, and `liveRegion` on Android where applicable.
+- Sheet/modal: `accessibilityViewIsModal` (iOS) and focus on the first control; on close,
+  return focus to the trigger.
+- Real test with VoiceOver (swipe right = focus element, swipe = next/previous)
+  and TalkBack (explore by touch); do not just trust props.
 
-## Texto grande y Dynamic Type
+## Large text and Dynamic Type
 
-- Permite el escalado del sistema (`allowFontScaling`); evita `maxFontSizeMultiplier`
-  agresivo salvo en etiquetas gráficas decorativas.
-- Prueba con el tamaño máximo del sistema y con "texto más grande" de accesibilidad.
-- Sin alturas fijas que corten texto: usa min-height y flexWrap en filas/botones.
-- Truncación solo con alternativa (detalle, expandir); no cortes sin aviso.
-- Cifras con `tabular-nums`; evita columnas estrechas que se rompan con el escalado.
-- Reflow a 320 CSS px equivalente: una columna, sin scroll horizontal.
+- Allow system scaling (`allowFontScaling`); avoid aggressive `maxFontSizeMultiplier`
+  except on decorative graphic labels.
+- Test with the system maximum size and with accessibility "larger text".
+- No fixed heights that cut text: use min-height and flexWrap in rows/buttons.
+- Truncation only with an alternative (detail, expand); do not cut without notice.
+- Numbers with `tabular-nums`; avoid narrow columns that break with scaling.
+- Reflow at the equivalent of 320 CSS px: one column, no horizontal scroll.
 
-## Color y estado
+## Color and state
 
-- Nunca comuniques estado solo con color: añade icono, texto o forma.
-- Contraste medido con script por pareja de roles en cada tema (texto, UI, foco,
-  bordes, placeholder); los estados que aplican opacidad (pressed/disabled) se
-  verifican en render. No estimes a ojo.
-- Texto sobre imágenes: usa overlay/scrim suficiente o evita texto sobre foto.
-- Borde de campo, icono y foco deben tener ≥3:1 contra su fondo.
-- Placeholder no es label; el label visible debe cumplir contraste.
+- Never communicate state with color alone: add an icon, text, or shape.
+- Contrast measured with a script per role pair in each theme (text, UI, focus,
+  borders, placeholder); states that apply opacity (pressed/disabled) are
+  verified at render. Do not eyeball it.
+- Text over images: use a sufficient overlay/scrim or avoid text over a photo.
+- Field border, icon, and focus must have ≥3:1 against their background.
+- Placeholder is not a label; the visible label must meet contrast.
 
-## Movimiento reducido
+## Reduced motion
 
-- Detecta `useReducedMotion()` o `AccessibilityInfo.isReduceMotionEnabled`, con
-  suscripción a cambios.
-- Desactiva scale, parallax, stagger y transiciones decorativas; usa fade de 120 ms
-  o estado instantáneo.
-- No elimines el cambio visual de estado ni el haptic (canal distinto).
-- Evita autoplay de video/carrusel con movimiento sin control de pausa.
+- Detect `useReducedMotion()` or `AccessibilityInfo.isReduceMotionEnabled`, with
+  a subscription to changes.
+- Disable scale, parallax, stagger, and decorative transitions; use a 120 ms fade
+  or an instant state.
+- Do not remove the visual state change or the haptic (a separate channel).
+- Avoid video/carousel autoplay with movement and no pause control.
 
-## Formularios accesibles
+## Accessible forms
 
-- Label visible + asociado (`accessibilityLabel`); no solo placeholder.
-- Tipo de teclado y autofill (`textContentType` iOS, `autoComplete` Android).
-- Error asociado al campo y anunciado; no solo borde rojo.
-- Botón submit con label que indica la acción ("Guardar cambios", no "OK").
-- Protección de cambios sin guardar con diálogo accesible.
+- Visible label + association (`accessibilityLabel`); not just a placeholder.
+- Keyboard type and autofill (`textContentType` iOS, `autoComplete` Android).
+- Error associated with the field and announced; not just a red border.
+- Submit button with a label that states the action ("Save changes", not "OK").
+- Guard against unsaved changes with an accessible dialog.
 
-## Acciones accesibles y foco programático
+## Accessible actions and programmatic focus
 
-- `accessibilityActions`/`onAccessibilityAction` para gestos complejos (swipe
-  cards, reordenar, acciones de fila): expón alternativas ("Conservar", "Descartar",
-  "Subir", "Eliminar") que el lector pueda invocar sin gesto fino.
-- `accessibilityRole`/`aria-*` modernos (`aria-label`, `aria-selected`,
-  `aria-busy`, `aria-live` si la versión de RN los soporta): unifica con las props
-  `accessibility*` del proyecto sin duplicar nombres.
-- Movimiento de foco programático: al abrir overlay, ir al primer control/título;
-  al cerrar, devolver al disparador; tras un submit fallido, foco al primer error o
-  al resumen. Usa refs/`focusable` y anuncia el motivo.
-- `accessibilityLanguage`/locale si el texto mezcla idiomas; evita que el lector
-  pronuncie mal códigos/fechas.
-- Live regions / `announceForAccessibility` con cola: no anuncies cada tecla ni
-  mensajes duplicados; un anuncio por cambio relevante (carga completada, error,
-  "Deshecho").
-- `accessibilityHint` solo cuando el resultado no es obvio; no lo uses para
-  repetir el label.
+- `accessibilityActions`/`onAccessibilityAction` for complex gestures (swipe
+  cards, reordering, row actions): expose alternatives ("Keep", "Discard",
+  "Move up", "Delete") that the reader can invoke without a fine gesture.
+- Modern `accessibilityRole`/`aria-*` (`aria-label`, `aria-selected`,
+  `aria-busy`, `aria-live` if the RN version supports them): unify with the project's
+  `accessibility*` props without duplicating names.
+- Programmatic focus movement: when opening an overlay, go to the first control/title;
+  when closing, return to the trigger; after a failed submit, focus the first error or
+  the summary. Use refs/`focusable` and announce the reason.
+- `accessibilityLanguage`/locale if the text mixes languages; avoid the reader
+  mispronouncing codes/dates.
+- Live regions / `announceForAccessibility` with a queue: do not announce every keystroke or
+  duplicate messages; one announcement per relevant change (load completed, error,
+  "Undone").
+- `accessibilityHint` only when the result is not obvious; do not use it to
+  repeat the label.
 
-## Preferencias del sistema y controles
+## System preferences and controls
 
-- Respeta **Bold Text**, **Increase Contrast**, **Reduce Transparency** y
-  **Reduce Motion** (iOS) y los ajustes equivalentes de Android: no asumas colores
-  o transparencias fijas; comprueba el aspecto con estas opciones activas.
-- **Switch Control / Voice Control / teclado externo:** todo operable sin gestos
-  finos, con foco visible, orden lógico y `Enter`/`Escape`; los arrastres tienen
-  alternativa accionable.
-- Texto grande con `allowFontScaling` en todos los textos de UI; imágenes con
-  texto alternativo y gráficos con descripción/tabla alternativa.
-- No uses `maxFontSizeMultiplier` para esconder problemas de layout.
+- Respect **Bold Text**, **Increase Contrast**, **Reduce Transparency**, and
+  **Reduce Motion** (iOS) and the equivalent Android settings: do not assume fixed
+  colors or transparencies; check the appearance with these options enabled.
+- **Switch Control / Voice Control / external keyboard:** everything operable without fine
+  gestures, with visible focus, logical order, and `Enter`/`Escape`; drags have an
+  actionable alternative.
+- Large text with `allowFontScaling` on all UI texts; images with
+  alternative text and charts with an alternative description/table.
+- Do not use `maxFontSizeMultiplier` to hide layout problems.
 
-## Media, gráficos y datos
+## Media, charts, and data
 
-- Imágenes informativas con `accessibilityLabel`/alt descriptivo (no el nombre de
-  archivo); decorativas ocultas al lector (`accessibilityElementsHidden`/
+- Informative images with a descriptive `accessibilityLabel`/alt (not the file
+  name); decorative ones hidden from the reader (`accessibilityElementsHidden`/
   `importantForAccessibility="no"`).
-- Gráficos: título, resumen textual de la tendencia y tabla/lista equivalente
-  accesible; no dependas solo del color (usa patrones/etiquetas).
-- Videos/audio: controles accesibles, subtítulos/captions si hay voz, pausa al
-  salir y sin autoplay con sonido.
-- Mapas: marcadores accesibles con label y alternativa en lista; evita mapas como
-  única representación de una dirección.
+- Charts: title, textual summary of the trend, and an equivalent accessible table/list;
+  do not rely on color alone (use patterns/labels).
+- Video/audio: accessible controls, subtitles/captions if there is voice, pause on
+  exit, and no autoplay with sound.
+- Maps: accessible markers with a label and an alternative in a list; avoid maps as
+  the only representation of an address.
 
-## Herramientas y revisión
+## Tools and review
 
-- **Accessibility Inspector** (iOS) y **Accessibility Scanner**/TalkBack (Android):
-  audita roles, labels, contraste y targets; corrige los avisos reales.
-- **React Native DevTools / inspector** para verificar árbol y props de
-  accesibilidad; tests RNTL con asserts de rol/label/estado.
-- Revisión manual por release: recorrido completo con VoiceOver y TalkBack,
-  texto grande, reduced motion y teclado externo/Switch Control.
-- Documenta en el proyecto las limitaciones de accesibilidad conocidas (p. ej.
-  mapas/WebView) y su alternativa.
+- **Accessibility Inspector** (iOS) and **Accessibility Scanner**/TalkBack (Android):
+  audit roles, labels, contrast, and targets; fix the real warnings.
+- **React Native DevTools / inspector** to verify the accessibility tree and props;
+  RNTL tests with role/label/state asserts.
+- Manual review per release: full walkthrough with VoiceOver and TalkBack,
+  large text, reduced motion, and external keyboard/Switch Control.
+- Document known accessibility limitations in the project (e.g.
+  maps/WebView) and their alternative.
 
-## Teclado y controles externos
+## Keyboard and external controls
 
-- Con teclado externo/Switch Control: foco visible, orden lógico, `Enter` activa,
-  `Escape` cierra sheets/diálogos.
-- Evita trampas de foco; al cerrar un overlay devuelve el foco al origen.
-- Touch targets y textos funcionan también con Switch Control (sin gestos finos).
+- With an external keyboard/Switch Control: visible focus, logical order, `Enter` activates,
+  `Escape` closes sheets/dialogs.
+- Avoid focus traps; when closing an overlay, return focus to the origin.
+- Touch targets and texts also work with Switch Control (no fine gestures).
 
-## Haptics y lectores
+## Haptics and screen readers
 
-- El haptic es un refuerzo, nunca el único o principal indicio de una acción.
-- Un lector de pantalla + haptic simultáneos deben coincidir en significado.
+- The haptic is a reinforcement, never the only or main cue for an action.
+- A screen reader + haptic at the same time must agree in meaning.
 
-## Checklist manual
+## Manual checklist
 
-- [ ] Todo control tiene rol, label y estado en VoiceOver/TalkBack.
-- [ ] Orden de lectura coincide con el visual; decorativos ocultos.
-- [ ] Objetivos ≥44/48 con separación ≥8; `hitSlop` en iconos.
-- [ ] Texto al tamaño máximo sin cortes ni solapes.
-- [ ] Contraste medido por roles en todos los temas; estados con opacidad verificados en render.
-- [ ] Errores de formulario anunciados y recuperables.
-- [ ] Foco visible con teclado; Escape cierra overlays; foco devuelto al cerrar.
-- [ ] Arrastres con alternativa; estado nunca solo por color.
-- [ ] Reduced motion respetado; estado aún comprensible.
-- [ ] Gestos complejos con `accessibilityActions`; foco programático en overlays y
-      errores; live regions sin ruido.
-- [ ] Bold Text / Increase Contrast / Reduce Transparency / Switch Control probados.
-- [ ] Media con alt; gráficos con resumen y tabla alternativa.
-- [ ] Revisado con Accessibility Inspector/Scanner y lector en dispositivo.
+- [ ] Every control has role, label, and state in VoiceOver/TalkBack.
+- [ ] Reading order matches the visual; decorative elements hidden.
+- [ ] Targets ≥44/48 with spacing ≥8; `hitSlop` on icons.
+- [ ] Text at maximum size with no cuts or overlaps.
+- [ ] Contrast measured per role in all themes; opacity states verified at render.
+- [ ] Form errors announced and recoverable.
+- [ ] Focus visible with keyboard; Escape closes overlays; focus returned on close.
+- [ ] Drags with an alternative; state never by color alone.
+- [ ] Reduced motion respected; state still understandable.
+- [ ] Complex gestures with `accessibilityActions`; programmatic focus in overlays and
+      errors; live regions without noise.
+- [ ] Bold Text / Increase Contrast / Reduce Transparency / Switch Control tested.
+- [ ] Media with alt; charts with a summary and an alternative table.
+- [ ] Reviewed with Accessibility Inspector/Scanner and a reader on device.

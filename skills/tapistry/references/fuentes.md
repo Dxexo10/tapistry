@@ -1,23 +1,23 @@
-# Fuentes y estándares
+# Sources and standards
 
-Documentación oficial que respalda las reglas de esta skill. Consúltala cuando
-necesites el detalle normativo o de API antes de inventar comportamiento.
+Official documentation that backs the rules of this skill. Consult it when you
+need normative or API detail before inventing behavior.
 
-## Bases de diseño y plataforma
+## Design and platform foundations
 
-- Convenciones de interfaz de iOS: documentación oficial de diseño de la plataforma.
+- iOS interface conventions: official platform design documentation.
 - Material 3 (Android): https://m3.material.io/
 - Material Design — Haptics / Motion: https://m3.material.io/foundations/motion
 - Android developers — Edge-to-edge: https://developer.android.com/develop/ui/views/layout/edge-to-edge
 
-## Accesibilidad
+## Accessibility
 
 - WCAG 2.2 (W3C): https://www.w3.org/TR/WCAG22/
 - React Native Accessibility: https://reactnative.dev/docs/accessibility
-- Accesibilidad en iOS (VoiceOver): documentación oficial de accesibilidad de la plataforma.
+- Accessibility on iOS (VoiceOver): official platform accessibility documentation.
 - Android Accessibility: https://developer.android.com/guide/topics/ui/accessibility
 
-## Stack de referencia
+## Reference stack
 
 - React Native: https://reactnative.dev/docs/getting-started
 - Expo: https://docs.expo.dev/
@@ -31,20 +31,20 @@ necesites el detalle normativo o de API antes de inventar comportamiento.
 - `expo-local-authentication`: https://docs.expo.dev/versions/latest/sdk/local-authentication/
 - `@gorhom/bottom-sheet`: https://gorhom.dev/react-native-bottom-sheet/
 
-## Rendimiento y testing
+## Performance and testing
 
 - React Native Performance: https://reactnative.dev/docs/performance
 - Maestro: https://docs.maestro.dev/
 - Testing Library React Native: https://callstack.github.io/react-native-testing-library/
 
-## Internacionalización
+## Internationalization
 
 - MDN `Intl.NumberFormat`: https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat
 - MDN `Intl.DateTimeFormat`: https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat
 - i18next: https://www.i18next.com/
 
-## Nota de mantenimiento
+## Maintenance note
 
-Estas URLs son documentación pública de referencia; verifica la versión vigente al
-aplicar una API concreta. Si una regla de la skill y la documentación oficial
-difieren por una versión nueva, documenta el cambio y adapta la skill.
+These URLs are public reference documentation; verify the current version when
+applying a specific API. If a skill rule and the official documentation differ
+because of a new version, document the change and adapt the skill.

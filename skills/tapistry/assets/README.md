@@ -1,46 +1,46 @@
-# Assets de código
+# Code assets
 
-Plantillas **reales y copiables** (TypeScript) para arrancar una pantalla con el
-tacto y los tokens de Tapistry. Adáptalas al proyecto; si ya tienes un design
-system, usa sus tokens en lugar de los valores de ejemplo.
+**Real, copyable templates** (TypeScript) for starting a screen with Tapistry's
+touch and tokens. Adapt them to the project; if you already have a design system,
+use its tokens instead of the sample values.
 
-| Archivo | Qué aporta |
+| File | What it provides |
 | --- | --- |
-| `tokens.ts` | Tokens semánticos de ejemplo (preset `tinta-minimal`), con `fieldBorder`, `focus`, elevación y motion |
-| `haptics.ts` | Tipo `HapticKind`, mapa acción→haptic y `playHaptic` con preferencia global |
-| `tactile-pressable.tsx` | `TactilePressable`: press-in 90 ms, spring de salida, haptic, reduced motion, disabled, focus, loading y selected |
-| `theme-provider.tsx` | `ThemeProvider`/`useTheme`: preferencia `system|light|dark` persistida, tokens claro/oscuro y cambio en caliente |
-| `ejemplo-pantalla.tsx` | Pantalla `TodayScreen`: lista, estados, safe areas y botón primario |
+| `tokens.ts` | Sample semantic tokens (preset `tinta-minimal`), with `fieldBorder`, `focus`, elevation, and motion |
+| `haptics.ts` | `HapticKind` type, action→haptic map, and `playHaptic` with a global preference |
+| `tactile-pressable.tsx` | `TactilePressable`: 90 ms press-in, release spring, haptic, reduced motion, disabled, focus, loading, and selected |
+| `theme-provider.tsx` | `ThemeProvider`/`useTheme`: persisted `system|light|dark` preference, light/dark tokens, and live switching |
+| `ejemplo-pantalla.tsx` | `TodayScreen` screen: list, states, safe areas, and primary button |
 
-## Requisitos en tu proyecto
+## Requirements in your project
 
-- React Native + TypeScript (modo estricto recomendado).
-- `react-native-reanimated` (con su plugin de Babel configurado) y `expo-haptics`
-  (o adapta `haptics.ts` a `react-native-haptic-feedback`/nativo).
-- `react-native-safe-area-context` para `useSafeAreaInsets` en el ejemplo.
+- React Native + TypeScript (strict mode recommended).
+- `react-native-reanimated` (with its Babel plugin configured) and `expo-haptics`
+  (or adapt `haptics.ts` to `react-native-haptic-feedback`/native).
+- `react-native-safe-area-context` for `useSafeAreaInsets` in the example.
 
-## Cómo integrarlas
+## How to integrate them
 
-1. Copia los archivos a `components/ui/` o `lib/` según la estructura del proyecto.
-2. Sustituye los valores de `tokens.ts` por los tokens existentes; no dupliques
-   variables ni hex sueltos en los componentes.
-3. Ajusta `HAPTIC_MAP` si el producto usa otra nomenclatura de acciones.
-4. Conecta `onAddTask` del ejemplo a la navegación real (expo-router/react-navigation).
-5. Verifica el resultado en dispositivo: press feedback, haptics, lectores, texto
-   grande, reduced motion y tamaños 320/375/430 px.
-6. Ejecuta lint/typecheck/tests de tu proyecto tras integrar.
+1. Copy the files to `components/ui/` or `lib/` depending on the project structure.
+2. Replace the values in `tokens.ts` with existing tokens; do not duplicate
+   variables or loose hex values in components.
+3. Adjust `HAPTIC_MAP` if the product uses a different action nomenclature.
+4. Connect the example's `onAddTask` to real navigation (expo-router/react-navigation).
+5. Verify the result on a device: press feedback, haptics, screen readers, large
+   text, reduced motion, and 320/375/430 px sizes.
+6. Run your project's lint/typecheck/tests after integrating.
 
-## Notas
+## Notes
 
-- El press feedback usa `withTiming` en `onPressIn` y `withSpring` en `onPressOut`;
-  respeta el contrato de `references/tacto.md`.
-- `TactilePressable` hereda las props de `Pressable`: pásale `accessibilityRole`,
-  `accessibilityLabel`, `accessibilityState` y `testID` como en el ejemplo.
-- `TactilePressable` cubre default, pressed, focus, disabled, loading y selected.
-  El estado **error** lo aporta el componente de producto (`TextField`/`Button`),
-  con borde/icono/label y anuncio al lector.
-- `tokens.ts` es el tema claro (`tinta-minimal`); `theme-provider.tsx` incluye el
-  tema oscuro de referencia (`nocturno-suave`) derivado de los mismos roles. Adáptalo
-  a MMKV/el storage del proyecto y añade StatusBar/navegación Android en la raíz.
-- Estas plantillas no se compilan en este repo (no hay dependencias RN instaladas);
-  son referencia para copiar y tipar en el proyecto destino.
+- Press feedback uses `withTiming` in `onPressIn` and `withSpring` in `onPressOut`;
+  it follows the contract in `references/tacto.md`.
+- `TactilePressable` inherits `Pressable` props: pass it `accessibilityRole`,
+  `accessibilityLabel`, `accessibilityState`, and `testID` as in the example.
+- `TactilePressable` covers default, pressed, focus, disabled, loading, and selected.
+  The **error** state comes from the product component (`TextField`/`Button`), with
+  border/icon/label and a screen reader announcement.
+- `tokens.ts` is the light theme (`tinta-minimal`); `theme-provider.tsx` includes
+  the reference dark theme (`nocturno-suave`) derived from the same roles. Adapt it
+  to MMKV/the project's storage and add StatusBar/Android navigation at the root.
+- These templates are not compiled in this repo (no RN dependencies installed);
+  they are references to copy and type in the target project.

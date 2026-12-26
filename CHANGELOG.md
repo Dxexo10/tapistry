@@ -64,6 +64,15 @@ Versión del plugin y de la skill: `2.0.0`.
 - Decisión documentada: `assets/` son plantillas no compiladas en este repo (ver
   `assets/README.md` y README); la demo `example/` es un prototipo visual web.
 
+### Cambiado
+
+- Cuerpo de la skill traducido íntegramente al inglés: `SKILL.md` (frontmatter
+  `description` y cuerpo), las 41 referencias, los 3 presets, `assets/README.md`,
+  comentarios y textos de ejemplo de `assets/`, las cheatsheets de la raíz, los
+  mensajes de `scripts/` y el reporte `references/contraste-medido.md` (generado
+  por `check-contrast.mjs --write`). Nombres de archivo, rutas, enlaces, tokens y
+  presets se mantienen; los READMEs conservan su versión en español e inglés.
+
 ### Corregido
 
 - Capturas de `docs/screenshots/` regeneradas con la demo v2.0.0 (390×844) y

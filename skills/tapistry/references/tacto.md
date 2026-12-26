@@ -1,113 +1,114 @@
-# Tacto: feedback al toque y haptics
+# Touch: tap feedback and haptics
 
-El tacto es la firma de esta skill. Un botón que responde tarde, se mueve bajo el
-dedo o vibra en cada tap arruina la sensación. Este archivo define el contrato.
+Touch is the signature of this skill. A button that responds late, moves under the
+finger or vibrates on every tap ruins the feel. This file defines the contract.
 
-## Contrato de tacto
+## Touch contract
 
-1. **Inmediatez:** el estado pressed aparece en `onPressIn` (<50 ms desde el primer
-   contacto). Nunca esperes a `onPress` (que ocurre al soltar).
-2. **Física:** al soltar o cancelar, el visual vuelve con un spring corto, no con
-   un corte seco. La respuesta se siente como un objeto real.
-3. **Contención:** el cambio visual es pequeño (≤3 % de escala) y la animación dura
-   lo que tarda un dedo en reaccionar.
-4. **Consistencia:** todos los botones, filas, chips y toggles comparten el mismo
-   press state y los mismos tiempos.
-5. **Causa-efecto:** el haptic corresponde a la acción (selección, impacto,
-   notificación) y ocurre en el momento exacto del gesto o del resultado.
-6. **Nunca sobre lo inactivo:** disabled, scroll, teclado o carga no disparan
-   feedback táctil.
+1. **Immediacy:** the pressed state appears on `onPressIn` (<50 ms from first
+   contact). Never wait for `onPress` (which fires on release).
+2. **Physics:** on release or cancel, the visual returns with a short spring, not a
+   hard cut. The response feels like a real object.
+3. **Restraint:** the visual change is small (≤3% scale) and the animation lasts as
+   long as a finger takes to react.
+4. **Consistency:** all buttons, rows, chips and toggles share the same press state
+   and the same timings.
+5. **Cause and effect:** the haptic matches the action (selection, impact,
+   notification) and happens at the exact moment of the gesture or the result.
+6. **Never on inactive elements:** disabled, scroll, keyboard or loading never
+   trigger touch feedback.
 
-## Anatomía del press
+## Press anatomy
 
-| Fase | Trigger | Visual | Haptic |
+| Phase | Trigger | Visual | Haptic |
 | --- | --- | --- | --- |
-| Reposo | — | `scale 1`, `opacity 1` | — |
-| Press-in | `onPressIn` | `scale 0.97`, `opacity 0.92` en 90 ms | El que defina el control |
-| Cancel / arrastrar fuera | `onPressOut` sin `onPress` | spring a `scale 1` | Ninguno |
-| Press-out (tap válido) | `onPressOut` | spring a `scale 1` en ~180 ms | Éxito, si aplica |
-| Disabled | — | `opacity 0.4`, sin scale | Ninguno |
+| Rest | — | `scale 1`, `opacity 1` | — |
+| Press-in | `onPressIn` | `scale 0.97`, `opacity 0.92` over 90 ms | Whatever the control defines |
+| Cancel / drag out | `onPressOut` without `onPress` | spring to `scale 1` | None |
+| Press-out (valid tap) | `onPressOut` | spring to `scale 1` in ~180 ms | Success, if applicable |
+| Disabled | — | `opacity 0.4`, no scale | None |
 
-- La zona de toque **no se mueve**: el transform escala el visual dentro del layout,
-  nunca cambia position/size ni provoca reflow.
-- Para superficies grandes (cards, filas, sheets) usa `scale 0.98` o solo `opacity`
-  (0.9); si hay muchas filas, no escales cada una si se siente nervioso.
-- En Android, combina el ripple nativo (`android_ripple`) con el feedback de escala
-  solo si el proyecto lo permite; en iOS no hay ripple nativo: usa el press state.
-- Si el control tiene icono animado, el icono responde junto con el contenedor; no
-  añadas una segunda coreografía.
+- The touch area **does not move**: the transform scales the visual inside the
+  layout, never changes position/size and never causes reflow.
+- For large surfaces (cards, rows, sheets) use `scale 0.98` or opacity only
+  (0.9); if there are many rows, don't scale each one if it feels nervous.
+- On Android, combine the native ripple (`android_ripple`) with the scale feedback
+  only if the project allows it; on iOS there's no native ripple: use the press state.
+- If the control has an animated icon, the icon responds together with the
+  container; don't add a second choreography.
 
-## Mapa de haptics
+## Haptics map
 
-Usa la API disponible (`expo-haptics` en Expo, `react-native-haptic-feedback` o
-nativo). Un haptic por intención; **nunca** combines varios.
+Use the available API (`expo-haptics` in Expo, `react-native-haptic-feedback` or
+native). One haptic per intent; **never** combine several.
 
-| Acción | API (expo-haptics) | Fuerza |
+| Action | API (expo-haptics) | Strength |
 | --- | --- | --- |
-| Cambiar tab, segmento, chip, picker | `selectionAsync()` | selección |
+| Change tab, segment, chip, picker | `selectionAsync()` | selection |
 | Toggle / switch / checkbox / radio | `impactAsync(Light)` | light |
-| Botón secundario / ghost / icono | `impactAsync(Light)` | light |
-| Acción primaria / confirmar | `impactAsync(Medium)` | medium |
-| Acción destructiva confirmada | `impactAsync(Heavy)` | heavy (raro) |
-| Soltar un ítem arrastrado en su sitio | `impactAsync(Medium)` | medium |
-| Operación completada con éxito | `notificationAsync(Success)` | success |
-| Error de operación | `notificationAsync(Error)` | error |
-| Advertencia / límite alcanzado | `notificationAsync(Warning)` | warning |
+| Secondary / ghost / icon button | `impactAsync(Light)` | light |
+| Primary action / confirm | `impactAsync(Medium)` | medium |
+| Confirmed destructive action | `impactAsync(Heavy)` | heavy (rare) |
+| Dropping a dragged item in place | `impactAsync(Medium)` | medium |
+| Operation completed successfully | `notificationAsync(Success)` | success |
+| Operation error | `notificationAsync(Error)` | error |
+| Warning / limit reached | `notificationAsync(Warning)` | warning |
 
-Reglas:
+Rules:
 
-- **No** en scroll, momentum, teclado, búsqueda mientras escribe ni cuando el
-  usuario repite pulsaciones más rápido de ~150 ms.
-- **No** en disabled ni en `onPressIn` si la acción puede cancelarse (el haptic va
-  en la acción válida o en el resultado, no en el primer contacto salvo toggles).
-- **No** en cada botón por inercia: el haptic refuerza lo importante, no lo rellena.
-- El haptic **nunca** es el único feedback: siempre hay cambio visual, estado
-  accesible y, si procede, cambio de contenido.
-- Respeta una preferencia de usuario (`hapticsEnabled`) si el producto la ofrece;
-  el ajuste del sistema no siempre permite desactivarlas.
+- **Never** on scroll, momentum, keyboard, search while typing, or when the user
+  taps faster than ~150 ms.
+- **Never** on disabled or on `onPressIn` if the action can be cancelled (the haptic
+  goes on the valid action or on the result, not on the first contact except for toggles).
+- **Never** on every button out of inertia: the haptic reinforces what matters, it
+  doesn't fill gaps.
+- The haptic is **never** the only feedback: there is always a visual change, an
+  accessible state and, where applicable, a content change.
+- Respect a user preference (`hapticsEnabled`) if the product offers it; the system
+  setting doesn't always allow turning them off.
 
-## Long press y gestos
+## Long press and gestures
 
-- Long press: al superar el umbral (400–500 ms) `impactAsync(Light)` y muestra
-  progreso/cambio de estado; al soltar, `Light` o el haptic de la acción.
-- Arrastrar para reordenar: haptic `Light` al elevar y `Medium` al soltar en sitio.
-- Swipe para acción: `Light` al abrir; la acción en sí lleva su propio haptic al
-  confirmarse. Acción destructiva confirmada: `Heavy`; `Warning` solo para
-  advertencias o límites alcanzados.
-- Deslizar un sheet: no des vibración por cada píxel; `Light` al cruzar un detent
-  si la UI lo soporta, o ninguno.
+- Long press: when the threshold is passed (400–500 ms) `impactAsync(Light)` and show
+  progress/state change; on release, `Light` or the haptic of the action.
+- Drag to reorder: `Light` haptic on lift and `Medium` on drop in place.
+- Swipe for action: `Light` on open; the action itself carries its own haptic on
+  confirmation. Confirmed destructive action: `Heavy`; `Warning` only for warnings
+  or limits reached.
+- Swiping a sheet: don't vibrate on every pixel; `Light` when crossing a detent
+  if the UI supports it, or none.
 
-## Estados del control
+## Control states
 
-| Estado | Visual | Comportamiento |
+| State | Visual | Behavior |
 | --- | --- | --- |
-| Default | `opacity 1`, fondo/label definidos | Recibe toque |
-| Pressed | scale 0.97 + opacity 0.92 | Feedback inmediato |
-| Focus (teclado ext.) | Anillo visible de 2–3 px | Navegable con Tab |
-| Disabled | opacity 0.4 | Sin press state, sin haptic, no recibe toque |
-| Loading | Spinner donde va el icono; texto y ancho estables | No re-dispara, no haptic hasta terminar |
-| Error | Borde/ícono/label de error, sin cambiar el tamaño | Anuncia el error al lector |
-| Selected | Fondo/acento/indicador + estado accesible | Haptic de selección al cambiar |
+| Default | `opacity 1`, background/label defined | Receives touch |
+| Pressed | scale 0.97 + opacity 0.92 | Immediate feedback |
+| Focus (external keyboard) | Visible ring of 2–3 px | Navigable with Tab |
+| Disabled | opacity 0.4 | No press state, no haptic, doesn't receive touch |
+| Loading | Spinner where the icon goes; text and width stable | Doesn't re-trigger, no haptic until finished |
+| Error | Error border/icon/label, without changing the size | Announces the error to the screen reader |
+| Selected | Background/accent/indicator + accessible state | Selection haptic on change |
 
-- Mientras carga, bloquea la acción (disabled) pero conserva la anchura para no
-  mover el layout; el haptic de éxito/error va al concluir.
-- El estado se comunica con color + forma/texto, nunca solo color.
-- `accessibilityState={{ disabled, busy, selected }}` refleja el estado real.
-- `TactilePressable` cubre default, pressed, focus, disabled, selected y loading.
-  El estado **error** lo aporta el componente de producto (`TextField`/`Button`):
-  borde/icono/label + anuncio al lector, sin cambiar el tamaño.
+- While loading, block the action (disabled) but keep the width so the layout
+  doesn't shift; the success/error haptic comes at completion.
+- State is communicated with color + shape/text, never color alone.
+- `accessibilityState={{ disabled, busy, selected }}` reflects the real state.
+- `TactilePressable` covers default, pressed, focus, disabled, selected and loading.
+  The **error** state is provided by the product component (`TextField`/`Button`):
+  border/icon/label + screen reader announcement, without changing the size.
 
-## Movimiento reducido y preferencias
+## Reduced motion and preferences
 
-- `useReducedMotion()` (Reanimated) o `AccessibilityInfo.isReduceMotionEnabled`:
-  - elimina scale, parallax y stagger;
-  - sustituye por fade de 120 ms o cambio instantáneo;
-  - conserva el cambio de estado y su anuncio accesible.
-- El haptic puede mantenerse si el usuario no lo ha desactivado; no es movimiento.
-- El sonido está **desactivado por defecto**; solo si el brief lo pide, sutil y
-  nunca como sustituto del feedback visual.
+- `useReducedMotion()` (Reanimated) or `AccessibilityInfo.isReduceMotionEnabled`:
+  - removes scale, parallax and stagger;
+  - replaces them with a 120 ms fade or an instant change;
+  - keeps the state change and its accessible announcement.
+- The haptic can stay if the user hasn't turned it off; it isn't motion.
+- Sound is **off by default**; only if the brief asks for it, subtle and never as a
+  substitute for visual feedback.
 
-## Receta reutilizable (React Native + Reanimated)
+## Reusable recipe (React Native + Reanimated)
 
 ```tsx
 import { useState } from 'react';
@@ -185,23 +186,23 @@ export function TactilePressable({
 }
 ```
 
-Notas:
+Notes:
 
-- `haptic` por defecto `light`; para un tab/segmento pasa `selection`, para la
-  acción primaria `medium`.
-- Si el tap abre una navegación, el haptic de selección debe ir en el momento del
-  tap; el de destino no se repite.
-- Para el éxito asíncrono, llama `Haptics.notificationAsync(Success)` cuando la
-  mutación confirme, no antes.
+- `haptic` defaults to `light`; for a tab/segment pass `selection`, for the primary
+  action `medium`.
+- If the tap opens a navigation, the selection haptic must fire at the moment of the
+  tap; it isn't repeated at the destination.
+- For asynchronous success, call `Haptics.notificationAsync(Success)` when the
+  mutation confirms, not before.
 
-## Checklist de satisfacción
+## Feel checklist
 
-- [ ] El press se ve en el primer contacto, no al soltar.
-- [ ] Release con spring; sin rebotes visibles ni cortes.
-- [ ] El layout no se mueve al presionar; la zona táctil es estable.
-- [ ] Haptic coherente con el mapa; no hay dos seguidos en una acción.
-- [ ] Nada vibra en scroll, teclado, disabled o carga.
-- [ ] Estados loading/error/disabled con feedback claro y accesible.
-- [ ] Reduced motion respetado; el estado sigue siendo comprensible.
-- [ ] Funciona con una mano y con texto grande.
-- [ ] El haptic no es nunca el único aviso.
+- [ ] The press is visible on first contact, not on release.
+- [ ] Release with spring; no visible bounces or cuts.
+- [ ] The layout doesn't move when pressed; the touch area is stable.
+- [ ] Haptic consistent with the map; never two in a row for one action.
+- [ ] Nothing vibrates on scroll, keyboard, disabled or loading.
+- [ ] loading/error/disabled states with clear, accessible feedback.
+- [ ] Reduced motion respected; the state remains understandable.
+- [ ] Works one-handed and with large text.
+- [ ] The haptic is never the only cue.

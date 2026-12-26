@@ -1,67 +1,67 @@
 # Tapistry — Performance cheatsheet
 
-Referencia rápida de rendimiento móvil para que el feedback táctil se sienta
-inmediato. Detalle en
+Quick reference for mobile performance so touch feedback feels immediate.
+Detail in
 [`skills/tapistry/references/rendimiento.md`](skills/tapistry/references/rendimiento.md).
 
-## Presupuestos
+## Budgets
 
-| Métrica | Objetivo |
+| Metric | Target |
 | --- | --- |
-| Frame (60 Hz) | 16,6 ms |
-| Frame (120 Hz) | 8,3 ms |
-| Respuesta al primer contacto | < 50 ms, en hilo UI |
-| Cambio de estado visual | 150–250 ms |
-| Arranque en frío (TTI) | < 2 s en dispositivo medio |
-| Jank en scroll | 0 frames perdidos en lista típica |
-| Chunk / ruta | Carga diferida; sin imports pesados en el arranque |
+| Frame (60 Hz) | 16.6 ms |
+| Frame (120 Hz) | 8.3 ms |
+| Response on first contact | < 50 ms, on the UI thread |
+| Visual state change | 150–250 ms |
+| Cold start (TTI) | < 2 s on a mid-range device |
+| Scroll jank | 0 dropped frames in a typical list |
+| Chunk / route | Lazy loading; no heavy imports at startup |
 
-## Animación y gestos
+## Animation and gestures
 
-- Anima con **Reanimated worklets** en el hilo UI; Gesture Handler para gestos.
-- Solo `transform` y `opacity`; nunca `width`, `height`, `top`, `left`.
-- No `setState` por frame; usa `useSharedValue`.
-- Layout animations solo en cambios pequeños y puntuales.
-- No animes elementos con sombra pesada; evita blur en movimiento.
+- Animate with **Reanimated worklets** on the UI thread; Gesture Handler for gestures.
+- `transform` and `opacity` only; never `width`, `height`, `top`, `left`.
+- No `setState` per frame; use `useSharedValue`.
+- Layout animations only for small, occasional changes.
+- Do not animate elements with heavy shadows; avoid blur while moving.
 
-## Listas
+## Lists
 
-- `FlashList` (o `SectionList` con ventana) para listas largas; nunca `ScrollView`.
-- `keyExtractor` estable; `estimatedItemSize` real; `memo` en filas; evitar
-  closures inline en `renderItem`.
-- Paginación/infinite con umbral; no cargues todo antes de mostrar.
-- Separa el encabezado de la lista del componente que se re-renderiza.
+- `FlashList` (or `SectionList` with a window) for long lists; never `ScrollView`.
+- Stable `keyExtractor`; real `estimatedItemSize`; `memo` rows; avoid inline
+  closures in `renderItem`.
+- Pagination/infinite scroll with a threshold; do not load everything before showing.
+- Separate the list header from the component that re-renders.
 
-## Imágenes
+## Images
 
-- `expo-image` con `cachePolicy`, tamaño exacto (no originales enormes),
-  placeholder `blurhash`; precarga lo visible siguiente.
-- Redimensiona en build/CDN; evita PNG grandes; usa WebP/AVIF si aplica.
+- `expo-image` with `cachePolicy`, exact size (not huge originals), `blurhash`
+  placeholder; preload the next visible item.
+- Resize in build/CDN; avoid large PNGs; use WebP/AVIF if applicable.
 
-## Arranque y navegación
+## Startup and navigation
 
-- Rutas y features con carga diferida; difiere analítica y SDKs no críticos.
-- `freezeOnBlur` en pantallas inactivas (react-native-screens).
-- Hermes activo; arquitectura nueva (Fabric/TurboModules) si el proyecto lo permite.
-- Lazy load de pantallas pesadas; no ejecutes trabajo pesado en render.
+- Lazy-loaded routes and features; defer analytics and non-critical SDKs.
+- `freezeOnBlur` on inactive screens (react-native-screens).
+- Hermes enabled; new architecture (Fabric/TurboModules) if the project allows it.
+- Lazy load heavy screens; do not run heavy work during render.
 
-## Memoria y red
+## Memory and network
 
-- Limpia listeners, intervalos, suscripciones y `AbortController`.
-- Caché de queries con `staleTime`/`gcTime`; evita refetch en cada foco.
-- Precarga de datos al acercarse a la pantalla; no bloquees la transición.
+- Clean up listeners, intervals, subscriptions, and `AbortController`.
+- Query cache with `staleTime`/`gcTime`; avoid refetch on every focus.
+- Prefetch data as the screen approaches; do not block the transition.
 
-## Medir (no adivines)
+## Measure (do not guess)
 
 - React Native DevTools Profiler; Android Studio Profiler; Xcode Instruments.
-- Métricas de FlashList y FPS reales en dispositivo medio/bajo.
-- Repite la medición antes y después; documenta el número, no la sensación.
+- FlashList metrics and real FPS on a mid/low-range device.
+- Repeat the measurement before and after; document the number, not the feeling.
 
 ## Checklist
 
-- [ ] Scroll a 60/120 fps en dispositivo real (no solo emulador).
-- [ ] Press feedback responde aunque el JS thread esté ocupado.
-- [ ] Listas largas virtualizadas y estables.
-- [ ] Imágenes dimensionadas y en caché.
-- [ ] Arranque medido; sin SDKs pesados en el camino crítico.
-- [ ] Memoria estable tras navegar atrás/adelante repetidas veces.
+- [ ] Scroll at 60/120 fps on a real device (not just an emulator).
+- [ ] Press feedback responds even when the JS thread is busy.
+- [ ] Long lists virtualized and stable.
+- [ ] Images sized and cached.
+- [ ] Measured startup; no heavy SDKs on the critical path.
+- [ ] Stable memory after navigating back/forward repeatedly.

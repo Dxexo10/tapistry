@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Comprueba que todos los enlaces relativos de los markdown del repo resuelvan.
+// Checks that every relative link in the repo's markdown files resolves.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -32,10 +32,10 @@ for (const file of mdFiles) {
     const resolved = path.resolve(path.dirname(file), clean);
     if (!fs.existsSync(resolved)) {
       broken++;
-      console.error(`ROTO ${path.relative(root, file)} -> ${target}`);
+      console.error(`BROKEN ${path.relative(root, file)} -> ${target}`);
     }
   }
 }
 
-console.log(`${mdFiles.length} markdown · ${checked} enlaces relativos · ${broken} rotos`);
+console.log(`${mdFiles.length} markdown · ${checked} relative links · ${broken} broken`);
 process.exit(broken === 0 ? 0 : 1);

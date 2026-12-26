@@ -1,280 +1,280 @@
-# Patrones de interacción móvil
+# Mobile interaction patterns
 
-Reglas propias de tacto, gesto, movimiento y accesibilidad para cinco patrones
-que aparecen en casi toda app móvil. Se apoyan en `tokens.md` y `tacto.md`.
+Rules specific to touch, gesture, motion and accessibility for five patterns
+that appear in almost every mobile app. They build on `tokens.md` and `tacto.md`.
 
-| Patrón | Para qué | Gesto clave | Haptic clave | Alternativa accesible |
+| Pattern | What it's for | Key gesture | Key haptic | Accessible alternative |
 | --- | --- | --- | --- | --- |
-| Tab Bar | Navegación de nivel superior | Tap | `selection` al cambiar | Tabs con label/estado |
-| Bottom sheet | Tarea corta y contextual | Arrastre + tap | Ninguno continuo; `light` al soltar | Botón cerrar |
-| Swipe Cards | Decidir uno a uno sobre un mazo | Pan horizontal | `medium` al decidir | Botones aceptar/rechazar |
-| Onboarding Carousel | Orientación breve del primer uso | Swipe de páginas | `selection` por página | Botones siguiente/atrás |
-| Floating Action Button | Acción primaria única de la pantalla | Tap (o expandir) | `medium` | Botón con label |
+| Tab Bar | Top-level navigation | Tap | `selection` on change | Tabs with label/state |
+| Bottom sheet | Short, contextual task | Drag + tap | None continuous; `light` on drop | Close button |
+| Swipe Cards | Decide one by one over a deck | Horizontal pan | `medium` on decision | Accept/reject buttons |
+| Onboarding Carousel | Brief orientation on first use | Page swipe | `selection` per page | Next/back buttons |
+| Floating Action Button | Single primary action of the screen | Tap (or expand) | `medium` | Button with label |
 
 ---
 
 ## 01. Tab Bar
 
-**Propósito:** navegación principal entre 3–5 secciones de nivel superior. No es
-una barra de acciones ni un menú de ajustes.
+**Purpose:** main navigation between 3–5 top-level sections. It's not
+an action bar or a settings menu.
 
-### Anatomía
+### Anatomy
 
-- 3–5 tabs. Cada tab: icono 24 + label corta (visible siempre, no solo el activo).
-- Altura con safe area inferior; el área táctil ocupa todo el alto de la barra.
-- Estado activo: color de texto/icono + indicador o peso; inactivo en `inkSecondary`.
-- Badge de conteo opcional, texto no solo color; máx. 2 dígitos o "99+".
-- Fondo: superficie del sistema; sin sombra recargada; separador fino o elevación
-  0. En iOS puede ser translúcido/material si el proyecto lo usa.
+- 3–5 tabs. Each tab: 24 icon + short label (always visible, not only the active one).
+- Height with bottom safe area; the touch area fills the full height of the bar.
+- Active state: text/icon color + indicator or weight; inactive in `inkSecondary`.
+- Optional count Badge, text not color alone; max. 2 digits or "99+".
+- Background: system surface; no heavy shadow; thin separator or elevation
+  0. On iOS it can be translucent/material if the project uses it.
 
-### Interacción y tacto
+### Interaction and touch
 
-- Tap cambia de tab inmediatamente (sin animación de espera).
-- `selection` haptic **solo** al cambiar de sección; re-tocar el tab activo no vibra.
-- Re-tocar el tab activo: opcionalmente hace scroll-to-top de su lista (patrón
-  estándar); no dispara haptic.
-- Press state de 90 ms vía `TactilePressable`/equivalente; sin ripple en iOS.
-- Long press: solo si hay una acción conocida (p. ej. menú rápido); nunca por defecto.
+- Tap changes tab immediately (no wait animation).
+- `selection` haptic **only** when changing section; re-tapping the active tab doesn't vibrate.
+- Re-tapping the active tab: optionally scrolls its list to top (standard
+  pattern); doesn't trigger a haptic.
+- 90 ms press state via `TactilePressable`/equivalent; no ripple on iOS.
+- Long press: only if there's a known action (e.g. quick menu); never by default.
 
-### Movimiento
+### Motion
 
-- Cambio de tab: instantáneo o transición nativa de la plataforma; no uses slides
-  personalizados pesados.
-- Indicador activo: cambio de opacidad/color 150 ms; no animaciones de rebote.
-- Ocultar la barra al scrollear solo en contenido profundo (iOS), nunca en nivel
-  raíz; si se oculta, vuelve al subir. Reduced motion: sin parallax.
+- Tab change: instant or the platform's native transition; don't use heavy custom
+  slides.
+- Active indicator: opacity/color change 150 ms; no bounce animations.
+- Hiding the bar on scroll only in deep content (iOS), never at the root
+  level; if it hides, it comes back on scroll up. Reduced motion: no parallax.
 
-### Plataforma y accesibilidad
+### Platform and accessibility
 
-- iOS: tab bar inferior, respeta safe area y swipe-back dentro de cada tab.
-- Android: `NavigationBar` Material 3, edge-to-edge con insets correctos.
-- Rol `tab`, contenedor `tablist` si aplica, `accessibilityState={{ selected }}`;
-  label con el nombre de la sección.
-- Contraste activo/inactivo ≥4.5:1 para el label; icono ≥3:1.
-- Estado y scroll de cada tab se preservan al alternar.
+- iOS: bottom tab bar, respects safe area and swipe-back within each tab.
+- Android: Material 3 `NavigationBar`, edge-to-edge with correct insets.
+- `tab` role, `tablist` container if applicable, `accessibilityState={{ selected }}`;
+  label with the section name.
+- Active/inactive contrast ≥4.5:1 for the label; icon ≥3:1.
+- State and scroll of each tab are preserved when switching.
 
-### Evita
+### Avoid
 
-- Más de 5 tabs; tabs con iconos sin label; acción primaria como tab.
-- Sin indicador de activo; haptic en cada tap; barra tapando contenido sin inset.
-- Re-crear todo el navegador al cambiar de tab.
+- More than 5 tabs; tabs with icons without labels; a primary action as a tab.
+- No active indicator; haptic on every tap; bar covering content without inset.
+- Re-creating the whole navigator on tab change.
 
 ---
 
 ## 02. Bottom sheet
 
-**Propósito:** tarea corta, contextual y opcional desde la pantalla actual (filtros,
-selector, detalle rápido, confirmación ligera). No es la primera opción para
-formularios largos ni para navegación profunda.
+**Purpose:** short, contextual and optional task from the current screen (filters,
+selector, quick detail, light confirmation). It's not the first option for
+long forms or deep navigation.
 
-### Anatomía
+### Anatomy
 
-- Backdrop con scrim (≤30 % de opacidad) que bloquea interacción de fondo.
-- Handle visible + cabecera con título y botón cerrar accesible.
-- Detents: p. ej. `40 %` y `90 %`, o una altura fija; no más de dos por sheet.
-- Contenido scrolleable propio; footer opcional con acción primaria y safe area.
-- Radios superiores 12–16; sombra/elevación solo en el sheet, no en sus hijos.
+- Backdrop with scrim (≤30% opacity) that blocks background interaction.
+- Visible handle + header with title and accessible close button.
+- Detents: e.g. `40%` and `90%`, or a fixed height; no more than two per sheet.
+- Its own scrollable content; optional footer with primary action and safe area.
+- Top radii 12–16; shadow/elevation only on the sheet, not on its children.
 
-### Gestos y tacto
+### Gestures and touch
 
-- Arrastre desde el handle/cabecera (o toda la superficie si no hay scroll conflictivo);
-  cierre con velocidad (fling) o al cruzar el umbral; retorno con spring
+- Drag from the handle/header (or the whole surface if there's no conflicting
+  scroll); close with velocity (fling) or when crossing the threshold; return with spring
   `{ damping: 20, stiffness: 260, mass: 0.8 }`.
-- Tap en backdrop cierra, salvo que el sheet esté ejecutando una acción crítica
-  en curso (entonces deshabilita el cierre o pide confirmación).
-- Botón cerrar y gesto del sistema son **siempre** alternativa al arrastre.
-- Haptics: ninguno continuo durante el arrastre; `light` opcional al asentarse en
-  un detent; `medium` si contiene confirmación de una acción primaria.
-- Reduced motion: aparece/desaparece con fade 120 ms o instantáneo, sin spring.
+- Tap on the backdrop closes, unless the sheet is running a critical action in progress
+  (then disable closing or ask for confirmation).
+- Close button and system gesture are **always** an alternative to dragging.
+- Haptics: none continuous during the drag; optional `light` when settling on
+  a detent; `medium` if it contains confirmation of a primary action.
+- Reduced motion: appears/disappears with a 120 ms fade or instantly, no spring.
 
-### Teclado y estados
+### Keyboard and states
 
-- Si hay inputs: el sheet se eleva con el teclado
-  (`KeyboardAvoidingView`/insets) sin tapar el campo; el contenido scrollea.
-- Carga con skeleton; error con reintento; vacío con mensaje y acción.
-- Un solo sheet activo; nunca sheet sobre sheet.
+- If there are inputs: the sheet rises with the keyboard
+  (`KeyboardAvoidingView`/insets) without covering the field; the content scrolls.
+- Loading with skeleton; error with retry; empty with a message and action.
+- One active sheet only; never a sheet over a sheet.
 
-### Accesibilidad
+### Accessibility
 
-- `accessibilityViewIsModal` (iOS) / foco inicial en título o primer control;
-  trampa de foco dentro; `Escape` cierra; al cerrar devuelve el foco al disparador.
-- Botón cerrar con `accessibilityLabel="Cerrar"`; título como `header`.
-- El gesto de arrastre tiene alternativa (botón/back); anuncia apertura/cierre.
-- Targets 44/48; safe area inferior; contraste medido con backdrop.
+- `accessibilityViewIsModal` (iOS) / initial focus on the title or first control;
+  focus trap inside; `Escape` closes; on close it returns focus to the trigger.
+- Close button with `accessibilityLabel="Close"`; title as `header`.
+- The drag gesture has an alternative (button/back); announces open/close.
+- Targets 44/48; bottom safe area; contrast measured against the backdrop.
 
-### Plataforma
+### Platform
 
-- iOS: detents nativos o librería de sheet; grabber y swipe-to-dismiss.
-- Android: Material 3 bottom sheet; edge-to-edge insets; back cierra el sheet.
-- Evita reconstruir el sheet en cada render; mantén su estado estable.
+- iOS: native detents or a sheet library; grabber and swipe-to-dismiss.
+- Android: Material 3 bottom sheet; edge-to-edge insets; back closes the sheet.
+- Avoid rebuilding the sheet on every render; keep its state stable.
 
-### Evita
+### Avoid
 
-- Sheets anidados; sheet sin cabecera/cierre; arrastre como única salida.
-- Formularios largos que pertenecen a una pantalla; scroll infinito dentro del sheet.
-- Teclado tapando el campo; gaps sin respetar la safe area.
+- Nested sheets; sheet without header/close; drag as the only way out.
+- Long forms that belong to a screen; infinite scroll inside the sheet.
+- Keyboard covering the field; gaps that ignore the safe area.
 
 ---
 
 ## 03. Swipe Cards
 
-**Propósito:** decidir o clasificar elementos uno a uno sobre un mazo (evaluar
-opciones, triage, recomendaciones). No sirve para listas densas: esas usan lista
-virtualizada.
+**Purpose:** decide or classify items one by one over a deck (evaluate
+options, triage, recommendations). Not for dense lists: those use a virtualized
+list.
 
-### Anatomía
+### Anatomy
 
-- Mazo visible de 2–3 cartas (la siguiente asoma en el borde) + carta superior
-  arrastrable.
-- Fila de acciones alternativa (rechazar / aceptar) siempre visible.
-- Opcional: contador de progreso ("2 de 8") y "Deshacer" tras una decisión.
-- Cada carta: contenido claro con un foco; sin scroll interno salvo casos justificados.
+- Visible deck of 2–3 cards (the next one peeks at the edge) + draggable top
+  card.
+- Alternate action row (reject / accept) always visible.
+- Optional: progress counter ("2 of 8") and "Undo" after a decision.
+- Each card: clear content with one focus; no internal scroll except justified cases.
 
-### Gestos y movimiento
+### Gestures and motion
 
-- Gesto `Pan` en la carta superior con `GestureDetector`.
-- Eje horizontal dominante; si el contenido tiene scroll vertical, permite que el
-  scroll gane cuando el arrastre es claramente vertical (lock de eje).
-- Rotación derivada del desplazamiento horizontal, acotada a ±12°; interpolación
-  con `useAnimatedStyle` en el hilo UI.
-- Umbral de decisión: ~30–35 % del ancho **o** velocidad de fling superior al umbral;
-  al surgir, lanza la carta fuera con spring/timing; si no, retorno con spring
+- `Pan` gesture on the top card with `GestureDetector`.
+- Dominant horizontal axis; if the content has vertical scroll, let scroll win
+  when the drag is clearly vertical (axis lock).
+- Rotation derived from horizontal displacement, bounded to ±12°; interpolation
+  with `useAnimatedStyle` on the UI thread.
+- Decision threshold: ~30–35% of the width **or** fling velocity above the threshold;
+  when triggered, throw the card out with spring/timing; if not, return with spring
   (`damping 18, stiffness 320, mass 0.7`).
-- Haptics: `medium` al cruzar la decisión (o `light` si el flujo es muy rápido);
-  `light` al deshacer. Ninguno por píxel arrastrado.
-- Reduced motion: sin rotación ni lanzamiento amplio; transición de fade/deslizamiento
-  corto y decisión por botón.
+- Haptics: `medium` when crossing the decision (or `light` if the flow is very fast);
+  `light` on undo. None per pixel dragged.
+- Reduced motion: no rotation or wide throw; short fade/slide transition
+  and a button decision.
 
-### Estados y rendimiento
+### States and performance
 
-- Tras decidir: carta sale del mazo, la siguiente entra; si el mazo se vacía,
-  estado vacío con acción ("Reiniciar" o volver).
-- Solo la carta superior se anima; las demás estáticas; imágenes optimizadas.
-- No re-renderices todo el mazo en cada frame; shared values para x/rotación.
+- After deciding: the card leaves the deck, the next one enters; if the deck empties,
+  an empty state with an action ("Restart" or go back).
+- Only the top card animates; the others static; optimized images.
+- Don't re-render the whole deck on every frame; shared values for x/rotation.
 
-### Accesibilidad (crítico)
+### Accessibility (critical)
 
-- Los botones aceptar/rechazar son la vía principal para lectores; el swipe es un
-  atajo, no la única interacción (WCAG 2.5.7).
-- Anuncia el cambio de carta y la posición ("Carta 2 de 8, [título]").
-- Cada acción con `accessibilityRole="button"` y label que incluya el objeto.
-- Foco tras decidir: al siguiente botón/carta; no pierdas el foco en la nada.
-- Áreas de los botones 44/48 aunque los iconos sean menores.
+- The accept/reject buttons are the main path for screen readers; the swipe is a
+  shortcut, not the only interaction (WCAG 2.5.7).
+- Announce the card change and the position ("Card 2 of 8, [title]").
+- Each action with `accessibilityRole="button"` and a label that includes the object.
+- Focus after deciding: to the next button/card; don't lose focus into nothing.
+- Button areas 44/48 even if the icons are smaller.
 
-### Evita
+### Avoid
 
-- Show de gestos como único control; sin deshacer tras decisiones destructivas.
-- Umbral demasiado sensible o rotación en JS thread.
-- Cartas con scroll interno que compiten con el gesto; sin estado vacío final.
-- Animar shadows/blur en las cartas; re-render del mazo por cada frame.
+- Gesture show as the only control; no undo after destructive decisions.
+- Threshold too sensitive or rotation on the JS thread.
+- Cards with internal scroll that compete with the gesture; no final empty state.
+- Animating shadows/blur on the cards; re-rendering the deck on every frame.
 
 ---
 
 ## 04. Onboarding Carousel
 
-**Propósito:** orientar en el primer uso con 2–3 ideas; no es un muro de marketing.
-Debe ser breve, opcional y llevarse de forma natural hacia la primera tarea.
+**Purpose:** orient on first use with 2–3 ideas; it's not a marketing wall.
+It must be brief, optional and lead naturally to the first task.
 
-### Anatomía
+### Anatomy
 
-- 2–3 páginas (máximo 3 recomendado); cada una: titular corto, una frase de apoyo
-  y una ilustración/visual simple o nativo.
-- Indicadores de página (dots) discretos: 8–10 pt, activo con color/anchura; no
-  son el único indicador de avance.
-- Acción primaria: "Siguiente" y "Empezar" en la última; "Saltar" siempre visible
-  mientras no sea la última página.
-- Ningún permiso se pide al abrir; se pide en contexto con explicación breve.
+- 2–3 pages (3 max recommended); each one: short headline, one supporting sentence
+  and a simple or native illustration/visual.
+- Discreet page indicators (dots): 8–10 pt, active with color/width; they are not
+  the only progress indicator.
+- Primary action: "Next" and "Get started" on the last one; "Skip" always visible
+  while it's not the last page.
+- No permission is requested on open; it's requested in context with a brief explanation.
 
-### Interacción y movimiento
+### Interaction and motion
 
-- Pager horizontal con snap; swipe simple; los botones actualizan el estado.
-- `selection` haptic al cambiar de página; `medium` en la acción final (Empezar).
-- Dots con cambio de ancho/opacidad 150 ms; sin autoplay.
-- Parallax leve opcional (≤16 px) y desactivado con reduced motion.
-- Reduced motion: transición de fade de 120 ms; sin parallax ni scale.
-- Persiste "onboarding completado" y no lo vuelvas a mostrar nunca (salvo reinicio de sesión).
+- Horizontal pager with snap; simple swipe; the buttons update the state.
+- `selection` haptic on page change; `medium` on the final action (Get started).
+- Dots with width/opacity change 150 ms; no autoplay.
+- Optional light parallax (≤16 px) and disabled with reduced motion.
+- Reduced motion: 120 ms fade transition; no parallax or scale.
+- Persist "onboarding completed" and never show it again (except on session reset).
 
-### Accesibilidad
+### Accessibility
 
-- Cada página es un grupo accesible; anuncia "Paso 2 de 3" al cambiar.
-- Los botones son la alternativa al swipe; targets 44/48; labels claros.
-- Dots decorativos fuera del orden de lectura (`importantForAccessibility="no"`/
+- Each page is an accessible group; announce "Step 2 of 3" on change.
+- Buttons are the alternative to swipe; targets 44/48; clear labels.
+- Decorative dots out of the reading order (`importantForAccessibility="no"`/
   `accessibilityElementsHidden`).
-- Dynamic Type: texto no se corta; sin alturas fijas; visual se adapta.
-- Contraste medido; el skip no compite visualmente con el CTA primario.
+- Dynamic Type: text doesn't get cut; no fixed heights; the visual adapts.
+- Measured contrast; skip doesn't compete visually with the primary CTA.
 
-### Evita
+### Avoid
 
-- Autoplay o movimiento continuo; más de 3–4 slides; sin "Saltar".
-- Swipe como única forma de avanzar; re-mostrar tras completar.
-- Promesas, cifras o testimonios inventados; capturas falsas de la app.
-- Pedir permisos o login antes de explicar su valor.
+- Autoplay or continuous motion; more than 3–4 slides; no "Skip".
+- Swipe as the only way to advance; re-showing after completion.
+- Made-up promises, figures or testimonials; fake app screenshots.
+- Asking for permissions or login before explaining their value.
 
 ---
 
 ## 05. Floating Action Button (FAB)
 
-**Propósito:** una única acción primaria de la pantalla (normalmente "Crear").
-No es para filtros, ajustes ni acciones secundarias.
+**Purpose:** a single primary action of the screen (usually "Create").
+Not for filters, settings or secondary actions.
 
-### Anatomía
+### Anatomy
 
-- Un solo FAB por pantalla. Contenedor 56 dp; icono 24 centrado; versión extendida
-  con label cuando la acción no es obvia.
-- Posición: esquina inferior derecha, por encima de la Tab Bar/safe area y con
-  margen de 16–24; nunca solapando un botón primario de la misma pantalla.
-- Fondo con acento (único acento; no compite con otro FAB ni con el header).
-- Si expande un speed dial: 2–4 acciones como máximo, etiquetadas, con scrim
-  opcional y cierre por tap fuera/Escape.
+- One FAB per screen. 56 dp container; 24 icon centered; extended version
+  with a label when the action isn't obvious.
+- Position: bottom-right corner, above the Tab Bar/safe area and with a
+  16–24 margin; never overlapping a primary button on the same screen.
+- Background with accent (single accent; doesn't compete with another FAB or with the header).
+- If it expands a speed dial: 2–4 actions max, labeled, with an optional scrim
+  and closing by tapping outside/Escape.
 
-### Interacción y tacto
+### Interaction and touch
 
-- Tap: press feedback de 90 ms (scale 0.97/opacity 0.92) + `medium` haptic (es la
-  acción primaria de la pantalla).
-- Expandir/colapsar: icono hace crossfade o gira 45° en 150 ms; hijos entran en
-  stagger 30–50 ms; `selection` haptic en cada consulta de hijo, no al abrir.
-- Estado loading: spinner en el lugar del icono, tamaño estable, disabled mientras
-  procesa; haptic de resultado al terminar.
-- Disabled: opacidad 0.4, sin press state ni haptic.
+- Tap: 90 ms press feedback (scale 0.97/opacity 0.92) + `medium` haptic (it's the
+  primary action of the screen).
+- Expand/collapse: icon crossfades or rotates 45° in 150 ms; children enter with
+  30–50 ms stagger; `selection` haptic on each child selection, not on open.
+- Loading state: spinner in place of the icon, stable size, disabled while
+  processing; result haptic at the end.
+- Disabled: opacity 0.4, no press state or haptic.
 
-### Movimiento y plataforma
+### Motion and platform
 
-- Entrada/salida: scale 0.9→1 + fade 150 ms, sin rebote; nunca animar sombra.
-- Ocultar al scrollear hacia abajo y mostrar al subir es opcional y solo si no
-  molesta; reduced motion → fade simple.
-- Android: Material 3 FAB (primary container) con edge-to-edge insets.
-- iOS: no es un patrón obligatorio de HIG; úsalo si el producto lo necesita, con
-  misma jerarquía y respetando la safe area.
-- Reposiciónalo por encima de snackbars y de la barra de teclado si aparecen.
+- Enter/exit: scale 0.9→1 + 150 ms fade, no bounce; never animate the shadow.
+- Hiding on scroll down and showing on scroll up is optional and only if it doesn't
+  get in the way; reduced motion → simple fade.
+- Android: Material 3 FAB (primary container) with edge-to-edge insets.
+- iOS: it's not a mandatory HIG pattern; use it if the product needs it, with the
+  same hierarchy and respecting the safe area.
+- Reposition it above snackbars and the keyboard bar if they appear.
 
-### Accesibilidad
+### Accessibility
 
-- `accessibilityRole="button"` + `accessibilityLabel` con la acción concreta
-  ("Crear proyecto"), aunque sea solo icono.
-- Si es speed dial: `accessibilityState={{ expanded }}` en el disparador; cada hijo
-  con label; orden de foco lógico; `Escape` cierra y devuelve foco al FAB.
-- Target ≥56 dp; contraste icono/fondo ≥3:1 (texto ≥4.5:1).
-- El FAB no es la única forma de llegar a la acción: el flujo también debe existir
-  en la pantalla/estado vacío.
+- `accessibilityRole="button"` + `accessibilityLabel` with the concrete action
+  ("Create project"), even if it's icon only.
+- If it's a speed dial: `accessibilityState={{ expanded }}` on the trigger; each child
+  with a label; logical focus order; `Escape` closes and returns focus to the FAB.
+- Target ≥56 dp; icon/background contrast ≥3:1 (text ≥4.5:1).
+- The FAB is not the only way to reach the action: the flow must also exist
+  on the screen/empty state.
 
-### Evita
+### Avoid
 
-- Más de un FAB por pantalla; FAB duplicando un botón primario visible.
-- FAB tapando la Tab Bar, el último ítem de una lista o un snackbar.
-- Icono sin label accesible; speed dial con muchas opciones o submenús.
-- Abrir un modal directamente desde el FAB sin transición clara; sin feedback al pulsar.
+- More than one FAB per screen; FAB duplicating a visible primary button.
+- FAB covering the Tab Bar, the last item of a list or a snackbar.
+- Icon without an accessible label; speed dial with many options or submenus.
+- Opening a modal directly from the FAB without a clear transition; no feedback on press.
 
 ---
 
-## Checklist común de los cinco patrones
+## Common checklist for the five patterns
 
-- [ ] Propósito correcto: navegación (Tab Bar), tarea contextual (sheet), decisión
-      (Swipe Cards), orientación (Carousel), acción primaria (FAB).
-- [ ] Press feedback inmediato; haptic según el mapa; nada en scroll/disabled.
-- [ ] Gesto con alternativa de botón/menú y cierre accesible (Escape/back).
-- [ ] Safe areas, teclado y texto grande verificados.
-- [ ] Reduced motion implementado; sin animación decorativa.
-- [ ] Roles, labels, estados y foco anunciados a lectores.
-- [ ] Foco devuelto al disparador al cerrar overlays.
-- [ ] Rendimiento: solo transform/opacity, hilo UI, sin re-render por frame.
-- [ ] Estados vacío, error y carga donde aplique.
+- [ ] Correct purpose: navigation (Tab Bar), contextual task (sheet), decision
+      (Swipe Cards), orientation (Carousel), primary action (FAB).
+- [ ] Immediate press feedback; haptic per the map; nothing on scroll/disabled.
+- [ ] Gesture with a button/menu alternative and accessible close (Escape/back).
+- [ ] Safe areas, keyboard and large text verified.
+- [ ] Reduced motion implemented; no decorative animation.
+- [ ] Roles, labels, states and focus announced to screen readers.
+- [ ] Focus returned to the trigger when closing overlays.
+- [ ] Performance: transform/opacity only, UI thread, no re-render per frame.
+- [ ] Empty, error and loading states where applicable.

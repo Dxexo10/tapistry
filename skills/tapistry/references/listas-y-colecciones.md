@@ -1,82 +1,82 @@
-# Listas y colecciones
+# Lists and collections
 
-La lista es la pantalla más común de una app móvil. Debe scrollear a 60/120 fps,
-mantener su posición, permitir acciones sin gestos ocultos y decir siempre qué
-está pasando. La base de rendimiento está en [`rendimiento.md`](rendimiento.md).
+The list is the most common screen in a mobile app. It must scroll at 60/120 fps,
+keep its position, allow actions without hidden gestures and always say what
+is happening. The performance foundation is in [`rendimiento.md`](rendimiento.md).
 
-## Lista base
+## Base list
 
-- `FlashList` (recomendado) o `FlatList`/`SectionList` si el proyecto ya los usa;
-  **nunca** `ScrollView` para colecciones largas.
-- `keyExtractor` estable con id real; `estimatedItemSize` realista; `getItemType`
-  si hay variantes de fila; `renderItem` memoizado y sin closures nuevas por render.
-- Fila ≥56 pt con `ListItem` (`componentes.md`); filete sangrado; leading/trailing
-  opcionales; título truncado con alternativa accesible.
-- Estado: `loading` → skeleton con la forma de las filas; `empty` (sin datos) y
-  `no-results` (sin resultados tras filtro) son estados distintos con acciones
-  distintas; `error` con reintento; `offline` con banner discreto; refresco en
-  segundo plano sin bloquear la lista.
-- `RefreshControl` nativo (`refreshControl`/`onRefresh`) con spinner del sistema;
-  no inventes un pull-to-refresh casero.
-- Paginación con cursor (`useInfiniteQuery` o equivalente) y umbral de scroll;
-  muestra loader de pie y error en la página, no borres lo ya cargado.
-- Restaura la posición de scroll al volver del detalle y entre tabs; no la pierdas
-  al refrescar o al cambiar filtros sin intención.
+- `FlashList` (recommended) or `FlatList`/`SectionList` if the project already uses them;
+  **never** `ScrollView` for long collections.
+- Stable `keyExtractor` with the real id; realistic `estimatedItemSize`; `getItemType`
+  if there are row variants; memoized `renderItem` and no new closures per render.
+- Row ≥56 pt with `ListItem` (`componentes.md`); inset divider; optional
+  leading/trailing; truncated title with an accessible alternative.
+- State: `loading` → skeleton with the shape of the rows; `empty` (no data) and
+  `no-results` (no results after filtering) are distinct states with distinct
+  actions; `error` with retry; `offline` with a discreet banner; background refresh
+  without blocking the list.
+- Native `RefreshControl` (`refreshControl`/`onRefresh`) with the system spinner;
+  don't invent a homemade pull-to-refresh.
+- Cursor pagination (`useInfiniteQuery` or equivalent) and scroll threshold;
+  show a footer loader and page error, don't erase what is already loaded.
+- Restore the scroll position when returning from detail and between tabs; don't lose it
+  when refreshing or when changing filters unintentionally.
 
-## Secciones y cabeceras
+## Sections and headers
 
-- `SectionList`/`FlashList` con cabeceras fijas (sticky) si el dominio lo pide;
-  cabecera fuera del `renderItem` que re-renderiza.
-- Índice alfabético/jump list solo cuando la lista es larga y el orden es claro;
-  alternativa con búsqueda.
-- Cabeceras de sección accesibles (`accessibilityRole="header"`), no decorativas.
+- `SectionList`/`FlashList` with sticky headers if the domain calls for it;
+  header outside the `renderItem` that re-renders.
+- Alphabetical index/jump list only when the list is long and the order is clear;
+  alternative with search.
+- Accessible section headers (`accessibilityRole="header"`), not decorative.
 
-## Acciones por fila y swipe
+## Row actions and swipe
 
-- Swipe actions solo para acciones secundarias (pin/archivar/eliminar); la acción
-  principal vive en la fila o detalle.
-- Umbral ~1/3 del ancho o velocidad; haptic `Light` al abrir y el de la acción al
-  confirmar (destructiva con confirmación/`Deshacer`).
-- Botón/acción de swipe con alternativa accesible (menú, botón en detalle o
-  `accessibilityActions`); nunca gestos como único control.
-- No apiles swipe + long-press + tap con significados ambiguos; documenta la
-  jerarquía en el componente.
-- Acción destructiva: confirmación o snackbar con "Deshacer"; no borres al primer
-  gesto sin recuperación.
+- Swipe actions only for secondary actions (pin/archive/delete); the primary action
+  lives in the row or detail.
+- Threshold ~1/3 of the width or velocity; `Light` haptic on opening and the action's
+  on confirming (destructive with confirmation/`Undo`).
+- Swipe button/action with an accessible alternative (menu, button in detail or
+  `accessibilityActions`); never gestures as the only control.
+- Don't stack swipe + long-press + tap with ambiguous meanings; document the
+  hierarchy in the component.
+- Destructive action: confirmation or snackbar with "Undo"; don't delete on the first
+  gesture without recovery.
 
-## Reordenar y selección múltiple
+## Reordering and multiple selection
 
-- Reordenar con drag & drop: handle visible, `Light` al elevar y `Medium` al
-  soltar, animación contenida; alternativa accesible (subir/bajar en menú).
-- No combines reorder con swipe actions en la misma fila salvo diseño probado.
-- **Selección múltiple:** modo edición explícito o long-press con feedback claro;
-  checkbox/indicador de selección con `accessibilityState.selected`, barra de
-  acciones con conteo ("3 seleccionados"), cancelar y "Seleccionar todo".
-- Al salir del modo selección, limpia selección y no apliques acciones ocultas.
-- La barra de acciones masivas respeta la safe area y no tapa el snackbar; ver
+- Reorder with drag & drop: visible handle, `Light` when lifting and `Medium` when
+  dropping, contained animation; accessible alternative (move up/down in a menu).
+- Don't combine reorder with swipe actions on the same row unless the design is proven.
+- **Multiple selection:** explicit edit mode or long-press with clear feedback;
+  checkbox/selection indicator with `accessibilityState.selected`, action bar
+  with a count ("3 selected"), cancel and "Select all".
+- When leaving selection mode, clear the selection and don't apply hidden actions.
+- The bulk action bar respects the safe area and doesn't cover the snackbar; see
   [`overlays.md`](overlays.md).
 
-## Búsqueda, filtros y orden
+## Search, filters and order
 
-- Buscador con foco, botón limpiar, cancelar y debounce; `keyboardDismissMode`.
-- Filtros activos visibles como chips removibles con `X` accesible (44/48); botón
-  "Limpiar filtros" y estado vacío con acción.
-- Estado vacío de búsqueda: explica qué buscar o cómo limpiar, no "Sin resultados"
-  desnudo.
-- Conserva búsqueda/filtros al volver del detalle o cambiar de tab si el usuario
-  lo espera; si se resetean, dilo.
-- Orden por defecto claro (fecha, nombre) y control de orden accesible; no
-  dependas de iconos sin label.
+- Search with focus, clear button, cancel and debounce; `keyboardDismissMode`.
+- Active filters visible as removable chips with an accessible `X` (44/48); button
+  "Clear filters" and empty state with an action.
+- Search empty state: explain what to search for or how to clear, not a bare
+  "No results".
+- Keep search/filters when returning from detail or switching tab if the user
+  expects it; if they reset, say so.
+- Clear default order (date, name) and accessible order control; don't
+  rely on icons without a label.
 
-## Pruebas y checklist
+## Testing and checklist
 
-- [ ] Lista virtualizada, `keyExtractor` estable, filas memoizadas.
-- [ ] Skeleton con forma real, vacío/no-results/error/offline distintos y con acción.
-- [ ] Pull-to-refresh nativo, paginación con cursor y sin perder lo cargado.
-- [ ] Swipe actions con umbral, alternativa accesible y undo/confirmación.
-- [ ] Reordenar y multiselección con estados accesibles y barra de acciones.
-- [ ] Búsqueda con debounce, filtros removibles y estado sin resultados útil.
-- [ ] Posición de scroll restaurada al volver; probado con lista larga y scroll
-      rápido en dispositivo real.
-- [ ] Acciones de fila expuestos con `accessibilityActions` cuando el gesto es
-      complejo.
+- [ ] Virtualized list, stable `keyExtractor`, memoized rows.
+- [ ] Skeleton with real shape, empty/no-results/error/offline distinct and with an action.
+- [ ] Native pull-to-refresh, cursor pagination and without losing what is loaded.
+- [ ] Swipe actions with threshold, accessible alternative and undo/confirmation.
+- [ ] Reordering and multi-select with accessible states and action bar.
+- [ ] Search with debounce, removable filters and a useful no-results state.
+- [ ] Scroll position restored on return; tested with a long list and fast scroll
+      on a real device.
+- [ ] Row actions exposed with `accessibilityActions` when the gesture is
+      complex.

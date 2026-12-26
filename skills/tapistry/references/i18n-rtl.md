@@ -1,109 +1,108 @@
-# Internacionalización y RTL
+# Internationalization and RTL
 
-Toda app móvil real recibe usuarios con otro idioma, otra longitud de texto y, en
-árabe o hebreo, otra dirección de lectura. Diseña para ello desde el inicio, no
-como parche final.
+Every real mobile app gets users with another language, another text length and,
+in Arabic or Hebrew, another reading direction. Design for that from the start,
+not as a final patch.
 
-## Dirección (RTL)
+## Direction (RTL)
 
-- Usa propiedades lógicas de inicio/fin (`marginStart`/`marginEnd`,
-  `paddingStart`/`paddingEnd`, `start`/`end`) en lugar de `left`/`right` fijos.
-- `I18nManager.isRTL` indica la dirección activa; en desarrollo prueba
-  `I18nManager.forceRTL(true)` y reinicia la app.
-- `flexDirection: 'row'` se invierte automáticamente en RTL: verifica que iconos y
-  textos no queden al revés; usa `row-reverse` solo con intención.
-- Espeja iconos con significado direccional (chevron de back, flechas, siguiente/
-  atrás). No espejes logos, fotos, relojes ni iconos sin dirección.
-- Las animaciones con dirección (slide de push/pop) deben corresponder al idioma;
-  la navegación nativa suele resolverlo; si animas manualmente, usa la dirección
-  del layout.
-- Revisa alineación de títulos, listas y campos; en RTL el texto y los labels se
-  alinean al inicio lógico (derecha).
-- Los números y teléfonos dentro de texto RTL pueden requerir aislamiento bidi
-  (separadores o estilos de dirección); pruébalo con datos reales.
+- Use logical start/end properties (`marginStart`/`marginEnd`,
+  `paddingStart`/`paddingEnd`, `start`/`end`) instead of fixed `left`/`right`.
+- `I18nManager.isRTL` indicates the active direction; in development test
+  `I18nManager.forceRTL(true)` and restart the app.
+- `flexDirection: 'row'` flips automatically in RTL: verify that icons and text
+  don't end up reversed; use `row-reverse` only intentionally.
+- Mirror icons with directional meaning (back chevron, arrows, next/back). Don't
+  mirror logos, photos, clocks or icons without direction.
+- Directional animations (push/pop slide) must match the language; native
+  navigation usually solves it; if you animate manually, use the layout direction.
+- Check alignment of titles, lists and fields; in RTL text and labels align to the
+  logical start (right).
+- Numbers and phone numbers inside RTL text may require bidi isolation
+  (separators or direction styles); test with real data.
 
-## Textos y formatos
+## Text and formats
 
-- Externaliza todo el texto visible en archivos de labels/locale; nada hardcodeado
-  en componentes (ver `copy.md`).
-- Evita concatenar fragmentos; usa plantillas con placeholders ordenables
-  (`{{name}}`) y plurales con la librería del proyecto (`Intl.PluralRules` o
+- Externalize all visible text into label/locale files; nothing hardcoded in
+  components (see `copy.md`).
+- Avoid concatenating fragments; use templates with orderable placeholders
+  (`{{name}}`) and plurals with the project's library (`Intl.PluralRules` or
   i18next).
-- Formatea números, moneda y fechas con `Intl.NumberFormat` / `Intl.DateTimeFormat`
-  y el locale activo; nunca asumas `,` o `.` decimales ni formato de fecha.
-- Zonas horarias y fechas relativas ("hace 2 h") con utilidades del proyecto.
-- Unidades y abreviaturas localizadas; evita abreviaturas de una sola letra.
-- El texto en alemán, francés o ruso puede ser 30–50 % más largo: sin alturas
-  fijas, sin truncación sin alternativa; verifica con la longitud máxima.
-- Dynamic Type y longitudes largas se prueban juntos.
+- Format numbers, currency and dates with `Intl.NumberFormat` / `Intl.DateTimeFormat`
+  and the active locale; never assume decimal `,` or `.` or a date format.
+- Time zones and relative dates ("2 h ago") with the project's utilities.
+- Localized units and abbreviations; avoid single-letter abbreviations.
+- Text in German, French or Russian can be 30–50% longer: no fixed heights, no
+  truncation without an alternative; verify with the maximum length.
+- Dynamic Type and long lengths are tested together.
 
-## Implementación
+## Implementation
 
-- Detecta el locale del dispositivo con `expo-localization`/APIs nativas y decide
-  si la app sigue al sistema o tiene idioma propio en ajustes; guarda la preferencia
-  en storage cosmético y permite `system` como opción.
-- Usa una librería de catálogo (i18next, Lingui, FormattedMessage del proyecto) con
-  claves namespaced (`profile.title`, `errors.network`) y fallback base explícito;
-  nunca concatenes traducciones ni dejes strings en componentes.
-- Idioma por app: soporta el ajuste de idioma de iOS/Android si el proyecto lo
-  permite; en Android 13+ `LocalManager`/locales por app puede requerir config.
-- Cambio de idioma en caliente: re-renderiza textos/formateadores sin reiniciar.
-  **RTL** puede requerir `I18nManager.forceRTL(true/false)` y recarga de la app;
-  explica el reinicio si es inevitable (no un flash misterioso).
-- Carga lazy de catálogos si son grandes; precarga el idioma activo en el arranque;
-  evita missing keys silenciosas (log en dev, fallback visible en QA).
-- Formatos nativos con `Intl` en Hermes: verifica soporte de tu versión para
-  locales; si falta, usa polyfill/formateadores del proyecto. No escribas tu propio
-  formateador de moneda/fecha local.
-- Plurales y género con ICU MessageFormat/`Intl.PluralRules`/`i18next`: incluye
-  categorías (`zero`, `one`, `many`, `other`) y género cuando aplique; evita
-  "1 elementos" y frases partidas por variables.
-- Orden de palabras: no asumas `"{user} creó {n} proyectos"` en todos los idiomas;
-  usa mensajes completos con placeholders posicionables.
-- Fechas relativas ("hace 2 h", "mañana") con utilidades del proyecto y timezone
-  correcta; calendarios/era no gregorianos solo si el dominio lo pide.
-- Nombres y assets localizados: nombre de app y strings de permisos en
-  `InfoPlist.strings`/`strings.xml`; notificaciones push con texto en el idioma del
-  destinatario (o preferencia del usuario); variantes de imágenes/ilustraciones
-  cuando el reflejo o el contenido cultural lo requiera.
-- Fuentes: si usas custom font, incluye cobertura CJK/acentos/lenguajes soportados
-  y fallback del sistema; verifica pesos y Dynamic Type por idioma.
-- Copy de errores de red/servidor localizados: mapea códigos a mensajes del
-  catálogo, no muestres el mensaje crudo del servidor.
+- Detect the device locale with `expo-localization`/native APIs and decide whether
+  the app follows the system or has its own language in settings; store the
+  preference in cosmetic storage and allow `system` as an option.
+- Use a catalog library (i18next, Lingui, the project's FormattedMessage) with
+  namespaced keys (`profile.title`, `errors.network`) and an explicit base
+  fallback; never concatenate translations or leave strings in components.
+- Per-app language: support the iOS/Android language setting if the project allows
+  it; on Android 13+ `LocalManager`/per-app locales may require config.
+- Live language switch: re-render texts/formatters without restarting. **RTL** may
+  require `I18nManager.forceRTL(true/false)` and an app reload; explain the restart
+  if it's unavoidable (not a mysterious flash).
+- Lazy-load catalogs if they are large; preload the active language on startup;
+  avoid silent missing keys (log in dev, visible fallback in QA).
+- Native formats with `Intl` on Hermes: verify your version's support for locales;
+  if missing, use a polyfill/the project's formatters. Don't write your own
+  local currency/date formatter.
+- Plurals and gender with ICU MessageFormat/`Intl.PluralRules`/`i18next`: include
+  categories (`zero`, `one`, `many`, `other`) and gender when applicable; avoid
+  "1 items" and sentences split by variables.
+- Word order: don't assume `"{user} created {n} projects"` in every language; use
+  full messages with positionable placeholders.
+- Relative dates ("2 h ago", "tomorrow") with the project's utilities and the
+  correct timezone; calendars/non-Gregorian eras only if the domain asks for them.
+- Localized names and assets: app name and permission strings in
+  `InfoPlist.strings`/`strings.xml`; push notifications with text in the
+  recipient's language (or the user's preference); image/illustration variants
+  when mirroring or cultural content requires it.
+- Fonts: if you use a custom font, include CJK/accents/supported-language coverage
+  and a system fallback; verify weights and Dynamic Type per language.
+- Localized network/server error copy: map codes to catalog messages, don't show
+  the raw server message.
 
-## QA de internacionalización
+## Internationalization QA
 
-- Pseudolocalización (textos expandidos con marca) para detectar layouts frágiles
-  sin traducir todo; úsala antes de release.
-- Matriz mínima: locale base (es), idioma largo (de/fr), CJK si aplica, RTL (ar/he)
-  y locale con decimales/separadores distintos; combina con texto grande y tema
-  oscuro.
-- Prueba con catálogo incompleto/fallo de carga (claves faltantes no rompen).
-- Revisa capturas/notificaciones/permisos/tiendas en idiomas soportados; no
-  prometas idioma que no está traducido.
+- Pseudolocalization (expanded text with markers) to detect fragile layouts
+  without translating everything; use it before release.
+- Minimum matrix: base locale (es), long language (de/fr), CJK if applicable, RTL
+  (ar/he) and a locale with different decimals/separators; combine with large text
+  and dark theme.
+- Test with an incomplete catalog/load failure (missing keys don't break).
+- Review screenshots/notifications/permissions/store listings in supported
+  languages; don't promise a language that isn't translated.
 
-## Entrada y datos
+## Input and data
 
-- `keyboardType`, `inputMode` y `autoComplete`/`textContentType` correctos para
-  email, teléfono, nombre, dirección, código postal.
-- Autocorrección desactivada en campos de código/usuario/número.
-- Formatos de nombre y dirección no asumidos: un solo campo de nombre si el
-  producto no necesita apellido; no valides patrones anglosajones.
-- Fechas y horas con selector nativo o sheet localizado.
+- Correct `keyboardType`, `inputMode` and `autoComplete`/`textContentType` for
+  email, phone, name, address, postal code.
+- Autocorrect disabled in code/username/number fields.
+- Name and address formats not assumed: a single name field if the product
+  doesn't need a surname; don't validate Anglo-Saxon patterns.
+- Dates and times with a native picker or a localized sheet.
 
-## Pruebas
+## Tests
 
-- [ ] Cambia el locale de prueba a un idioma más largo (alemán/francés) y revisa
-      botones, filas, headers y sheets.
-- [ ] RTL (árabe/hebreo): layout espejado, iconos direccionales, back, padding,
-      listas y animaciones.
-- [ ] Números, monedas y fechas con locale distinto al español.
-- [ ] Textos largos + Dynamic Type máximo sin cortes ni solapes.
-- [ ] Placeholders y plurales correctos; no queda copy hardcodeado.
-- [ ] Deep links/rutas no dependen de textos localizados (identificadores estables).
-- [ ] `expo-localization`/librería de catálogo con fallback y cambio de idioma
-      probado; RTL con su política de reinicio documentada si aplica.
-- [ ] Plurales/género con ICU/`Intl.PluralRules`; fechas/monedas/timezone correctas
-      en locales distintos.
-- [ ] Nombre de app, permisos y notificaciones localizados; fuentes con cobertura.
-- [ ] Pseudolocalización y catálogo incompleto probados sin romper layout.
+- [ ] Change the test locale to a longer language (German/French) and review
+      buttons, rows, headers and sheets.
+- [ ] RTL (Arabic/Hebrew): mirrored layout, directional icons, back, padding,
+      lists and animations.
+- [ ] Numbers, currencies and dates with a locale other than Spanish.
+- [ ] Long texts + maximum Dynamic Type without clipping or overlapping.
+- [ ] Correct placeholders and plurals; no hardcoded copy left.
+- [ ] Deep links/routes don't depend on localized text (stable identifiers).
+- [ ] `expo-localization`/catalog library with fallback and language switch
+      tested; RTL with its restart policy documented if applicable.
+- [ ] Plurals/gender with ICU/`Intl.PluralRules`; correct dates/currencies/timezone
+      in different locales.
+- [ ] Localized app name, permissions and notifications; fonts with coverage.
+- [ ] Pseudolocalization and incomplete catalog tested without breaking the layout.

@@ -13,8 +13,8 @@ import { TactilePressable } from './tactile-pressable';
 type Task = { id: string; title: string; done: boolean };
 
 const initialTasks: Task[] = [
-  { id: '1', title: 'Revisar propuesta', done: false },
-  { id: '2', title: 'Enviar factura', done: true },
+  { id: '1', title: 'Review proposal', done: false },
+  { id: '2', title: 'Send invoice', done: true },
 ];
 
 type TodayScreenProps = {
@@ -63,17 +63,17 @@ export function TodayScreen({ onAddTask }: TodayScreenProps) {
     >
       <View style={styles.header}>
         <Text accessibilityRole="header" style={styles.title}>
-          Hoy
+          Today
         </Text>
         <Text style={styles.secondary}>
-          {pending === 0 ? 'Todo al día' : `${pending} pendientes`}
+          {pending === 0 ? 'All caught up' : `${pending} pending`}
         </Text>
       </View>
 
       {tasks.length === 0 ? (
         <View style={styles.empty}>
-          <Text style={styles.emptyTitle}>No hay tareas</Text>
-          <Text style={styles.secondary}>Crea la primera para empezar.</Text>
+          <Text style={styles.emptyTitle}>No tasks</Text>
+          <Text style={styles.secondary}>Create the first one to get started.</Text>
         </View>
       ) : (
         <FlatList
@@ -88,11 +88,11 @@ export function TodayScreen({ onAddTask }: TodayScreenProps) {
       <TactilePressable
         haptic="medium"
         accessibilityRole="button"
-        accessibilityLabel="Agregar tarea"
+        accessibilityLabel="Add task"
         onPress={onAddTask}
         style={styles.primary}
       >
-        <Text style={styles.primaryLabel}>Agregar tarea</Text>
+        <Text style={styles.primaryLabel}>Add task</Text>
       </TactilePressable>
     </View>
   );

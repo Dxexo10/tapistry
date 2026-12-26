@@ -1,94 +1,94 @@
-# Mapas y ubicación
+# Maps and location
 
-Un mapa en móvil es una superficie táctica y pesada: consume batería, red y
-atención. Úsalo solo cuando la geografía cambia la decisión (encontrar un lugar,
-ver una ruta, agrupar por zona); si solo muestra una dirección, un texto con
-"Copiar" es mejor.
+A map on mobile is a tactile, heavy surface: it consumes battery, network, and
+attention. Use it only when geography changes the decision (find a place,
+see a route, group by area); if it only shows an address, a text with
+"Copy" is better.
 
-## Cuándo usar mapa
+## When to use a map
 
-- **Sí:** ubicar sitios cercanos, orientación de ruta, selección de punto en mapa,
-  agrupación geográfica, seguimiento en vivo si el dominio lo exige.
-- **No:** mostrar una única dirección, un listado que se entiende en lista, un
-  dashboard decorativo o un mapa que ocupa media pantalla sin acción.
-- Fallback siempre: lista de direcciones y "Abrir en Maps" nativo para abrir la ruta
-  en la app de mapas del sistema.
-- El mapa es un componente más: estados `loading`, `empty`, `error`, `sin permiso`,
-  `offline` y reintento (`patrones-de-pantalla.md`).
+- **Yes:** locate nearby places, route orientation, point selection on a map,
+  geographic grouping, live tracking if the domain requires it.
+- **No:** showing a single address, a listing that reads fine as a list, a
+  decorative dashboard, or a map that takes up half the screen with no action.
+- Always have a fallback: a list of addresses and native "Open in Maps" to open the route
+  in the system maps app.
+- The map is one more component: `loading`, `empty`, `error`, `permission denied`,
+  `offline` states and retry (`patrones-de-pantalla.md`).
 
-## Ubicación y permisos
+## Location and permissions
 
-- Pide ubicación **en contexto** (al abrir "Cerca de mí" o "Usar mi ubicación") y
-  con pre-explicación; ver `permisos-y-capacidades.md` y
+- Ask for location **in context** (when opening "Near me" or "Use my location") and
+  with a pre-explanation; see `permisos-y-capacidades.md` and
   `notificaciones-y-permisos.md`.
-- Usa **ubicación aproximada** si basta (barrio/ciudad); precisa solo cuando la
-  tarea lo requiere y explícalo.
-- `cuando se usa` primero; `siempre` solo si una feature en background lo exige,
-  con explicación reforzada, auditoría de tienda y política de privacidad.
-- Denegado/bloqueado: fallback manual (elegir en lista, buscar por CP/ciudad,
-  arrastrar el pin), explicación y enlace a Ajustes. No bloquees la pantalla.
-- Revalida permisos al volver a `active`; el usuario puede cambiarlos en Ajustes.
-- Ubicación en background: usa las APIs permitidas, muestra indicador de sistema,
-  define intervalo/distancia con criterio de batería y documenta la política.
-- No envíes coordenadas precisas a analytics/terceros sin consentimiento; minimiza y
-  redondea si el producto no necesita precisión.
+- Use **approximate location** if it is enough (neighborhood/city); precise only when the
+  task requires it, and explain it.
+- `while in use` first; `always` only if a background feature requires it,
+  with reinforced explanation, store audit, and privacy policy.
+- Denied/blocked: manual fallback (pick from a list, search by ZIP/city,
+  drag the pin), explanation, and a link to Settings. Do not block the screen.
+- Revalidate permissions when returning to `active`; the user may change them in Settings.
+- Background location: use the allowed APIs, show the system indicator,
+  define interval/distance with a battery criterion, and document the policy.
+- Do not send precise coordinates to analytics/third parties without consent; minimize and
+  round them if the product does not need precision.
 
-## Mapa: interacción y layout
+## Map: interaction and layout
 
-- **Centro y zoom:** al abrir, encuadra el contenido (no una escala arbitraria);
-  con una sola dirección, marcador centrado y zoom útil; con lista, encuadra los
-  puntos y añade "recentrar a mi ubicación" accesible.
-- **Marcadores:** icono claro, tamaño táctil 44/48 efectivo (aumenta el hit area);
-  clusters con conteo y color/etiqueta si superan ~30–50; el marcador seleccionado
-  se distingue por forma/tono además de color.
-- **Callout/bottom sheet:** el detalle del marcador va en sheet (no burbuja que
-  tapa el mapa); una acción principal clara ("Cómo llegar", "Ver detalle").
-- **Controles:** mi ubicación, zoom/reset y capas solo si aportan; botones accesibles
-  ≥44 pt, sin tapar el contenido ni la safe area; el mapa respeta insets/notch.
-- **Estilo:** mapas con tema claro/oscuro coherente con tokens (si el proveedor lo
-  permite) y el acento solo en marcador/acción; evita saturación y POIs ruidosos si
-  no son relevantes. Personalización mínima y funcional.
-- **Atribución/legal:** respeta términos del proveedor y muestra atribución donde
-  corresponda; no recortes logos obligatorios.
-- **Offline:** si la app lo promete, descarga/almacena con límites y explica qué
-  zona está disponible; sin conexión, permite usar lista/última ubicación conocida.
-- **Rendimiento:** mapa y marcadores puede ser lo más caro de la pantalla; usa
-  clusters, añade marcadores al final, evita re-render completo al panear, libera
-  mapa/observadores al desmontar y mide memoria/batería.
+- **Center and zoom:** on open, frame the content (not an arbitrary scale);
+  with a single address, a centered marker and a useful zoom; with a list, frame the
+  points and add an accessible "recenter to my location".
+- **Markers:** clear icon, effective 44/48 touch size (increase the hit area);
+  clusters with a count and color/label if they exceed ~30–50; the selected marker
+  is distinguished by shape/tone in addition to color.
+- **Callout/bottom sheet:** marker detail goes in a sheet (not a bubble that
+  covers the map); one clear primary action ("Directions", "View detail").
+- **Controls:** my location, zoom/reset, and layers only if they add value; accessible
+  buttons ≥44 pt, without covering content or the safe area; the map respects insets/notch.
+- **Style:** maps with a light/dark theme coherent with the tokens (if the provider
+  allows it) and the accent only on the marker/action; avoid saturation and noisy POIs if
+  they are not relevant. Minimal, functional customization.
+- **Attribution/legal:** respect the provider's terms and show attribution where
+  applicable; do not crop mandatory logos.
+- **Offline:** if the app promises it, download/store with limits and explain which
+  area is available; offline, allow using the list/last known location.
+- **Performance:** the map and markers may be the most expensive part of the screen; use
+  clusters, add markers at the end, avoid a full re-render on pan, release the
+  map/observers on unmount, and measure memory/battery.
 
-## Accesibilidad
+## Accessibility
 
-- El mapa **no es** la única representación: lista equivalente de lugares/direcciones
-  con etiquetas y orden lógico; botón "Ver como lista".
-- Marcadores con label accesible (nombre + categoría) y acción; al seleccionar,
-  anuncia el resultado/sheet.
-- Contraste de marcadores/etiquetas y botones; no depender solo del color.
-- RTL: controles y textos localizados; la orientación del mapa no se invierte,
-  pero la UI sí.
-- Texto grande: los callouts/botones no deben cortar; evita labels sobre el mapa
-  que no escalen.
-- Prueba con VoiceOver/TalkBack: recorrido de lista, selección de marcador, detalle
-  y "cómo llegar".
+- The map is **not** the only representation: an equivalent list of places/addresses
+  with labels and logical order; a "View as list" button.
+- Markers with an accessible label (name + category) and an action; on selection,
+  announce the result/sheet.
+- Contrast of markers/labels and buttons; do not rely on color alone.
+- RTL: controls and texts localized; the map orientation is not mirrored,
+  but the UI is.
+- Large text: callouts/buttons must not cut; avoid labels over the map
+  that do not scale.
+- Test with VoiceOver/TalkBack: list walkthrough, marker selection, detail,
+  and "directions".
 
-## Privacidad y seguridad
+## Privacy and security
 
-- Minimiza permisos y datos; no abras mapas a URLs/externas no confiables sin
-  validar (ver `seguridad-privacidad.md`).
-- Si muestras la posición del usuario junto a otros usuarios, sé explícito y
-  permite desactivarlo; cuida capturas/notificaciones con ubicación.
-- Enlaces "abrir en Maps" desde datos del servidor: valida esquema/host y muestra
-  confirmación si sale del dominio conocido.
-- No compartas la ubicación exacta en logs, crashes ni analytics; usa eventos
-  agregados.
+- Minimize permissions and data; do not open maps to untrusted URLs/externals without
+  validation (see `seguridad-privacidad.md`).
+- If you show the user's position next to other users, be explicit and
+  allow turning it off; watch out for screenshots/notifications with location.
+- "Open in Maps" links from server data: validate scheme/host and show
+  confirmation if it leaves the known domain.
+- Do not share exact location in logs, crashes, or analytics; use aggregated
+  events.
 
-## Pruebas y checklist
+## Testing and checklist
 
-- [ ] Mapa solo si aporta; fallback en lista + abrir en app de mapas.
-- [ ] Permiso en contexto, aproximado si basta, denegado/bloqueado con fallback y
-      Ajustes; background solo si se exige y explicado.
-- [ ] Centro/zoom útiles, clusters y marcador seleccionado distinguible sin color.
-- [ ] Controles accesibles ≥44 pt, respetan insets, sheet para detalle.
-- [ ] Tema claro/oscuro, proveedor con estilo coherente, atribución respetada.
-- [ ] Estados loading/empty/error/sin permiso/offline probados.
-- [ ] Lista alternativa accesible y anuncios de selección.
-- [ ] Rendimiento/batería medidos; mapa liberado al salir; sin coordenadas en logs.
+- [ ] Map only if it adds value; fallback in a list + open in the maps app.
+- [ ] Permission in context, approximate if enough, denied/blocked with a fallback and
+      Settings; background only if required and explained.
+- [ ] Useful center/zoom, clusters, and a selected marker distinguishable without color.
+- [ ] Accessible controls ≥44 pt, respecting insets, sheet for detail.
+- [ ] Light/dark theme, provider with a coherent style, attribution respected.
+- [ ] loading/empty/error/permission denied/offline states tested.
+- [ ] Alternative accessible list and selection announcements.
+- [ ] Performance/battery measured; map released on exit; no coordinates in logs.

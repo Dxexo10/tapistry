@@ -1,60 +1,60 @@
-# Datos y estado
+# Data and state
 
-Arquitectura, contratos, queries, mutaciones, offline y almacenamiento. Adopta las
-capas del proyecto; si no existen, esta separación es la base.
+Architecture, contracts, queries, mutations, offline and storage. Adopt the
+project's layers; if they don't exist, this separation is the baseline.
 
-## Capas
+## Layers
 
 ```text
-features/**   pantallas, componentes de dominio, hooks
-components/** ui (primitivas), shared, charts
-domain/**     modelos, reglas puras y agregaciones
-data/**       contratos + adaptadores mock/HTTP
-lib/**        tokens, labels, formatos, utilidades
+features/**   screens, domain components, hooks
+components/** ui (primitives), shared, charts
+domain/**     models, pure rules and aggregations
+data/**       contracts + mock/HTTP adapters
+lib/**        tokens, labels, formats, utilities
 app/**        router, providers, layout
 ```
 
-- Un único punto de composición de datos; ninguna pantalla importa adaptadores
-  concretos ni `fetch` directo.
-- Una sola fuente por cifra: KPIs, listas, gráficos y exportaciones derivan del
-  mismo estado/función pura.
-- Dinero en la unidad mínima entera (céntimos) y formato local del proyecto.
-- Fechas con utilidades del proyecto y fecha de referencia explícita.
-- Filtros/búsqueda en estado de pantalla o parámetros de navegación; preferencias
-  cosméticas en almacenamiento con fallback en memoria.
+- A single data composition point; no screen imports concrete adapters or calls
+  `fetch` directly.
+- One source per figure: KPIs, lists, charts and exports derive from the same
+  state / pure function.
+- Money in the minimum integer unit (cents) and the project's local format.
+- Dates with the project's utilities and an explicit reference date.
+- Filters/search in screen state or navigation params; cosmetic preferences in
+  storage with in-memory fallback.
 
-## Contratos y repositorios
+## Contracts and repositories
 
-- Define interfaces por dominio (`ProjectRepository`, `AuthRepository`) y adaptadores
-  mock/HTTP; tests y modo ligero usan el mock.
-- Los adaptadores traducen errores de red a errores de dominio tipados.
-- Valida respuestas en el borde (Zod o equivalente); no confíes en el tipo del JSON.
-- Inyecta el repositorio en un provider/composición única; las vistas reciben hooks.
+- Define interfaces per domain (`ProjectRepository`, `AuthRepository`) and
+  mock/HTTP adapters; tests and Light mode use the mock.
+- Adapters translate network errors into typed domain errors.
+- Validate responses at the edge (Zod or equivalent); don't trust the JSON type.
+- Inject the repository in a single provider/composition; views receive hooks.
 
-## Queries (TanStack Query o equivalente)
+## Queries (TanStack Query or equivalent)
 
-- QueryKeys jerárquicas: `['<módulo>', 'list', params]`,
-  `['<módulo>', 'detail', id]`, `['<módulo>', 'stats', range]`.
-- Defaults sugeridos: `staleTime` 30–60 s para listas, `gcTime` 5–10 min; ajusta al
-  dominio. No refetchees en cada foco si los datos son frescos.
-- `refetchOnWindowFocus`/`focusManager` configurado para móvil (AppState); refresca
-  al volver al primer plano solo si corresponde.
-- Paginación con `useInfiniteQuery` y cursor/página; conserva páginas previas.
-- Invalidación precisa tras mutaciones; evita invalidar todo.
-- Estados que la UI debe manejar: loading inicial, refetch en segundo plano, vacío,
-  error con reintento, offline, sin permiso.
+- Hierarchical QueryKeys: `['<module>', 'list', params]`,
+  `['<module>', 'detail', id]`, `['<module>', 'stats', range]`.
+- Suggested defaults: `staleTime` 30–60 s for lists, `gcTime` 5–10 min; adjust to
+  the domain. Don't refetch on every focus if the data is fresh.
+- `refetchOnWindowFocus`/`focusManager` configured for mobile (AppState); refresh
+  when returning to the foreground only if it applies.
+- Pagination with `useInfiniteQuery` and cursor/page; keep previous pages.
+- Precise invalidation after mutations; avoid invalidating everything.
+- States the UI must handle: initial loading, background refetch, empty, error
+  with retry, offline, permission denied.
 
-## Mutaciones y actualizaciones optimistas
+## Mutations and optimistic updates
 
-- Mutación con `onMutate` optimista si el feedback inmediato aporta valor; guarda
-  snapshot, aplica cambio, revierte en error (`onError`) y reconcilia en `onSettled`.
-- No marques éxito visual hasta confirmar (o muestra estado "guardando") y luego
-  dispara el haptic `Success`/`Error` correspondiente.
-- Errores del servidor mapeados a campos del formulario; errores globales a snackbar
-  con reintento.
-- Idempotencia en acciones críticas (p. ej. `Idempotency-Key` si la API lo permite).
+- Mutation with optimistic `onMutate` if immediate feedback adds value; save a
+  snapshot, apply the change, roll back on error (`onError`) and reconcile in
+  `onSettled`.
+- Don't mark visual success until confirmed (or show a "saving" state) and then
+  fire the corresponding `Success`/`Error` haptic.
+- Server errors mapped to form fields; global errors to a snackbar with retry.
+- Idempotency on critical actions (e.g. `Idempotency-Key` if the API allows it).
 
-Ejemplo de hook:
+Hook example:
 
 ```ts
 export function useProjects(params: ProjectFilters) {
@@ -67,47 +67,48 @@ export function useProjects(params: ProjectFilters) {
 }
 ```
 
-## Offline y red
+## Offline and network
 
-- Detecta conectividad (`@react-native-community/netinfo` o equivalente); muestra
-  banner discreto y no bloquees el contenido en caché.
-- Persiste caché de queries (persister con AsyncStorage/MMKV) si el producto lo pide.
-- Reintentos con backoff; no martilles el servidor. Diferencia error de red de error
-  del servidor.
-- Acciones offline: encola o deshabilita con mensaje claro; nunca pierdas datos en
-  silencio.
+- Detect connectivity (`@react-native-community/netinfo` or equivalent); show a
+  discreet banner and don't block cached content.
+- Persist the query cache (persister with AsyncStorage/MMKV) if the product asks
+  for it.
+- Retries with backoff; don't hammer the server. Distinguish network errors from
+  server errors.
+- Offline actions: queue them or disable them with a clear message; never lose
+  data silently.
 
-## Almacenamiento
+## Storage
 
-| Dato | Almacenamiento |
+| Data | Storage |
 | --- | --- |
-| Tokens/credenciales | `expo-secure-store` / Keychain/Keystore |
-| Preferencias (tema, filtros cosméticos) | MMKV o AsyncStorage |
-| Caché de datos | Query persister (MMKV/AsyncStorage) |
-| Archivos/binarios | FileSystem del proyecto, con limpieza |
+| Tokens/credentials | `expo-secure-store` / Keychain/Keystore |
+| Preferences (theme, cosmetic filters) | MMKV or AsyncStorage |
+| Data cache | Query persister (MMKV/AsyncStorage) |
+| Files/binaries | The project's FileSystem, with cleanup |
 
-- Nunca guardes secretos en AsyncStorage.
-- Claves versionadas/prefijadas; migra o limpia si cambia el formato.
-- Preferencias cosméticas: fallback en memoria si falla el storage.
+- Never store secrets in AsyncStorage.
+- Versioned/prefixed keys; migrate or clean up if the format changes.
+- Cosmetic preferences: in-memory fallback if storage fails.
 
-## Estado local vs servidor
+## Local vs server state
 
-- Estado de servidor: query client, no lo dupliques en store global.
-- Estado local de pantalla: `useState`/`useReducer`; formulario en RHF.
-- Estado global real (sesión, tema, ajustes): store pequeño con selectores.
-- Evita contextos gigantes que re-rendericen toda la app.
+- Server state: query client, don't duplicate it in a global store.
+- Local screen state: `useState`/`useReducer`; form in RHF.
+- Real global state (session, theme, settings): small store with selectors.
+- Avoid giant contexts that re-render the whole app.
 
-## Errores y límites
+## Errors and limits
 
-- `ErrorBoundary` por grupo de ruta/pantalla con UI de recuperación (no pantalla en blanco).
-- Registra errores con contexto (pantalla, acción) sin datos sensibles.
-- Mensajes de error accionables: qué pasó y qué hacer.
+- `ErrorBoundary` per route group/screen with recovery UI (not a blank screen).
+- Log errors with context (screen, action) and no sensitive data.
+- Actionable error messages: what happened and what to do.
 
 ## Checklist
 
-- [ ] Contratos y adaptadores; vistas sin red/storage directo.
-- [ ] QueryKeys jerárquicas; invalidación e optimistic correctos.
-- [ ] Estados de loading/vacío/error/offline/sin permiso en UI.
-- [ ] Errores de servidor mapeados a campos.
-- [ ] Secretos en SecureStore; caché/prefs en storage adecuado.
-- [ ] Sin refetch en bucle; sin datos duplicados entre pantalla y query.
+- [ ] Contracts and adapters; views with no direct network/storage access.
+- [ ] Hierarchical QueryKeys; correct invalidation and optimistic updates.
+- [ ] Loading/empty/error/offline/permission denied states in the UI.
+- [ ] Server errors mapped to fields.
+- [ ] Secrets in SecureStore; cache/prefs in the right storage.
+- [ ] No refetch loops; no data duplicated between screen and query.

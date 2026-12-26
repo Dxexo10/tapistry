@@ -1,70 +1,74 @@
-# Permisos y capacidades
+# Permissions and capabilities
 
-Un permiso es una promesa de valor, no un trámite. Pide solo lo mínimo, en el
-momento en que la tarea lo necesita y con un fallback usable si se deniega. La
-doctrina conceptual está en [`notificaciones-y-permisos.md`](notificaciones-y-permisos.md);
-esta referencia añade la matriz operativa y la configuración nativa.
+A permission is a promise of value, not a formality. Ask only for the minimum, at
+the moment the task needs it and with a usable fallback if denied. The conceptual
+doctrine is in [`notificaciones-y-permisos.md`](notificaciones-y-permisos.md);
+this reference adds the operational matrix and the native configuration.
 
-## Matriz de capacidades
+## Capability matrix
 
-| Capacidad | iOS (`Info.plist`) | Android (manifest) | Cuándo pedir | Fallback útil |
+| Capability | iOS (`Info.plist`) | Android (manifest) | When to ask | Useful fallback |
 | --- | --- | --- | --- | --- |
-| Cámara | `NSCameraUsageDescription` | `CAMERA` | Al escanear/fotografiar, no al abrir | File picker/galería o entrada manual |
-| Fotos/Galería | `NSPhotoLibraryUsageDescription` | `READ_MEDIA_IMAGES`/`READ_MEDIA_VIDEO` (usa Photo Picker si aplica) | Al elegir imagen | Cámara o arrastrar/adjuntar desde archivo |
-| Ubicación al usar | `NSLocationWhenInUseUsageDescription` | `ACCESS_FINE_LOCATION`/`ACCESS_COARSE_LOCATION` | Al abrir el mapa/dirección | Pedir ciudad/C.P. manual o ubicación aproximada |
-| Ubicación siempre | `NSLocationAlwaysAndWhenInUseUsageDescription` | `ACCESS_BACKGROUND_LOCATION` | Solo si la feature lo exige y se explica | Recordatorio/entrada manual |
-| Notificaciones | (permiso del sistema, sin string) | `POST_NOTIFICATIONS` (API 33+) | Al activar un recordatorio/alerta | Centro de notificaciones in-app |
-| Contactos | `NSContactsUsageDescription` | `READ_CONTACTS` | Al invitar/elegir contacto | Buscar por email/teléfono manual |
-| Micrófono | `NSMicrophoneUsageDescription` | `RECORD_AUDIO` | Al grabar audio/nota de voz | Subir archivo o texto |
-| Bluetooth | `NSBluetoothAlwaysUsageDescription` | `BLUETOOTH_CONNECT`/`BLUETOOTH_SCAN` | Al conectar dispositivo | Código manual/flujo alternativo |
-| Tracking (ATT) | `NSUserTrackingUsageDescription` | (Play data safety) | Tras explicar valor, si aplica | Sin tracking si rechaza |
-| Movimiento | `NSMotionUsageDescription` | `ACTIVITY_RECOGNITION` | Al contar pasos/detección | Entrada manual |
-| Calendario/Recordatorios | `NSCalendarsUsageDescription` / `NSRemindersUsageDescription` | `READ_CALENDAR`/`WRITE_CALENDAR` | Al añadir evento | Compartir archivo/ICS o recordatorio in-app |
+| Camera | `NSCameraUsageDescription` | `CAMERA` | When scanning/taking a photo, not on open | File picker/gallery or manual entry |
+| Photos/Gallery | `NSPhotoLibraryUsageDescription` | `READ_MEDIA_IMAGES`/`READ_MEDIA_VIDEO` (use Photo Picker if applicable) | When choosing an image | Camera or attach from a file |
+| Location while using | `NSLocationWhenInUseUsageDescription` | `ACCESS_FINE_LOCATION`/`ACCESS_COARSE_LOCATION` | When opening the map/address | Ask for city/postal code manually or approximate location |
+| Location always | `NSLocationAlwaysAndWhenInUseUsageDescription` | `ACCESS_BACKGROUND_LOCATION` | Only if the feature requires it and it is explained | Reminder/manual entry |
+| Notifications | (system permission, no string) | `POST_NOTIFICATIONS` (API 33+) | When enabling a reminder/alert | In-app notification center |
+| Contacts | `NSContactsUsageDescription` | `READ_CONTACTS` | When inviting/choosing a contact | Search by email/phone manually |
+| Microphone | `NSMicrophoneUsageDescription` | `RECORD_AUDIO` | When recording audio/voice note | Upload a file or text |
+| Bluetooth | `NSBluetoothAlwaysUsageDescription` | `BLUETOOTH_CONNECT`/`BLUETOOTH_SCAN` | When connecting a device | Manual code/alternative flow |
+| Tracking (ATT) | `NSUserTrackingUsageDescription` | (Play data safety) | After explaining the value, if applicable | No tracking if rejected |
+| Motion | `NSMotionUsageDescription` | `ACTIVITY_RECOGNITION` | When counting steps/detection | Manual entry |
+| Calendar/Reminders | `NSCalendarsUsageDescription` / `NSRemindersUsageDescription` | `READ_CALENDAR`/`WRITE_CALENDAR` | When adding an event | Share file/ICS or in-app reminder |
 
-- Añade los strings en la plataforma que corresponda en `app.config.ts`/manifest;
-  no olvides las descripciones: sin ellas iOS rechaza o cierra la app.
-- Usa el **Photo Picker** nativo en Android/iOS cuando basta seleccionar una imagen
-  (menos permisos y mejor privacidad) antes de pedir acceso completo a la galería.
-- No declares permisos que no usas; cada permiso extra debe justificarse en la
-  revisión de tienda.
+- Add the strings on the corresponding platform in `app.config.ts`/manifest; don't
+  forget the descriptions: without them iOS rejects or closes the app.
+- Use the native **Photo Picker** on Android/iOS when selecting an image is enough
+  (fewer permissions and better privacy) before requesting full gallery access.
+- Don't declare permissions you don't use; every extra permission must be
+  justified in store review.
 
-## Flujo operativo
+## Operational flow
 
-- **Pre-permiso:** un sheet/pantalla breve explica el beneficio con un botón
-  concreto ("Permitir cámara para escanear"); al confirmar, llama a la API del
-  sistema. Nunca pidas en el arranque ni en un loop.
-- **Estados:** `notDetermined`, `granted`, `denied`, `blocked`. Tras una denegación,
-  no vuelvas a lanzar el diálogo; explica qué falta y ofrece `Linking.openSettings()`.
-- **Comprobar hardware:** antes de ofrecer cámara/biometría/Bluetooth, consulta si
-  el dispositivo lo tiene y está disponible (`Camera.isAvailableAsync`,
-  `LocalAuthentication.hasHardwareAsync`, etc.); deshabilita la opción si no.
-- **Cambios en runtime:** permisos pueden cambiar desde Ajustes; revalida al volver
-  a `active` y actualiza la UI sin reiniciar.
-- **Fallback funcional:** una feature opcional no debe morir por un permiso; ofrece
-  la alternativa de la tabla y no bloquees el flujo principal.
-- **Una explicación por permiso:** no repitas el mismo pre-permiso en cada visita;
-  guarda que ya se explicó o invita a Ajustes directamente.
-- **Permisos sensibles:** ubicación en segundo plano, contactos, salud y tracking
-  requieren explicación reforzada y minimización; revisa `seguridad-privacidad.md`.
+- **Pre-permission:** a brief sheet/screen explains the benefit with a concrete
+  button ("Allow camera to scan"); on confirm, call the system API. Never ask on
+  startup or in a loop.
+- **States:** `notDetermined`, `granted`, `denied`, `blocked`. After a denial,
+  don't launch the dialog again; explain what's missing and offer
+  `Linking.openSettings()`.
+- **Check hardware:** before offering camera/biometrics/Bluetooth, check whether
+  the device has it and it's available (`Camera.isAvailableAsync`,
+  `LocalAuthentication.hasHardwareAsync`, etc.); disable the option if not.
+- **Runtime changes:** permissions can change from Settings; revalidate when
+  returning to `active` and update the UI without restarting.
+- **Functional fallback:** an optional feature must not die because of a
+  permission; offer the alternative from the table and don't block the main flow.
+- **One explanation per permission:** don't repeat the same pre-permission on
+  every visit; store that it was already explained or invite the user to Settings
+  directly.
+- **Sensitive permissions:** background location, contacts, health and tracking
+  require reinforced explanation and minimization; review `seguridad-privacidad.md`.
 
-## Casos especiales
+## Special cases
 
-- **Notificaciones:** en Android 13+ el permiso se pide explícitamente; el canal de
-  notificación debe existir antes de pedir. Ver `notificaciones-y-permisos.md`.
-- **Cámara en WebView/navegador embebido:** puede requerir permisos propios; evita
-  depender de ello sin fallback.
-- **Permisos de archivos/media:** prefer document picker/share sheet (no requiere
-  permiso de almacenamiento amplio); ver `media-y-archivos.md`.
-- **Restricciones parentales/MDM:** algunos dispositivos bloquean permisos; trata
-  `blocked` como estado real con explicación y salida.
+- **Notifications:** on Android 13+ the permission is requested explicitly; the
+  notification channel must exist before requesting it. See
+  `notificaciones-y-permisos.md`.
+- **Camera in a WebView/embedded browser:** it may require its own permissions;
+  avoid depending on it without a fallback.
+- **File/media permissions:** prefer document picker/share sheet (doesn't require
+  broad storage permission); see `media-y-archivos.md`.
+- **Parental controls/MDM:** some devices block permissions; treat `blocked` as a
+  real state with an explanation and an exit.
 
-## Pruebas y checklist
+## Tests and checklist
 
-- [ ] Cada permiso tiene string nativo y justificación; no hay permisos no usados.
-- [ ] Petición en contexto con pre-explicación y copy concreto.
-- [ ] Estados `denied`/`blocked` con explicación, fallback y enlace a Ajustes.
-- [ ] Hardware comprobado antes de ofrecer la feature; runtime revalidado al volver.
-- [ ] Fallback funcional probado (no dejar flujos sin salida).
-- [ ] Notificaciones (canal Android) y Photo Picker revisados.
-- [ ] Probado en dispositivo/simulador con permisos concedidos, denegados y
-      bloqueados, y con lector de pantalla/texto grande.
+- [ ] Every permission has a native string and a justification; there are no
+      unused permissions.
+- [ ] Request in context with a pre-explanation and concrete copy.
+- [ ] `denied`/`blocked` states with an explanation, fallback and link to Settings.
+- [ ] Hardware checked before offering the feature; runtime revalidated on return.
+- [ ] Functional fallback tested (don't leave flows with no way out).
+- [ ] Notifications (Android channel) and Photo Picker reviewed.
+- [ ] Tested on device/simulator with granted, denied and blocked permissions, and
+      with screen reader/large text.

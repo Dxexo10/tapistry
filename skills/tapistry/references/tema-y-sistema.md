@@ -1,41 +1,44 @@
-# Tema y sistema UI
+# Theme and UI system
 
-El tema es una decisión estructural, no un filtro que se aplica al final. Define
-una arquitectura única para claro, oscuro y preferencia del sistema, y deriva las
-barras del sistema, el splash y la app switcher del mismo contrato semántico.
+The theme is a structural decision, not a filter applied at the end. Define a
+single architecture for light, dark and system preference, and derive the system
+bars, the splash and the app switcher from the same semantic contract.
 
-## Modelo de tema
+## Theme model
 
-- **Tres estados de preferencia:** `system`, `light`, `dark`. El default es
-  `system` salvo que el brief pida otro.
-- El tema resuelto (`effectiveScheme = preference === 'system' ? useColorScheme() : preference`)
-  se calcula en un único `ThemeProvider`; las pantallas no leen `Appearance` directo.
-- **Persistencia:** guarda solo la preferencia (MMKV/AsyncStorage; es cosmética), con
-  fallback en memoria si el storage falla. No guardes colores ni tema resuelto.
-- **Cambio en caliente:** al cambiar preferencia o ajuste del sistema, re-renderiza
-  con tokens nuevos sin reiniciar la app; escucha `useColorScheme()`/`Appearance`.
-- **Sistema antes que marca:** si el usuario elige claro/oscuro, respétalo; no
-  fuerces el tema de marca por encima.
-- `useReducedMotion` y preferencias de haptics son independientes del tema: no las
-  acoples al esquema de color.
+- **Three preference states:** `system`, `light`, `dark`. The default is `system`
+  unless the mini-brief asks for another.
+- The resolved theme (`effectiveScheme = preference === 'system' ? useColorScheme() : preference`)
+  is computed in a single `ThemeProvider`; screens don't read `Appearance`
+  directly.
+- **Persistence:** store only the preference (MMKV/AsyncStorage; it's cosmetic),
+  with in-memory fallback if storage fails. Don't store colors or the resolved
+  theme.
+- **Live switch:** when the preference or the system setting changes, re-render
+  with new tokens without restarting the app; listen to
+  `useColorScheme()`/`Appearance`.
+- **System before brand:** if the user chooses light/dark, respect it; don't force
+  the brand theme on top.
+- `useReducedMotion` and haptic preferences are independent of the theme: don't
+  couple them to the color scheme.
 
-## Tokens de tema
+## Theme tokens
 
-- Usa siempre roles semánticos (`background`, `surface`, `ink`, `inkSecondary`,
+- Always use semantic roles (`background`, `surface`, `ink`, `inkSecondary`,
   `inkTertiary`, `border`, `fieldBorder`, `accent`, `accentInk`, `danger`,
-  `success`, `warning`, `focus`), nunca hex sueltos por pantalla.
-- El tema oscuro deriva de los mismos roles; referencia:
-  [`../presets/nocturno-suave.md`](../presets/nocturno-suave.md). Evita negro puro
-  (`#000`) y blanco puro (`#FFF`) en superficies grandes.
-- Superficies elevadas en oscuro: sube luminosidad de forma discreta por nivel;
-  no reutilices la sombra clara como única separación.
-- `fieldBorder` mantiene ≥3:1 en ambos temas; `border` sigue siendo decorativo.
-- Mide contraste por tema con `check-contrast.mjs` (o el script del proyecto): texto
-  4.5:1, UI y foco 3:1.
-- Comprueba estados de éxito/error/warning en oscuro: los tonos saturados pierden
-  contraste sobre fondos oscuros; ajusta el rol, no la opacidad a ojo.
+  `success`, `warning`, `focus`), never loose hex values per screen.
+- The dark theme derives from the same roles; reference:
+  [`../presets/nocturno-suave.md`](../presets/nocturno-suave.md). Avoid pure black
+  (`#000`) and pure white (`#FFF`) on large surfaces.
+- Elevated surfaces in dark: raise luminosity discreetly per level; don't reuse
+  the light shadow as the only separation.
+- `fieldBorder` keeps ≥3:1 in both themes; `border` remains decorative.
+- Measure contrast per theme with `check-contrast.mjs` (or the project's script):
+  text 4.5:1, UI and focus 3:1.
+- Check success/error/warning states in dark: saturated tones lose contrast on
+  dark backgrounds; adjust the role, not the opacity by eye.
 
-## Implementación
+## Implementation
 
 ```tsx
 const ThemeContext = createContext<ThemeState | null>(null);
@@ -58,63 +61,65 @@ export function ThemeProvider({ children }: PropsWithChildren) {
 
 export function useTheme() {
   const ctx = useContext(ThemeContext);
-  if (!ctx) throw new Error('useTheme debe usarse dentro de ThemeProvider');
+  if (!ctx) throw new Error('useTheme must be used inside ThemeProvider');
   return ctx;
 }
 ```
 
-- Monta el provider en la raíz (`app/_layout.tsx`) por encima de navegación y de
-  cualquier componente que lea tokens.
-- Usa `useTheme().theme.color.*` en estilos y en componentes compartidos; los
-  valores de tipografía/espacio/radio no cambian por tema salvo que el brief lo pida.
-- Puedes exponer `useTheme()` con `scheme` para ramas de plataforma o assets.
+- Mount the provider at the root (`app/_layout.tsx`) above navigation and any
+  component that reads tokens.
+- Use `useTheme().theme.color.*` in styles and shared components;
+  typography/spacing/radius values don't change per theme unless the mini-brief
+  asks for it.
+- You can expose `useTheme()` with `scheme` for platform branches or assets.
 
-Plantilla copiable: [`../assets/theme-provider.tsx`](../assets/theme-provider.tsx).
+Copyable template: [`../assets/theme-provider.tsx`](../assets/theme-provider.tsx).
 
-## Barras del sistema y chrome
+## System bars and chrome
 
-- **StatusBar:** `style` claro/oscuro según el tema (`light-content` en oscuro),
-  nunca texto blanco sobre fondo claro; si hay header transparente, calcula el
-  contraste con la superficie.
-- **Android:** configura la barra de navegación y el `root background` con
-  `expo-system-ui`/`SystemUI` o el equivalente del proyecto; en edge-to-edge controla
-  los iconos y el color de fondo de las barras.
-- **Splash:** fondo y asset del splash deben coincidir con el tema inicial para
-  evitar flash blanco/negro; `expo-splash-screen` con `preventAutoHideAsync` hasta
-  el primer frame útil.
-- **App switcher / pantalla de bloqueo:** si el producto lo exige, cubre/desenfoca
-  contenido sensible al pasar a segundo plano (ver `seguridad-privacidad.md`).
-- **Teclado:** en iOS/Android no fuerces apariencia contraria al tema si el sistema
-  la controla; si lo haces, verifica contraste de la barra de sugerencias.
-- **Recursos por tema:** iconos y splash que deban verse en ambos temas se entregan
-  en variantes o con fondo/transparencia que funcione en claro y oscuro; no asumas
-  un único PNG.
+- **StatusBar:** light/dark `style` according to the theme (`light-content` in
+  dark), never white text on a light background; if there is a transparent header,
+  compute the contrast against the surface.
+- **Android:** configure the navigation bar and the `root background` with
+  `expo-system-ui`/`SystemUI` or the project's equivalent; in edge-to-edge control
+  the icons and the bar background color.
+- **Splash:** the splash background and asset must match the initial theme to
+  avoid a white/black flash; `expo-splash-screen` with `preventAutoHideAsync` until
+  the first useful frame.
+- **App switcher / lock screen:** if the product requires it, cover/blur sensitive
+  content when moving to the background (see `seguridad-privacidad.md`).
+- **Keyboard:** on iOS/Android don't force an appearance contrary to the theme if
+  the system controls it; if you do, verify the contrast of the suggestion bar.
+- **Per-theme assets:** icons and splash that must be visible in both themes are
+  delivered as variants or with a background/transparency that works in light and
+  dark; don't assume a single PNG.
 
-## Color dinámico (Material You) y marca
+## Dynamic color (Material You) and brand
 
-- Material You (`dynamicColor`/palette system) es **opcional**: solo si el brief lo
-  pide y el proyecto lo soporta; no sustituye a los roles semánticos.
-- Si se activa, deriva `accent`/`accentInk` del color dinámico y vuelve a medir
-  contraste; no dejes `accentInk` fijo.
-- La marca puede imponer paleta; el tema oscuro debe tener una versión de marca
-  revisada, no una inversión automática.
+- Material You (`dynamicColor`/palette system) is **optional**: only if the
+  mini-brief asks for it and the project supports it; it doesn't replace the
+  semantic roles.
+- If enabled, derive `accent`/`accentInk` from the dynamic color and measure
+  contrast again; don't leave `accentInk` fixed.
+- The brand may impose a palette; the dark theme must have a reviewed brand
+  version, not an automatic inversion.
 
-## Qué evitar
+## What to avoid
 
-- Duplicar `if (dark)` por pantalla o por componente en vez de usar tokens.
-- Guardar el tema resuelto en storage (queda obsoleto si el sistema cambia).
-- Invertir colores con `filter`/`invert()` o `opacity` sobre toda la pantalla.
-- Ignorar el tema en imágenes, mapas, WebViews o gráficos (pueden necesitar variante
-  oscura).
-- Splash blanco con tema oscuro o status bar con iconos del color incorrecto.
-- Usar el mismo `danger` saturado en claro y oscuro sin medir contraste.
+- Duplicating `if (dark)` per screen or per component instead of using tokens.
+- Storing the resolved theme in storage (it becomes stale if the system changes).
+- Inverting colors with `filter`/`invert()` or `opacity` over the whole screen.
+- Ignoring the theme in images, maps, WebViews or charts (they may need a dark
+  variant).
+- White splash with a dark theme or a status bar with the wrong icon color.
+- Using the same saturated `danger` in light and dark without measuring contrast.
 
 ## Checklist
 
-- [ ] `ThemeProvider` único en la raíz; preferencia `system|light|dark` persistida.
-- [ ] Cambio de tema en caliente sin reinicio; escucha cambios del sistema.
-- [ ] Todos los colores salen de roles semánticos; tema oscuro derivado y medido.
-- [ ] Status bar, barras Android, splash y app switcher coherentes con el tema.
-- [ ] Iconos/splash/assets verificados en claro y oscuro.
-- [ ] Ningún `dark` booleano disperso por pantallas ni inversiones automáticas.
-- [ ] Contraste por tema medido con script; estados pressed/disabled en render.
+- [ ] Single `ThemeProvider` at the root; `system|light|dark` preference persisted.
+- [ ] Live theme change without restart; listen to system changes.
+- [ ] All colors come from semantic roles; dark theme derived and measured.
+- [ ] Status bar, Android bars, splash and app switcher consistent with the theme.
+- [ ] Icons/splash/assets verified in light and dark.
+- [ ] No `dark` boolean scattered across screens and no automatic inversions.
+- [ ] Contrast per theme measured with a script; pressed/disabled states rendered.

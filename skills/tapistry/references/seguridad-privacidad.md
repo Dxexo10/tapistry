@@ -1,161 +1,161 @@
-# Seguridad y privacidad móvil
+# Mobile security and privacy
 
-El dispositivo se pierde, se comparte y se inspecciona. La seguridad es parte de la
-experiencia: sesiones que se comportan bien, datos sensibles protegidos y permisos
-con sentido. Diseña con minimización de datos por defecto.
+The device gets lost, shared, and inspected. Security is part of the
+experience: sessions that behave well, sensitive data protected, and permissions
+that make sense. Design with data minimization by default.
 
-## Almacenamiento
+## Storage
 
-- Tokens, contraseñas, claves y secretos en `expo-secure-store` / Keychain /
-  Keystore; nunca en AsyncStorage, logs, estado global persistido ni analytics.
-- Preferencias y caché no sensible en MMKV/AsyncStorage; si guardas datos
-  sensibles en caché, cifra o evita cachearlos.
-- Tokens de acceso cortos, refresh rotativo si la API lo permite; limpia todo al
-  cerrar sesión.
-- No escribas PII ni tokens en `console.log`, crash reports ni grabaciones.
+- Tokens, passwords, keys, and secrets in `expo-secure-store` / Keychain /
+  Keystore; never in AsyncStorage, logs, persisted global state, or analytics.
+- Non-sensitive preferences and cache in MMKV/AsyncStorage; if you store sensitive data
+  in cache, encrypt it or avoid caching it.
+- Short-lived access tokens, rotating refresh if the API allows it; clear everything on
+  logout.
+- Do not write PII or tokens to `console.log`, crash reports, or recordings.
 
-## Deep links y enlaces universales
+## Deep links and universal links
 
-- Valida la ruta contra una lista permitida; nunca navegues a URLs arbitrarias.
-- Verifica auth/permiso antes de abrir una pantalla profunda; si falta, redirige
-  con contexto (login → destino) sin abrir contenido.
-- Valida parámetros (id, formato) antes de usarlos; nunca los pases a consultas sin
-  sanitizar.
-- Los enlaces universales/App Links requieren verificación de dominio; documenta
-  el esquema y no aceptes dominios ajenos.
-- Trata todo deep link como entrada no confiable, incluso si llega por notificación.
+- Validate the route against an allowlist; never navigate to arbitrary URLs.
+- Verify auth/permission before opening a deep screen; if missing, redirect
+  with context (login → destination) without opening content.
+- Validate parameters (id, format) before using them; never pass them to queries without
+  sanitizing.
+- Universal links/App Links require domain verification; document
+  the scheme and do not accept third-party domains.
+- Treat every deep link as untrusted input, even if it arrives via a notification.
 
-## Autenticación y biometría
+## Authentication and biometrics
 
-- Biometría opcional con fallback a passcode (`expo-local-authentication` o
-  equivalente); no la uses como única barrera de datos críticos.
-- Bloquea la app o cubre contenido sensible al pasar a segundo plano (app switcher)
-  si el producto lo requiere; vuelve a pedir biometría al reanudar.
-- Re-autentica antes de acciones destructivas o de exportar datos sensibles.
-- Cierra sesión por inactividad si el dominio lo exige; muestra el tiempo restante
-  de forma accesible.
+- Optional biometrics with a passcode fallback (`expo-local-authentication` or
+  equivalent); do not use it as the only barrier for critical data.
+- Lock the app or cover sensitive content when moving to the background (app switcher)
+  if the product requires it; ask for biometrics again on resume.
+- Re-authenticate before destructive actions or exporting sensitive data.
+- Log out on inactivity if the domain requires it; show the remaining time
+  accessibly.
 
-## Almacenamiento seguro en profundidad
+## Secure storage in depth
 
-- **Keychain iOS:** usa clase de accesibilidad `kSecAttrAccessibleWhenUnlockedThisDeviceOnly`
-  (o equivalente de `expo-secure-store`) para tokens; evita `Always` y sincronización
-  con iCloud si no es necesaria. Decida si el dato debe invalidarse al cambiar
-  biometría/rotar claves.
-- **Keystore Android:** usa Android Keystore (EncryptedSharedPreferences/Keystore vía
-  SecureStore); evita backups automáticos del contenedor (`android:allowBackup` y
-  reglas de exclusión) y verifica `fullBackupContent`/`dataExtractionRules`.
-- Excluye archivos sensibles de backups de iOS (`NSURLIsExcludedFromBackupKey` o
-  almacenar en `Library/Caches`/Keychain sin backup) y de Google Backup.
-- Cifra cachés con datos sensibles (SQLCipher/MMKV cifrado/archivos cifrados) o no
-  las persistas; las preferencias cosméticas pueden quedar en claro.
-- Refresh tokens: rotación, detección de reuso, revocación en logout/borrado de
-  cuenta; nunca en AsyncStorage ni en logs. Ver `auth-y-sesion.md`.
-- Claves de API de terceros en el cliente son públicas por naturaleza; restringes
-  por plataforma/dominio (API key restrictions) y no las uses como secreto.
-- Limpia almacenamiento al cerrar sesión y al borrar cuenta; verifica que el
-  usuario puede eliminar sus datos.
+- **iOS Keychain:** use the accessibility class `kSecAttrAccessibleWhenUnlockedThisDeviceOnly`
+  (or the `expo-secure-store` equivalent) for tokens; avoid `Always` and iCloud
+  synchronization if it is not necessary. Decide whether the data must be invalidated when
+  biometrics change/keys rotate.
+- **Android Keystore:** use Android Keystore (EncryptedSharedPreferences/Keystore via
+  SecureStore); avoid automatic backups of the container (`android:allowBackup` and
+  exclusion rules) and verify `fullBackupContent`/`dataExtractionRules`.
+- Exclude sensitive files from iOS backups (`NSURLIsExcludedFromBackupKey` or
+  store them in `Library/Caches`/Keychain without backup) and from Google Backup.
+- Encrypt caches with sensitive data (SQLCipher/encrypted MMKV/encrypted files) or do not
+  persist them; cosmetic preferences may stay in clear text.
+- Refresh tokens: rotation, reuse detection, revocation on logout/account
+  deletion; never in AsyncStorage or logs. See `auth-y-sesion.md`.
+- Third-party API keys on the client are public by nature; restrict them
+  by platform/domain (API key restrictions) and do not use them as secrets.
+- Clear storage on logout and on account deletion; verify that the
+  user can delete their data.
 
-## Red y transporte
+## Network and transport
 
-- HTTPS obligatorio; en iOS configura ATS (sin excepciones arbitrarias) y en
-  Android `networkSecurityConfig` sin `cleartextTrafficPermitted=true` para
-  dominios de producción.
-- **Certificate pinning:** aplícalo solo si tienes disciplina de rotación (pins de
-  respaldo y plan de actualización); un pin caducado deja la app sin servidor. Si
-  no puedes mantenerlo, usa TLS estándar y valida respuestas; no "arregles"
-  errores de TLS con excepciones globales.
-- Valida el host y el esquema antes de abrir URLs/WebViews; no sigas redirects a
-  dominios ajenos sin confirmación.
-- Rechaza respuestas de certificado inválido y muestra error con reintento; no
-  ocultes el fallo con datos falsos.
-- No envíes PII/tokens en query strings (logs/proxies); usa headers/cuerpo y
-  limpia logs de red.
-- Considera App Attest/Play Integrity (o equivalente) solo como señal adicional;
-  no como única barrera ni para bloquear usuarios legítimos sin investigación.
+- HTTPS mandatory; on iOS configure ATS (no arbitrary exceptions) and on
+  Android `networkSecurityConfig` without `cleartextTrafficPermitted=true` for
+  production domains.
+- **Certificate pinning:** apply it only if you have rotation discipline (backup
+  pins and an update plan); an expired pin leaves the app with no server. If
+  you cannot maintain it, use standard TLS and validate responses; do not "fix"
+  TLS errors with global exceptions.
+- Validate the host and scheme before opening URLs/WebViews; do not follow redirects to
+  third-party domains without confirmation.
+- Reject invalid-certificate responses and show an error with retry; do not
+  hide the failure with fake data.
+- Do not send PII/tokens in query strings (logs/proxies); use headers/body and
+  clean network logs.
+- Consider App Attest/Play Integrity (or equivalent) only as an additional signal;
+  not as the only barrier, and not to block legitimate users without investigation.
 
-## Integridad y entornos
+## Integrity and environments
 
-- Root/jailbreak detection es opcional y fácil de falsear; si la usas, que sea un
-  riesgo informado o una feature que degrade con gracia, nunca una barrera de
-  seguridad principal ni un crash.
-- Separa builds dev/staging/prod: flags de debug, logs verbosos, pantallas de
-  prueba y certificados de prueba no deben existir en producción.
-- Revisa dependencias/SDKs de terceros: qué datos envían, consentimiento y
-  actualizaciones; un SDK de analytics/crash no puede saltarse la política.
-- Firma de builds con credenciales seguras (ver `build-y-release.md`); no uses
-  keystores de desarrollo para tiendas.
+- Root/jailbreak detection is optional and easy to fake; if you use it, let it be an
+  informed risk or a feature that degrades gracefully, never a primary security
+  barrier or a crash.
+- Separate dev/staging/prod builds: debug flags, verbose logs, test screens, and
+  test certificates must not exist in production.
+- Review third-party dependencies/SDKs: what data they send, consent, and
+  updates; an analytics/crash SDK cannot bypass the policy.
+- Sign builds with secure credentials (see `build-y-release.md`); do not use
+  development keystores for stores.
 
-## Contenido en pantalla y portapapeles
+## On-screen content and clipboard
 
-- Para datos sensibles evita capturas si el proyecto lo permite (`FLAG_SECURE` en
-  Android; detección/overlay en iOS); avísalo si cambia la experiencia.
-  Ejemplo Android (en tu activity nativa/config plugin):
+- For sensitive data, prevent screenshots if the project allows it (`FLAG_SECURE` on
+  Android; detection/overlay on iOS); announce it if it changes the experience.
+  Android example (in your native activity/config plugin):
   `window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)`.
-- **App switcher:** cubre/desenfoca contenido sensible al ir a background
-  (`AppState` → overlay/blur o `blurView`). No dejes una captura en miniatura de
-  datos privados.
-- No copies al portapapeles de forma automática datos sensibles; si ofreces
-  "Copiar", que sea una acción explícita y con feedback. En iOS/Android modernos,
-  el portapapeles puede avisar al usuario/otras apps; evita escrituras silenciosas.
-- Desactiva autocorrección/putboard prediction en campos de secretos/códigos
-  (`autoCorrect={false}`, `autoComplete` adecuado, `textContentType` no erróneo) y
-  evita teclados de terceros para contraseñas si el producto lo exige.
-- Capturas de video/audio/notificaciones: considera si revelarán datos en pantalla
-  bloqueada; muestra contenido neutro por defecto.
+- **App switcher:** cover/blur sensitive content when going to background
+  (`AppState` → overlay/blur or `blurView`). Do not leave a thumbnail screenshot of
+  private data.
+- Do not copy sensitive data to the clipboard automatically; if you offer
+  "Copy", make it an explicit action with feedback. On modern iOS/Android,
+  the clipboard may notify the user/other apps; avoid silent writes.
+- Disable autocorrect/clipboard prediction on secret/code fields
+  (`autoCorrect={false}`, appropriate `autoComplete`, non-misleading `textContentType`) and
+  avoid third-party keyboards for passwords if the product requires it.
+- Video/audio/notification captures: consider whether they will reveal data on the
+  lock screen; show neutral content by default.
 
-## WebViews y contenido embebido
+## WebViews and embedded content
 
-- Si el proyecto usa WebView: permite solo orígenes allowlisted, sin JavaScript
-  arbitrario remoto, sin `file://`/acceso a archivos locales, sin bridges JS-nativo
-  innecesarios; valida/limitá los mensajes del bridge con tipos y lista blanca.
-- No inyectes HTML/scripts remotos sin sanitizar; trata TextView/HTML remoto como
-  texto, no como código.
-- La WebView debe respetar autenticación y no compartir cookies/sesiones con
-  dominios ajenos; limpia caché/cookies al cerrar sesión si corresponde.
-- Prueba que un enlace malicioso/redirección no escape del dominio permitido.
+- If the project uses a WebView: allow only allowlisted origins, no arbitrary remote
+  JavaScript, no `file://`/local file access, no unnecessary JS-native
+  bridges; validate/limit bridge messages with types and an allowlist.
+- Do not inject unsanitized remote HTML/scripts; treat remote TextView/HTML as
+  text, not as code.
+- The WebView must respect authentication and not share cookies/sessions with
+  third-party domains; clear cache/cookies on logout if applicable.
+- Test that a malicious link/redirect cannot escape the allowed domain.
 
-## Privacidad, tiendas y consentimiento
+## Privacy, stores, and consent
 
-- **Privacy Manifest iOS (`PrivacyInfo.xcprivacy`):** declara colección de datos, APIs
-  de motivo y SDKs de terceros; mantenlo al día (ver `build-y-release.md`).
-- **Data Safety Android:** declara datos recogidos/compartidos, cifrado y política
-  de eliminación; debe coincidir con la app y los SDKs reales.
-- **ATT:** pide tracking transparency solo tras explicar valor; sin tracking si el
-  usuario rechaza; no uses identificadores publicitarios para otra cosa.
-- Consentimiento GDPR/regiones: SDKs no esenciales esperan consentimiento; guarda
-  y respeta cambios; la app funciona sin ellos.
-- **Derecho de borrado/exportación:** soporta borrado de cuenta/datos y exportación
-  cuando el producto lo permita; explica qué se conserva por obligación legal.
-- Scrub de logs/crash: sin tokens, PII ni bodies; revisa breadcrumbs de analytics y
-  mensajes de error enviados.
-- Documenta el inventario de datos que salen del dispositivo y revisa SDKs de
-  terceros al actualizarlos; auditá los cambios de política de tus proveedores.
+- **iOS Privacy Manifest (`PrivacyInfo.xcprivacy`):** declare data collection, required-reason
+  APIs, and third-party SDKs; keep it up to date (see `build-y-release.md`).
+- **Android Data Safety:** declare collected/shared data, encryption, and the
+  deletion policy; it must match the real app and SDKs.
+- **ATT:** request tracking transparency only after explaining the value; no tracking if the
+  user declines; do not use advertising identifiers for anything else.
+- GDPR/regional consent: non-essential SDKs wait for consent; store and
+  honor changes; the app works without them.
+- **Right to erasure/export:** support account/data deletion and export
+  when the product allows it; explain what is kept for legal obligation.
+- Log/crash scrubbing: no tokens, PII, or bodies; review analytics breadcrumbs and
+  error messages sent.
+- Document the inventory of data that leaves the device and review third-party
+  SDKs when updating them; audit your providers' policy changes.
 
-## Consentimiento y datos
+## Consent and data
 
-- Recoge solo lo mínimo necesario; si no lo usas, no lo pides.
-- Permisos de ubicación con granularidad (mientras se usa / siempre) y explicación;
-  usa ubicación aproximada si basta.
-- Analytics y crash: anonimiza, respeta opt-out y no envíes identificadores
-  estables con fines innecesarios (ver `analytics-y-observabilidad.md`).
-- Documenta en el README/privacy del proyecto qué datos salen del dispositivo.
+- Collect only the minimum necessary; if you do not use it, do not ask for it.
+- Location permissions with granularity (while in use / always) and explanation;
+  use approximate location if it is enough.
+- Analytics and crash: anonymize, respect opt-out, and do not send stable
+  identifiers for unnecessary purposes (see `analytics-y-observabilidad.md`).
+- Document in the project README/privacy what data leaves the device.
 
 ## Checklist
 
-- [ ] Secretos en Keychain/Keystore con accesibilidad adecuada y sin backup; nada
-      sensible en logs/analytics.
-- [ ] Deep links validados contra whitelist y auth; URLs externas validadas.
-- [ ] Biometría opcional con fallback; bloqueo de app switcher si aplica.
-- [ ] HTTPS/ATS/network config; certificate pinning solo con rotación planificada.
-- [ ] Cachés sensibles cifradas o no persistidas; refresco de tokens rotativo.
-- [ ] Capturas/portapapeles/teclado protegidos donde el dominio lo exige.
-- [ ] WebViews con orígenes allowlisted, sin shell/bridge innecesario.
-- [ ] Privacy Manifest / Data Safety / ATT / consentimiento al día y coherentes.
-- [ ] Permisos mínimos y contextualizados; borrado de cuenta y exportación operables.
-- [ ] Root/jailbreak/App Attest solo como señal adicional, no barrera única.
+- [ ] Secrets in Keychain/Keystore with proper accessibility and no backup; nothing
+      sensitive in logs/analytics.
+- [ ] Deep links validated against a whitelist and auth; external URLs validated.
+- [ ] Optional biometrics with a fallback; app switcher lock if applicable.
+- [ ] HTTPS/ATS/network config; certificate pinning only with planned rotation.
+- [ ] Sensitive caches encrypted or not persisted; rotating token refresh.
+- [ ] Screenshots/clipboard/keyboard protected where the domain requires it.
+- [ ] WebViews with allowlisted origins, no unnecessary shell/bridge.
+- [ ] Privacy Manifest / Data Safety / ATT / consent up to date and coherent.
+- [ ] Minimal, contextualized permissions; operable account deletion and export.
+- [ ] Root/jailbreak/App Attest only as an additional signal, not the sole barrier.
 
-## Nota de privacidad
+## Privacy note
 
-Evita patrones oscuros (suscripciones enredadas, permisos engañosos, checkboxes
-premarcados). La confianza es parte del diseño: el usuario debe poder borrar su
-cuenta/datos y exportar lo que produjo cuando el producto lo permita.
+Avoid dark patterns (convoluted subscriptions, misleading permissions, pre-checked
+checkboxes). Trust is part of the design: the user must be able to delete their
+account/data and export what they produced when the product allows it.

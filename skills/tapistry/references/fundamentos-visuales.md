@@ -1,175 +1,175 @@
-# Fundamentos visuales
+# Visual fundamentals
 
-Cinco bases que sostienen la interfaz seria y minimalista. Si el proyecto ya
-tiene tokens o design system, aplica estos principios con **sus** valores; no
-impongas números nuevos. El detalle de tokens está en `tokens.md`.
-Para convertir estos fundamentos en una identidad propia y evitar clichés, ver
-[`direccion-de-arte.md`](direccion-de-arte.md). Las leyes de percepción y decisión
-aplicadas a móvil están en [`leyes-ux.md`](leyes-ux.md).
+Five foundations that hold up a serious, minimalist interface. If the project already
+has tokens or a design system, apply these principles with **its** values; do not
+impose new numbers. Token detail is in `tokens.md`.
+To turn these fundamentals into an identity of your own and avoid clichés, see
+[`direccion-de-arte.md`](direccion-de-arte.md). The laws of perception and decision
+applied to mobile are in [`leyes-ux.md`](leyes-ux.md).
 
-| Fundamento | Qué controla | Dónde vive |
+| Foundation | What it controls | Where it lives |
 | --- | --- | --- |
-| **Espaciado** (Whitespace) | Agrupación, respiro, ritmo | `tokens.md` escala de 4 pt |
-| **Jerarquía** (Hierarchy) | Foco, peso, orden de lectura | `tokens.md` + componentes |
-| **Grid** (12 columnas) | Alineación y proporción | este archivo + layout del proyecto |
-| **Contraste** (Contrast) | Legibilidad y diferencia | `tokens.md`, `accesibilidad.md` |
-| **Consistencia** (Consistency) | Mismos patrones en todo | tokens, haptics, motion, copy |
+| **Spacing** (Whitespace) | Grouping, breathing room, rhythm | `tokens.md` 4 pt scale |
+| **Hierarchy** (Hierarchy) | Focus, weight, reading order | `tokens.md` + components |
+| **Grid** (12 columns) | Alignment and proportion | this file + project layout |
+| **Contrast** (Contrast) | Legibility and difference | `tokens.md`, `accesibilidad.md` |
+| **Consistency** (Consistency) | Same patterns everywhere | tokens, haptics, motion, copy |
 
 ---
 
-## 1. Espaciado (Whitespace)
+## 1. Spacing (Whitespace)
 
-El espacio en blanco es un elemento activo: separa grupos, marca proximidad y da
-respiro. No es espacio sobrante que haya que llenar de tarjetas o adornos.
+Whitespace is an active element: it separates groups, marks proximity and gives
+breathing room. It is not leftover space that has to be filled with cards or adornments.
 
-### Reglas
+### Rules
 
-- Grid de **4 pt** para todo; los valores nacen de la escala (`4, 8, 12, 16, 20,
-  24, 32, 48`), nunca de números arbitrarios.
-- **Proximidad:** lo relacionado va junto (8–12); los grupos, separados (24–32);
-  los márgenes de pantalla, 16–20; más aire **arriba** de un encabezado que debajo.
-- Ritmo vertical consistente: misma separación entre secciones e ítems en todo el flujo.
-- **Radios concéntricos:** si anidas una forma dentro de otra con inset, el radio
-  exterior = radio interior + inset (ver `tokens.md`).
-- Márgenes de pantalla consistentes; el texto nunca toca el borde.
-- El espacio alrededor de la acción primaria es mayor que el de los controles
-  secundarios (el aire también jerarquiza).
-- En móvil: deja respirar la zona del pulgar; botón inferior con margen 16 y
-  safe area; no apiles controles sin separación.
-- Si la pantalla queda vacía, no la rellenes con decoración: reorganiza, agrupa o
-  deja el aire (un buen vacío es contenido).
+- **4 pt** grid for everything; values come from the scale (`4, 8, 12, 16, 20,
+  24, 32, 48`), never from arbitrary numbers.
+- **Proximity:** related things go together (8–12); groups, separated (24–32);
+  screen margins, 16–20; more whitespace **above** a heading than below it.
+- Consistent vertical rhythm: same separation between sections and items across the whole flow.
+- **Concentric radii:** if you nest one shape inside another with an inset, the outer
+  radius = inner radius + inset (see `tokens.md`).
+- Consistent screen margins; text never touches the edge.
+- The space around the primary action is larger than that of the secondary
+  controls (whitespace also creates hierarchy).
+- On mobile: let the thumb zone breathe; bottom button with 16 margin and
+  safe area; do not stack controls without separation.
+- If the screen ends up empty, do not fill it with decoration: reorganize, group or
+  leave the whitespace (a good void is content).
 
-### Evita
+### Avoid
 
-- Paddings distintos para el mismo rol; secciones con aire desigual sin razón.
-- Contenido pegado a safe areas o al borde; filas densas sin separador.
-- Rellenar espacio con cards, línea decorativa o icono de relleno.
-
----
-
-## 2. Jerarquía (Hierarchy)
-
-Una pantalla tiene **un foco primario** y una acción primaria. El orden de lectura
-lo crean tamaño, peso, espacio, contraste y posición; el color es el último recurso.
-
-### Reglas
-
-- Un solo foco visual por pantalla; un solo botón primario por bloque visible.
-- Tipografía: máximo **3 niveles de énfasis** en una pantalla (título, encabezado de
-  grupo y cuerpo); usa los roles de `tokens.md` (`title`, `headline`, `body`, etc.).
-- Ordena la jerarquía primero por **tamaño y peso**, después por **espacio** y
-  posición; el color/accent solo confirma (≤10 % de superficie).
-- Agrupa con encabezados de sección, separadores finos y espacio; no pongas el
-  mismo peso a todo.
-- Una idea por bloque/pantalla; lo secundario va en `inkSecondary`, body-sm o menor
-  contraste, no compitiendo en tamaño.
-- En móvil: título a la izquierda, acción principal abajo/al alcance del pulgar,
-  acción destructiva separada visualmente.
-- Estado vacío: mensaje = foco (titular + frase + CTA), sin competir con otros controles.
-
-### Evita
-
-- Varios acentos o varios botones rellenos a la vez.
-- Jerarquía por color únicamente; énfasis múltiple (negrita + color + tamaño) sin necesidad.
-- Texto de apoyo del mismo tamaño/peso que el contenido principal.
+- Different paddings for the same role; sections with uneven whitespace for no reason.
+- Content glued to safe areas or to the edge; dense rows with no separator.
+- Filling space with cards, a decorative line or a filler icon.
 
 ---
 
-## 3. Grid (12 columnas)
+## 2. Hierarchy (Hierarchy)
 
-Sistema de **12 columnas** con márgenes y gutter consistentes; en móvil se usa
-como rejilla flexible para alinear contenido y escalar a tablet.
+A screen has **one primary focus** and one primary action. Reading order
+is created by size, weight, space, contrast and position; color is the last resort.
 
-### Valores base (ajustables al proyecto)
+### Rules
 
-| Token | Móvil | Tablet |
+- A single visual focus per screen; a single primary button per visible block.
+- Typography: at most **3 levels of emphasis** on one screen (title, group
+  heading and body); use the roles from `tokens.md` (`title`, `headline`, `body`, etc.).
+- Order hierarchy first by **size and weight**, then by **space** and
+  position; color/accent only confirms (≤10 % of surface).
+- Group with section headings, thin separators and space; do not give
+  everything the same weight.
+- One idea per block/screen; secondary content goes in `inkSecondary`, body-sm or lower
+  contrast, not competing on size.
+- On mobile: title on the left, primary action at the bottom/within thumb reach,
+  destructive action visually separated.
+- Empty state: message = focus (heading + sentence + CTA), without competing with other controls.
+
+### Avoid
+
+- Several accents or several filled buttons at once.
+- Hierarchy through color only; multiple emphasis (bold + color + size) with no need.
+- Supporting text at the same size/weight as the main content.
+
+---
+
+## 3. Grid (12 columns)
+
+A **12-column** system with consistent margins and gutter; on mobile it is used
+as a flexible grid to align content and scale to tablet.
+
+### Base values (adjustable to the project)
+
+| Token | Mobile | Tablet |
 | --- | --- | --- |
-| Márgenes laterales | 16–20 | 24–32 |
-| Gutter entre columnas | 12–16 | 16–24 |
-| Columnas | 12 (flexibles) | 12 |
-| Ancho máximo de contenido | — | texto 680–720; dashboard 1200 |
-| Alineación | a los márgenes y al grid | centrado con márgenes |
+| Side margins | 16–20 | 24–32 |
+| Gutter between columns | 12–16 | 16–24 |
+| Columns | 12 (flexible) | 12 |
+| Max content width | — | text 680–720; dashboard 1200 |
+| Alignment | to margins and grid | centered with margins |
 
-- Reparto típico en móvil: pantalla completa = 12/12; dos bloques = 6+6; tres
-  cifras = 4+4+4; control secundario = 4/12 o 6/12.
-- Implementa con flex/porcentajes o utilidades del proyecto; el grid es una guía
-  de alineación, no una cuadrícula visible.
-- Snap de padding, márgenes y tamaños a la escala de 4 pt.
-- En pantallas pequeñas (320) prioriza una columna; no fuerces 12 columnas con
-  gutter grande que rompa el contenido.
-- Alinea verticalmente títulos, filas y acciones a las mismas líneas; la
-  desalineación se lee como error.
+- Typical mobile split: full screen = 12/12; two blocks = 6+6; three
+  figures = 4+4+4; secondary control = 4/12 or 6/12.
+- Implement with flex/percentages or the project's utilities; the grid is an alignment
+  guide, not a visible grid.
+- Snap padding, margins and sizes to the 4 pt scale.
+- On small screens (320) prioritize a single column; do not force 12 columns with a large
+  gutter that breaks the content.
+- Vertically align titles, rows and actions to the same lines;
+  misalignment reads as an error.
 
-### Evita
+### Avoid
 
-- Medidas a ojo que rompen la alineación; contenido centrado "aproximado".
-- Rejillas con gutter/márgenes distintos en pantallas del mismo flujo.
-- Grid decorativo visible o columnas que obliguen a reducir tipografía.
-
----
-
-## 4. Contraste (Contrast)
-
-El contraste es doble: **tonal** (luminancia/color, WCAG) y **de jerarquía**
-(tamaño, peso, espacio). Una interfaz sin contraste se ve plana y es ilegible al
-sol o con poca vista.
-
-### Reglas
-
-- WCAG AA: texto normal **≥4.5:1**, texto grande y elementos de UI/iconos **≥3:1**.
-  Mide cada pareja de roles con script en todos los temas; pressed/disabled aplican
-  opacidad sobre el par base y se verifican en render.
-- Texto sobre imagen: scrim/overlay suficiente o evita texto sobre foto.
-- Placeholder no sustituye el label; el label visible cumple contraste.
-- Ejerza contraste de jerarquía con tamaño, peso y espacio antes de depender del color.
-- Estado nunca solo por color: añade icono, texto o forma.
-- Acento sobre fondo: verifica el par; el acento no se usa para texto pequeño si
-  no garantiza 4.5:1.
-- Foco visible con ≥3:1 (útil con teclado/Switch Control).
-
-### Evita
-
-- Gris claro sobre blanco para "ser minimalista"; texto decorativo ilegible.
-- Bordes/inputs casi invisibles (bajo 3:1).
-- Estimación a ojo de ratios; confiar en un solo tema.
+- Eyeballed measurements that break alignment; "approximate" centered content.
+- Grids with different gutter/margins on screens of the same flow.
+- A visible decorative grid or columns that force you to shrink typography.
 
 ---
 
-## 5. Consistencia (Consistency)
+## 4. Contrast (Contrast)
 
-Mismos tokens, mismos componentes, mismos gestos de tacto y mismo vocabulario en
-toda la app. El usuario no debe re-aprender cada pantalla; la sorpresa es mínima y
-el sistema es predecible.
+Contrast is twofold: **tonal** (luminance/color, WCAG) and **of hierarchy**
+(size, weight, space). An interface without contrast looks flat and is unreadable in
+sunlight or with low vision.
 
-### Reglas
+### Rules
 
-- Un solo sistema de tokens (color, espacio, tipografía, radios, elevación, motion,
-  haptics) usado en todas las vistas; cero valores sueltos.
-- Mismos componentes y estados para el mismo rol: todos los primarios iguales,
-  todos los campos iguales, todas las filas iguales.
-- Mismo mapa de haptics y mismos tiempos de press/estado en cada control.
-- Misma familia de iconos, mismo grosor y tamaño; misma voz de copy y nombres de
-  conceptos.
-- Consistencia **con la plataforma** (iOS/Android): adapta el comportamiento nativo
-  (back, ripple, tabs, insets) sin tener dos apps visuales distintas.
-- Todo patrón nuevo se documenta en el design system/registro de decisiones.
-- Excepciones intencionales (una pantalla especial) se justifican y se mantienen
-  dentro de la misma paleta/tipografía/tacto.
+- WCAG AA: normal text **≥4.5:1**, large text and UI elements/icons **≥3:1**.
+  Measure every pair of roles with the script in all themes; pressed/disabled apply
+  opacity over the base pair and are verified in render.
+- Text over image: enough scrim/overlay or avoid text over photos.
+- Placeholder does not replace the label; the visible label meets contrast.
+- Exercise hierarchy contrast with size, weight and space before relying on color.
+- State never by color alone: add an icon, text or shape.
+- Accent over background: verify the pair; the accent is not used for small text if
+  it does not guarantee 4.5:1.
+- Focus visible with ≥3:1 (useful with keyboard/Switch Control).
 
-### Evita
+### Avoid
 
-- Variantes "one-off" de botones, campos o modales por pantalla.
-- Duplicar componentes en vez de extender la primitiva.
-- Cambiar paddings/radios/haptics según la pantalla sin razón de dominio.
-- Consistencia mal entendida: copiar un error en todo el producto; primero define
-  el patrón correcto y aplícalo.
+- Light gray on white to "be minimalist"; unreadable decorative text.
+- Nearly invisible borders/inputs (below 3:1).
+- Eyeballing ratios; trusting a single theme.
 
 ---
 
-## Checklist de los cinco fundamentos
+## 5. Consistency (Consistency)
 
-- [ ] Espacio: todo en la escala de 4 pt; proximidad y ritmo consistentes.
-- [ ] Jerarquía: un foco y un primary por pantalla; máximo 3 niveles de énfasis.
-- [ ] Grid: alineación a márgenes/columnas; 6+6, 4+4+4; ancho máximo en tablet.
-- [ ] Contraste: AA medido por roles en todos los temas; estados con opacidad verificados en render; no solo color.
-- [ ] Consistencia: tokens/componentes/haptics/motion/copy únicos en toda la app.
+Same tokens, same components, same touch gestures and same vocabulary across
+the whole app. The user should not have to re-learn every screen; surprise is minimal and
+the system is predictable.
+
+### Rules
+
+- A single token system (color, space, typography, radii, elevation, motion,
+  haptics) used across all views; zero loose values.
+- Same components and states for the same role: all primaries the same,
+  all fields the same, all rows the same.
+- Same haptics map and same press/state timings on every control.
+- Same icon family, same stroke weight and size; same copy voice and names for
+  concepts.
+- Consistency **with the platform** (iOS/Android): adapt native behavior
+  (back, ripple, tabs, insets) without having two visually different apps.
+- Every new pattern is documented in the design system/decision log.
+- Intentional exceptions (a special screen) are justified and kept
+  within the same palette/typography/feel.
+
+### Avoid
+
+- "One-off" variants of buttons, fields or modals per screen.
+- Duplicating components instead of extending the primitive.
+- Changing paddings/radii/haptics per screen with no domain reason.
+- Misunderstood consistency: copying a mistake across the whole product; first define
+  the correct pattern and apply it.
+
+---
+
+## Checklist of the five foundations
+
+- [ ] Space: everything on the 4 pt scale; consistent proximity and rhythm.
+- [ ] Hierarchy: one focus and one primary per screen; at most 3 levels of emphasis.
+- [ ] Grid: alignment to margins/columns; 6+6, 4+4+4; max width on tablet.
+- [ ] Contrast: AA measured by roles in all themes; states with opacity verified in render; not color alone.
+- [ ] Consistency: single tokens/components/haptics/motion/copy across the whole app.

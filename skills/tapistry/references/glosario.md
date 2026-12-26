@@ -1,92 +1,92 @@
-# Glosario
+# Glossary
 
-Nombres canónicos usados en toda la skill (se mantienen en inglés dentro de la
-documentación en español para evitar ambigüedad y mantener consistencia).
+Canonical names used throughout the skill (they are kept in English to avoid
+ambiguity and maintain consistency).
 
-## Diseño visual
+## Visual design
 
-| Término canónico | Significado en esta skill |
+| Canonical term | Meaning in this skill |
 | --- | --- |
-| **Whitespace** | Espacio en blanco activo que agrupa, separa y da respiro |
-| **Hierarchy** | Orden de lectura y énfasis; un foco primario por pantalla |
-| **12-column grid** | Rejilla de 12 columnas con márgenes y gutter consistentes |
-| **Contrast** | Diferencia tonal (WCAG) y de jerarquía (tamaño/peso/espacio) |
-| **Consistency** | Mismos tokens, componentes, tacto, motion y copy en toda la app |
-| **Design system** | Tokens + componentes + reglas documentadas del proyecto |
-| **Token** | Valor semántico (color, espacio, radio, motion) en vez de valor suelto |
-| **Elevation** | Nivel de sombra/borde; borde **o** sombra, nunca ambos a la vez |
-| **Dynamic Type** | Escalado de texto del sistema; el layout debe soportarlo |
-| **Reduced motion** | Preferencia del usuario para eliminar movimiento no esencial |
-| **Handoff** | Paso de tokens, componentes y estados del diseño a código y pruebas |
-| **Prototype** | Modelo navegable para validar interacciones antes de programar |
+| **Whitespace** | Active white space that groups, separates and gives breathing room |
+| **Hierarchy** | Reading order and emphasis; one primary focus per screen |
+| **12-column grid** | 12-column grid with consistent margins and gutter |
+| **Contrast** | Tonal difference (WCAG) and hierarchy difference (size/weight/space) |
+| **Consistency** | Same tokens, components, touch, motion and copy across the app |
+| **Design system** | Tokens + components + documented project rules |
+| **Token** | Semantic value (color, space, radius, motion) instead of a loose value |
+| **Elevation** | Shadow/border level; border **or** shadow, never both at once |
+| **Dynamic Type** | System text scaling; the layout must support it |
+| **Reduced motion** | User preference to remove non-essential movement |
+| **Handoff** | Passing tokens, components and states from design to code and tests |
+| **Prototype** | Navigable model to validate interactions before coding |
 
-## Leyes de UX
+## UX laws
 
-| Término canónico | Significado en esta skill |
+| Canonical term | Meaning in this skill |
 | --- | --- |
-| **Pregnancia** (Gestalt) | El cerebro simplifica estímulos; diseña para la interpretación con menos esfuerzo |
-| **Hick** | Más opciones/complejidad alargan la decisión; limita y jerarquiza opciones |
-| **Tesler** | La complejidad irreducible se mueve al sistema/defaults, no se esconde rompiendo funcionalidad |
-| **Proximidad** (Gestalt) | Lo cercano se percibe como grupo; la distancia agrupa y separa |
-| **Posición serial** | Se recuerda mejor el primer y el último elemento de una serie |
-| **Fitts** | El tiempo/error de alcanzar un objetivo depende de su tamaño y distancia |
-| **Parkinson** | La tarea se expande hasta llenar el tiempo disponible; acorta pasos y esperas |
-| **Aislamiento** (Von Restorff) | Destaca el elemento que difiere del resto; un solo foco por pantalla |
-| **Pareto** (80/20) | ~20 % de causas genera ~80 % de resultados; prioriza ese 20 % |
-| **Zeigarnik** | Las tareas incompletas se recuerdan y motivan a terminarse |
-| **Miller** | La memoria de trabajo maneja ~5–7 chunks; agrupa y trocea |
-| **Jakob** | Los usuarios prefieren lo familiar: convenciones de plataforma y patrones conocidos |
+| **Prägnanz** (Gestalt) | The brain simplifies stimuli; design for interpretation with the least effort |
+| **Hick** | More options/complexity lengthen the decision; limit and prioritize options |
+| **Tesler** | Irreducible complexity moves to the system/defaults, it is not hidden by breaking functionality |
+| **Proximity** (Gestalt) | Nearby items are perceived as a group; distance groups and separates |
+| **Serial position** | The first and last items in a series are remembered best |
+| **Fitts** | The time/error to reach a target depends on its size and distance |
+| **Parkinson** | The task expands to fill the available time; shorten steps and waits |
+| **Isolation** (Von Restorff) | Highlight the element that differs from the rest; a single focus per screen |
+| **Pareto** (80/20) | ~20% of causes generate ~80% of results; prioritize that 20% |
+| **Zeigarnik** | Incomplete tasks are remembered and motivate completion |
+| **Miller** | Working memory handles ~5–7 chunks; group and chunk |
+| **Jakob** | Users prefer the familiar: platform conventions and known patterns |
 
-Detalle y aplicación móvil en [`leyes-ux.md`](leyes-ux.md).
+Details and mobile application in [`leyes-ux.md`](leyes-ux.md).
 
-## Componentes y patrones
+## Components and patterns
 
-| Término canónico | Significado en esta skill |
+| Canonical term | Meaning in this skill |
 | --- | --- |
-| **Tab Bar** | Barra inferior de navegación de nivel superior, 3–5 tabs |
-| **Bottom sheet** | Panel deslizable inferior para tareas cortas/contextuales |
-| **Swipe Cards** | Mazo de cartas arrastrables para decidir una a una |
-| **Onboarding Carousel** | Carrusel breve de orientación en el primer uso |
-| **Floating Action Button (FAB)** | Botón flotante de una única acción primaria |
-| **Snackbar** | Aviso breve inferior con acción opcional (p. ej. Deshacer) |
-| **Toast** | Sinónimo de Snackbar; aviso no bloqueante y auto-dismiss |
-| **Dialog** | Confirmación crítica; no es un contenedor de formularios |
-| **Badge** | Etiqueta breve de estado o categoría, con texto además del color |
-| **Tooltip** | Ayuda contextual breve; nunca para acciones ni datos críticos |
-| **Skeleton** | Placeholder con la forma del contenido final durante la carga |
-| **Accordion** | Sección colapsable que expande contenido y empuja lo siguiente |
-| **InlineAlert** | Aviso contextual no flotante con variantes info/success/warning/error |
-| **Feature card** | Tarjeta con icono/imagen, título, texto y acción |
-| **List item** | Fila de lista con altura mínima y separador |
+| **Tab Bar** | Bottom top-level navigation bar, 3–5 tabs |
+| **Bottom sheet** | Slide-up bottom panel for short/contextual tasks |
+| **Swipe Cards** | Deck of draggable cards to decide one at a time |
+| **Onboarding Carousel** | Brief orientation carousel on first use |
+| **Floating Action Button (FAB)** | Floating button for a single primary action |
+| **Snackbar** | Brief bottom notice with optional action (e.g. Undo) |
+| **Toast** | Synonym for Snackbar; non-blocking, auto-dismiss notice |
+| **Dialog** | Critical confirmation; it is not a form container |
+| **Badge** | Brief status or category label, with text in addition to color |
+| **Tooltip** | Brief contextual help; never for actions or critical data |
+| **Skeleton** | Placeholder with the shape of the final content during loading |
+| **Accordion** | Collapsible section that expands content and pushes what follows |
+| **InlineAlert** | Non-floating contextual notice with info/success/warning/error variants |
+| **Feature card** | Card with icon/image, title, text and action |
+| **List item** | List row with minimum height and separator |
 
-## Tacto y movimiento
+## Touch and motion
 
-| Término canónico | Significado en esta skill |
+| Canonical term | Meaning in this skill |
 | --- | --- |
-| **Press-in** | Estado al primer contacto (90 ms, scale 0.97, opacity 0.92) |
-| **Press-out** | Soltar/cancelar; retorno con spring |
-| **Press state** | Conjunto pressed/pressed-out de un control |
-| **Haptic feedback** | Vibración discreta según el mapa de `tacto.md` |
-| **Selection haptic** | Haptic de tab, chip, segmento o picker |
-| **Spring** | Animación física para soltar controles y sheets |
-| **Moment** | Único gesto autoral de movimiento por pantalla como máximo |
+| **Press-in** | State on first contact (90 ms, scale 0.97, opacity 0.92) |
+| **Press-out** | Release/cancel; return with spring |
+| **Press state** | Combined pressed/pressed-out set of a control |
+| **Haptic feedback** | Discreet vibration according to the map in `tacto.md` |
+| **Selection haptic** | Haptic for tab, chip, segment or picker |
+| **Spring** | Physical animation for releasing controls and sheets |
+| **Moment** | A single authored movement gesture per screen at most |
 
-## Accesibilidad y plataforma
+## Accessibility and platform
 
-| Término canónico | Significado en esta skill |
+| Canonical term | Meaning in this skill |
 | --- | --- |
-| **Touch target** | Área táctil real: ≥44 pt iOS / ≥48 dp Android |
-| **Hit slop** | Ampliación invisible del área táctil en iconos pequeños |
-| **Safe area** | Zona libre de notch, home indicator y barras del sistema |
-| **Insets** | Márgenes que compensan las barras/sistema (useSafeAreaInsets) |
-| **VoiceOver / TalkBack** | Lectores de pantalla de iOS y Android |
-| **RTL** | Dirección derecha-izquierda (árabe, hebreo) |
-| **Edge-to-edge** | Contenido bajo las barras del sistema en Android moderno |
+| **Touch target** | Real touch area: ≥44 pt iOS / ≥48 dp Android |
+| **Hit slop** | Invisible enlargement of the touch area on small icons |
+| **Safe area** | Area free of notch, home indicator and system bars |
+| **Insets** | Margins that compensate for the bars/system (useSafeAreaInsets) |
+| **VoiceOver / TalkBack** | Screen readers for iOS and Android |
+| **RTL** | Right-to-left direction (Arabic, Hebrew) |
+| **Edge-to-edge** | Content under the system bars on modern Android |
 
-## Escritura en este repo
+## Writing in this repo
 
-- **Tab Bar** (dos palabras, mayúsculas) · **Bottom sheet** (minúscula en sheet) ·
+- **Tab Bar** (two words, capitalized) · **Bottom sheet** (lowercase "sheet") ·
   **Swipe Cards** · **Onboarding Carousel** · **Floating Action Button (FAB)**.
-- En prosa: **press state**, **haptic feedback**, **reduced motion**, **safe area**.
-- No usar "bottom-sheet", "tabbar", "swipe card" en singular cuando se nombra el
-  patrón; mantén la tabla de arriba como referencia.
+- In prose: **press state**, **haptic feedback**, **reduced motion**, **safe area**.
+- Do not use "bottom-sheet", "tabbar", "swipe card" in singular when naming the
+  pattern; keep the table above as the reference.
