@@ -15,9 +15,9 @@ See the complete recipe in [`tacto.md`](tacto.md). API summary:
   haptic="medium" // HapticKind: 'none' | 'selection' | 'light' | 'medium' | 'heavy' | 'success' | 'warning' | 'error'
   accessibilityRole="button"
   accessibilityLabel="Add task"
-  onPress={...}
+  onPress={() => onAddTask()}
 >
-  <Text style={...}>Add task</Text>
+  <Text>Add task</Text>
 </TactilePressable>
 ```
 

@@ -53,7 +53,7 @@ preset: `home-papel`, `system-tinta`, `detail-tinta`.
 | `skills/tapistry/references/` | Art direction, visual fundamentals, UX laws, design system and handoff, tokens, theme & system UI, touch, motion, components, screen & interaction patterns, charts, forms, keyboard, lists & collections, overlays, navigation, routing & deep links, auth & session, app lifecycle, accessibility, performance, data, analytics & observability, i18n/RTL, platform, notifications & permissions, permissions & capabilities, media & files, maps & location, widgets & extensions, security, QA & compatibility, build & release, testing, copy, sources, glossary, audit rubric, measured contrast and a minimal example |
 | `skills/tapistry/presets/` | Optional visual presets (`tinta-minimal`, `papel-calido`, `nocturno-suave`) |
 | `skills/tapistry/assets/` | Copyable TypeScript templates: `tokens.ts`, `haptics.ts`, `tactile-pressable.tsx`, `theme-provider.tsx`, `ejemplo-pantalla.tsx` |
-| `skills/tapistry/scripts/` | Validation scripts: skill, links and WCAG contrast |
+| `skills/tapistry/scripts/` | Validation scripts: skill, links, snippet syntax and WCAG contrast |
 | `example/` | Runnable visual demo + Playwright CLI smoke test |
 | `docs/screenshots/` | Demo screenshots in all three presets |
 | `ui-cheatsheet.md` / `performance-cheatsheet.md` | Quick reference cheatsheets |
@@ -118,6 +118,7 @@ measured in `skills/tapistry/references/contraste-medido.md`.
 node skills/tapistry/scripts/validate-skill.mjs
 node skills/tapistry/scripts/check-links.mjs
 node skills/tapistry/scripts/check-contrast.mjs
+node skills/tapistry/scripts/check-snippets.mjs
 node skills/tapistry/scripts/check-contrast.mjs --write   # regenerates measured contrast report
 node --check example/app.js && node --check example/server.mjs
 ```
@@ -140,8 +141,10 @@ playwright-cli open --browser=msedge http://127.0.0.1:4173/
 playwright-cli run-code --filename=example/smoke-test.js
 ```
 
-The validation scripts have no dependencies: Node 20+ only. CI runs them on
-every push and pull request, along with the typecheck and the smoke test.
+The skill, link and contrast validation scripts have no dependencies: Node 20+
+only. `check-snippets.mjs` uses `@babel/parser` (a devDependency available after
+`npm install`). CI runs them on every push and pull request, along with the
+typecheck and the smoke test.
 
 ## License
 

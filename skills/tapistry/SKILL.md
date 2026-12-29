@@ -108,8 +108,9 @@ Read only the references the task needs. Paths are relative to this skill.
 **Templates and tooling:** `assets/` holds copyable templates (`tokens.ts`,
 `haptics.ts`, `tactile-pressable.tsx`, `theme-provider.tsx`,
 `ejemplo-pantalla.tsx`; see `assets/README.md`). `scripts/` holds
-`validate-skill.mjs`, `check-links.mjs`, and `check-contrast.mjs` (`--write`
-regenerates `references/contraste-medido.md`). Quick cheatsheets at the repo
+`validate-skill.mjs`, `check-links.mjs`, `check-contrast.mjs` (`--write`
+regenerates `references/contraste-medido.md`), and `check-snippets.mjs`
+(syntax-checks the `ts`/`tsx` fences in references). Quick cheatsheets at the repo
 root: `ui-cheatsheet.md` and `performance-cheatsheet.md`. Optional presets in
 `presets/`: `tinta-minimal`, `papel-calido`, `nocturno-suave` — none mandatory;
 the brief and project tokens win.
@@ -405,6 +406,7 @@ Validation of the skill repo:
 node skills/tapistry/scripts/validate-skill.mjs
 node skills/tapistry/scripts/check-links.mjs
 node skills/tapistry/scripts/check-contrast.mjs
+node skills/tapistry/scripts/check-snippets.mjs
 node skills/tapistry/scripts/check-contrast.mjs --write
 ```
 

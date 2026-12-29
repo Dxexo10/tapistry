@@ -22,6 +22,7 @@ jobs:
           node --check skills/tapistry/scripts/validate-skill.mjs
           node --check skills/tapistry/scripts/check-links.mjs
           node --check skills/tapistry/scripts/check-contrast.mjs
+          node --check skills/tapistry/scripts/check-snippets.mjs
           node --check example/app.js
           node --check example/server.mjs
           node --check example/smoke-test.js
@@ -30,6 +31,8 @@ jobs:
         run: node skills/tapistry/scripts/validate-skill.mjs
       - name: Check links
         run: node skills/tapistry/scripts/check-links.mjs
+      - name: Check reference snippets
+        run: npm run validate:snippets
       - name: Check contrast and token sync
         run: node skills/tapistry/scripts/check-contrast.mjs
       - name: Verify contrast report is up to date

@@ -55,7 +55,7 @@ combínalas con un preset: `home-papel`, `system-tinta`, `detail-tinta`.
 | `skills/tapistry/references/` | Dirección de arte, fundamentos visuales, leyes UX, sistema de diseño y handoff, tokens, tema y sistema, tacto, movimiento, componentes, patrones de pantalla, gráficos, formularios, teclado, listas y colecciones, overlays, patrones de interacción (Tab Bar, Bottom sheet, Swipe Cards, Onboarding Carousel, FAB), navegación, enrutado y deep links, auth y sesión, ciclo de vida, accesibilidad, rendimiento, datos, analytics y observabilidad, i18n/RTL, plataforma, notificaciones y permisos, permisos y capacidades, media y archivos, mapas y ubicación, widgets y extensiones, seguridad y privacidad, QA y compatibilidad, build y release, testing, copy, fuentes, glosario, rúbrica de auditoría, contraste medido y un ejemplo mínimo |
 | `skills/tapistry/presets/` | Presets visuales opcionales (`tinta-minimal`, `papel-calido`, `nocturno-suave`) |
 | `skills/tapistry/assets/` | Plantillas TypeScript copiables: `tokens.ts`, `haptics.ts`, `tactile-pressable.tsx`, `theme-provider.tsx` y `ejemplo-pantalla.tsx` |
-| `skills/tapistry/scripts/` | Validación de skill, enlaces y contraste WCAG |
+| `skills/tapistry/scripts/` | Validación de skill, enlaces, sintaxis de snippets y contraste WCAG |
 | `example/` | Demo visual ejecutable + smoke test con Playwright CLI |
 | `docs/screenshots/` | Capturas de la demo en los tres presets |
 | `ui-cheatsheet.md` | Cheatsheet de UI, tacto, haptics, fundamentos y patrones |
@@ -112,6 +112,7 @@ tokens, accesibilidad y patrones aplican a cualquier plataforma móvil; ver
 node skills/tapistry/scripts/validate-skill.mjs
 node skills/tapistry/scripts/check-links.mjs
 node skills/tapistry/scripts/check-contrast.mjs
+node skills/tapistry/scripts/check-snippets.mjs
 node skills/tapistry/scripts/check-contrast.mjs --write   # regenera el reporte medido
 node --check example/app.js && node --check example/server.mjs
 ```
@@ -134,8 +135,10 @@ playwright-cli open --browser=msedge http://127.0.0.1:4173/
 playwright-cli run-code --filename=example/smoke-test.js
 ```
 
-Los scripts de validación no necesitan dependencias: solo Node 20+. El CI los
-ejecuta en cada push y pull request, junto con el typecheck y el smoke test.
+Los scripts de validación de skill, enlaces y contraste no necesitan dependencias:
+solo Node 20+. `check-snippets.mjs` usa `@babel/parser` (devDependency disponible
+tras `npm install`). El CI los ejecuta en cada push y pull request, junto con el
+typecheck y el smoke test.
 
 ## Presets visuales
 

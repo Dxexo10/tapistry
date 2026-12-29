@@ -20,6 +20,10 @@ Versión del plugin y de la skill: `2.1.0`.
   límite de evidencia, gates P0/P1, veredictos Ready/Needs work/Not ready,
   plantilla de salida, ejemplo y checklist); enlazada desde `SKILL.md` y los
   READMEs.
+- `scripts/check-snippets.mjs` (`npm run validate:snippets`, integrado en CI):
+  comprueba la sintaxis de los 18 fences `ts`/`tsx` de las referencias con
+  `@babel/parser` (devDependency declarada); corregido el snippet de
+  `ejemplo-pantalla-minima.md` que usaba placeholders `...` no válidos.
 
 ### Cambiado
 
