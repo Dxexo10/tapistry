@@ -17,6 +17,12 @@ Versión del plugin y de la skill: `2.1.0`.
 - `leyes-ux.md` y `SKILL.md`: el logo-draw loader que retrasa el primer frame útil
   queda como anti-patrón; la marca pertenece al splash, no a una puerta de carga.
 
+### Cambiado
+
+- `SKILL.md` §1: índice de referencias agrupado por dominio en listas compactas
+  (mismas 41 rutas y disparadores, ~28 % menos de tokens en la sección y ~8 % en
+  el cuerpo), sin enlaces Markdown redundantes.
+
 ## [2.1.0] — 2026-12-26
 
 ### Añadido

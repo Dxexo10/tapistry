@@ -44,62 +44,74 @@ Do not change the touch, accessibility, or craft rules.
 
 ## 1. How to use this skill
 
-| Reference | Read it when… |
-| --- | --- |
-| [`references/tokens.md`](references/tokens.md) | you define spacing, typography, color, radii, elevation, or motion tokens |
-| [`references/tema-y-sistema.md`](references/tema-y-sistema.md) | you define light/dark theme, system preference, status bar, splash, or app switcher |
-| [`references/fundamentos-visuales.md`](references/fundamentos-visuales.md) | you apply whitespace, hierarchy, 12-column grid, contrast, and consistency |
-| [`references/leyes-ux.md`](references/leyes-ux.md) | you apply UX laws (Hick, Fitts, Miller, Jakob, Tesler…) to mobile decisions |
-| [`references/diseno-figma-y-handoff.md`](references/diseno-figma-y-handoff.md) | you move from design system/Figma to components, states, prototype, and handoff |
-| [`references/direccion-de-arte.md`](references/direccion-de-arte.md) | you define a distinct identity and avoid generic AI design |
-| [`references/tacto.md`](references/tacto.md) | you design press states, haptics, buttons, toggles, or any touch response |
-| [`references/movimiento-y-gestos.md`](references/movimiento-y-gestos.md) | you use springs, transitions, gestures, draggable sheets, or reduced motion |
-| [`references/componentes.md`](references/componentes.md) | you define primitives, buttons, fields, lists, sheets, tabs, or states |
-| [`references/patrones-interaccion.md`](references/patrones-interaccion.md) | you build a Tab Bar, Bottom sheet, Swipe Cards, Onboarding Carousel, or Floating Action Button |
-| [`references/recetas-codigo.md`](references/recetas-codigo.md) | you need code snippets for those patterns with Reanimated, Gesture Handler, and haptics |
-| [`references/patrones-de-pantalla.md`](references/patrones-de-pantalla.md) | you build a list, detail, form, onboarding, settings, or search screen |
-| [`references/graficos.md`](references/graficos.md) | you build charts, KPIs, sparklines, tooltips, or accessible data |
-| [`references/formularios.md`](references/formularios.md) | you design validation, field types, submission, drafts, or multi-step flows |
-| [`references/teclado-y-formularios.md`](references/teclado-y-formularios.md) | you handle per-platform keyboard, chained focus, overlays, or edge-to-edge |
-| [`references/listas-y-colecciones.md`](references/listas-y-colecciones.md) | you build lists, sections, swipe actions, reorder, or multi-select |
-| [`references/overlays.md`](references/overlays.md) | you decide sheet vs dialog vs action sheet, z-index, snackbar, or focus trap |
-| [`references/navegacion.md`](references/navegacion.md) | you define tabs, stack, modals, deep links, or transitions |
-| [`references/enrutado-deep-links.md`](references/enrutado-deep-links.md) | you configure protected routes, linking, universal links, or cold start |
-| [`references/auth-y-sesion.md`](references/auth-y-sesion.md) | you build login, OTP, passkeys, biometrics, or sign-out |
-| [`references/ciclo-de-vida.md`](references/ciclo-de-vida.md) | you handle AppState, background, startup, interruptions, or ErrorBoundary |
-| [`references/accesibilidad.md`](references/accesibilidad.md) | you review targets, screen readers, Dynamic Type, focus, contrast, or reduced motion |
-| [`references/rendimiento.md`](references/rendimiento.md) | you optimize lists, images, startup, animations, or measure frames |
-| [`references/datos-y-estado.md`](references/datos-y-estado.md) | you define queries, mutations, offline, errors, or storage |
-| [`references/analytics-y-observabilidad.md`](references/analytics-y-observabilidad.md) | you define events, flags, experiments, crashes, or metrics |
-| [`references/plataforma.md`](references/plataforma.md) | you apply iOS/Android conventions, insets, keyboard, or edge-to-edge |
-| [`references/i18n-rtl.md`](references/i18n-rtl.md) | you support RTL, locale formats, long text, or translations |
-| [`references/notificaciones-y-permisos.md`](references/notificaciones-y-permisos.md) | you request permissions or implement local/push notifications |
-| [`references/permisos-y-capacidades.md`](references/permisos-y-capacidades.md) | you define a permissions matrix, native strings, hardware, or fallbacks |
-| [`references/media-y-archivos.md`](references/media-y-archivos.md) | you implement a picker, camera, upload, video/audio, or document picker |
-| [`references/mapas-y-ubicacion.md`](references/mapas-y-ubicacion.md) | you integrate maps, markers, clusters, or location |
-| [`references/widgets-y-extensiones.md`](references/widgets-y-extensiones.md) | you add widgets, Live Activities, shortcuts, or a share extension |
-| [`references/seguridad-privacidad.md`](references/seguridad-privacidad.md) | you protect session, deep links, biometrics, screenshots, or sensitive data |
-| [`references/qa-y-compatibilidad.md`](references/qa-y-compatibilidad.md) | you plan a QA matrix, releases, and library compatibility |
-| [`references/build-y-release.md`](references/build-y-release.md) | you configure EAS, icons/splash, stores, OTA, and store privacy |
-| [`references/testing.md`](references/testing.md) | you write tests, E2E, screenshots, or manual checklists |
-| [`references/copy.md`](references/copy.md) | you write labels, errors, empty states, or confirmations |
-| [`references/ejemplo-pantalla-minima.md`](references/ejemplo-pantalla-minima.md) | you need a complete minimal screen as a base |
-| [`references/contraste-medido.md`](references/contraste-medido.md) | you check the measured WCAG ratios of the presets |
-| [`references/fuentes.md`](references/fuentes.md) | you need the official documentation or standard behind a rule |
-| [`references/glosario.md`](references/glosario.md) | you are unsure of the canonical name of a concept or pattern |
+Read only the references the task needs. Paths are relative to this skill.
 
-**Copyable code templates** in `assets/`: `tokens.ts`, `haptics.ts`,
-`tactile-pressable.tsx`, `theme-provider.tsx`, and `ejemplo-pantalla.tsx` (not
-compiled in this repo; see `assets/README.md`).
+- **Visual system and identity** — `references/tokens.md` (spacing, type, color,
+  radii, elevation, motion), `references/tema-y-sistema.md` (light/dark/system
+  theme, status bar, splash, app switcher), `references/fundamentos-visuales.md`
+  (whitespace, hierarchy, 12-column grid, contrast, consistency),
+  `references/leyes-ux.md` (Hick, Fitts, Miller, Jakob, Tesler… in mobile
+  decisions), `references/diseno-figma-y-handoff.md` (design system in Figma,
+  components, states, prototype, handoff), `references/direccion-de-arte.md`
+  (distinct identity, avoiding generic AI design), `references/contraste-medido.md`
+  (measured WCAG ratios of the presets).
+- **Touch, motion, and interaction** — `references/tacto.md` (press states,
+  haptics, buttons, toggles, any touch response),
+  `references/movimiento-y-gestos.md` (springs, transitions, gestures, draggable
+  sheets, reduced motion), `references/componentes.md` (primitives, buttons,
+  fields, lists, sheets, tabs, states), `references/patrones-interaccion.md`
+  (Tab Bar, Bottom sheet, Swipe Cards, Onboarding Carousel, FAB),
+  `references/recetas-codigo.md` (code snippets for those patterns with
+  Reanimated, Gesture Handler, haptics).
+- **Screens, content, and input** — `references/patrones-de-pantalla.md` (list,
+  detail, form, onboarding, settings, search),
+  `references/listas-y-colecciones.md` (lists, sections, swipe actions, reorder,
+  multi-select), `references/formularios.md` (validation, field types,
+  submission, drafts, multi-step), `references/teclado-y-formularios.md`
+  (per-platform keyboard, chained focus, overlays, edge-to-edge),
+  `references/overlays.md` (sheet vs dialog vs action sheet, z-index, snackbar,
+  focus trap), `references/graficos.md` (charts, KPIs, sparklines, tooltips,
+  accessible data), `references/copy.md` (labels, errors, empty states,
+  confirmations), `references/i18n-rtl.md` (RTL, locale formats, long text,
+  translations).
+- **Navigation, auth, and lifecycle** — `references/navegacion.md` (tabs, stack,
+  modals, deep links, transitions), `references/enrutado-deep-links.md`
+  (protected routes, linking, universal links, cold start),
+  `references/auth-y-sesion.md` (login, OTP, passkeys, biometrics, sign-out),
+  `references/ciclo-de-vida.md` (AppState, background, startup, interruptions,
+  ErrorBoundary).
+- **Platform, data, and quality** — `references/plataforma.md` (iOS/Android
+  conventions, insets, keyboard, edge-to-edge), `references/accesibilidad.md`
+  (targets, screen readers, Dynamic Type, focus, contrast, reduced motion),
+  `references/rendimiento.md` (lists, images, startup, animations, measuring
+  frames), `references/datos-y-estado.md` (queries, mutations, offline, errors,
+  storage), `references/analytics-y-observabilidad.md` (events, flags,
+  experiments, crashes, metrics), `references/testing.md` (tests, E2E,
+  screenshots, manual checklists), `references/qa-y-compatibilidad.md` (QA
+  matrix, releases, library compatibility), `references/build-y-release.md`
+  (EAS, icons/splash, stores, OTA, store privacy).
+- **Capabilities and protection** — `references/notificaciones-y-permisos.md`
+  (permission requests, local/push notifications),
+  `references/permisos-y-capacidades.md` (permission matrix, native strings,
+  hardware, fallbacks), `references/media-y-archivos.md` (picker, camera,
+  upload, video/audio, documents), `references/mapas-y-ubicacion.md` (maps,
+  markers, clusters, location), `references/widgets-y-extensiones.md` (widgets,
+  Live Activities, shortcuts, share extension),
+  `references/seguridad-privacidad.md` (session, deep links, biometrics,
+  screenshots, sensitive data).
+- **Base and reference** — `references/ejemplo-pantalla-minima.md` (complete
+  minimal screen as a base), `references/fuentes.md` (official documentation and
+  standards), `references/glosario.md` (canonical names of concepts and
+  patterns).
 
-**Validation scripts** in `scripts/`: `validate-skill.mjs`, `check-links.mjs`,
-and `check-contrast.mjs` (`--write` regenerates `references/contraste-medido.md`).
-
-**Quick cheatsheets** at the repo root: `ui-cheatsheet.md` and
-`performance-cheatsheet.md`.
-
-**Optional visual presets** in `presets/`: `tinta-minimal`, `papel-calido`, and
-`nocturno-suave`. None is mandatory; the brief and the project tokens win.
+**Templates and tooling:** `assets/` holds copyable templates (`tokens.ts`,
+`haptics.ts`, `tactile-pressable.tsx`, `theme-provider.tsx`,
+`ejemplo-pantalla.tsx`; see `assets/README.md`). `scripts/` holds
+`validate-skill.mjs`, `check-links.mjs`, and `check-contrast.mjs` (`--write`
+regenerates `references/contraste-medido.md`). Quick cheatsheets at the repo
+root: `ui-cheatsheet.md` and `performance-cheatsheet.md`. Optional presets in
+`presets/`: `tinta-minimal`, `papel-calido`, `nocturno-suave` — none mandatory;
+the brief and project tokens win.
 
 ## 2. Project context (mandatory before designing)
 
