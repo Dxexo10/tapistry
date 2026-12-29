@@ -16,6 +16,10 @@ Versión del plugin y de la skill: `2.1.0`.
   (like) con rollback y reconciliación.
 - `leyes-ux.md` y `SKILL.md`: el logo-draw loader que retrasa el primer frame útil
   queda como anti-patrón; la marca pertenece al splash, no a una puerta de carga.
+- `rubrica-de-auditoria.md`: rúbrica del modo Evaluate (10 dimensiones 0–4,
+  límite de evidencia, gates P0/P1, veredictos Ready/Needs work/Not ready,
+  plantilla de salida, ejemplo y checklist); enlazada desde `SKILL.md` y los
+  READMEs.
 
 ### Cambiado
 

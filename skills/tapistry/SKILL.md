@@ -102,7 +102,8 @@ Read only the references the task needs. Paths are relative to this skill.
 - **Base and reference** — `references/ejemplo-pantalla-minima.md` (complete
   minimal screen as a base), `references/fuentes.md` (official documentation and
   standards), `references/glosario.md` (canonical names of concepts and
-  patterns).
+  patterns), `references/rubrica-de-auditoria.md` (0–4 dimensions, P0/P1 gates,
+  verdict, output template for Evaluate audits).
 
 **Templates and tooling:** `assets/` holds copyable templates (`tokens.ts`,
 `haptics.ts`, `tactile-pressable.tsx`, `theme-provider.tsx`,
@@ -139,7 +140,7 @@ provisional visual direction from the brief
 | --- | --- | --- |
 | **Build** | new screen, flow, CRUD, onboarding | Explore, plan, implement fully, verify |
 | **Refine** | "polish", "feels slow", "doesn't respond" | Preserve identity; fix at the narrowest level |
-| **Evaluate** | "review", "audit", "critique" | Diagnose and prioritize; do not edit |
+| **Evaluate** | "review", "audit", "critique" | Diagnose and prioritize with `references/rubrica-de-auditoria.md`; do not edit |
 | **Adapt** | another platform, dark theme, tablet, large text | Structural change, not fluid typography tweaks |
 
 Before editing: read the files you will touch, check the neighboring pattern, and
@@ -155,7 +156,8 @@ screen; P1 missing press feedback, missing states, or WCAG AA violation; P2
 flow, hierarchy, responsive, or system drift; P3 visual or motion inconsistency.
 
 **Finding format:** `[P?] Name · location (file/line) · impact · standard
-violated · recommendation`. In Evaluate, do not edit.
+violated · recommendation`. In Evaluate, do not edit; score dimensions and
+verdict follow `references/rubrica-de-auditoria.md`.
 
 Before closing: lint, typecheck, tests, and build; walk the screen with a thumb,
 with large text, with a screen reader, and at the supported sizes; deliver a
