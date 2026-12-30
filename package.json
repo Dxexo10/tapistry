@@ -4,6 +4,9 @@
   "private": true,
   "description": "Tapistry — mobile design skill: validation, typecheck, and demo smoke test.",
   "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "typecheck": "tsc --noEmit",
     "smoke": "node example/smoke-runner.mjs",
