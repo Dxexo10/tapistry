@@ -86,6 +86,51 @@ if (fs.existsSync(marketplaceFile)) {
   warnings.push('No .claude-plugin/marketplace.json found.');
 }
 
+// Cross-check the version declared in SKILL.md against package.json, READMEs and CHANGELOG.
+if (version) {
+  const pkgFile = path.join(repoDir, 'package.json');
+  if (fs.existsSync(pkgFile)) {
+    try {
+      const pkg = JSON.parse(fs.readFileSync(pkgFile, 'utf8'));
+      if (pkg.version !== version)
+        errors.push(
+          `package.json version (${pkg.version ?? 'missing'}) != skill version (${version}).`,
+        );
+    } catch (error) {
+      errors.push(`Invalid package.json: ${error.message}`);
+    }
+  } else {
+    warnings.push('No package.json found.');
+  }
+
+  for (const readme of ['README.md', 'README.en.md']) {
+    const readmeFile = path.join(repoDir, readme);
+    if (!fs.existsSync(readmeFile)) {
+      warnings.push(`No ${readme} found.`);
+      continue;
+    }
+    const found = fs.readFileSync(readmeFile, 'utf8').match(/\bv(\d+\.\d+\.\d+)\b/);
+    if (!found) errors.push(`No vX.Y.Z version found in ${readme}.`);
+    else if (found[1] !== version)
+      errors.push(`${readme} version (v${found[1]}) != skill version (v${version}).`);
+  }
+
+  const changelogFile = path.join(repoDir, 'CHANGELOG.md');
+  if (fs.existsSync(changelogFile)) {
+    const changelog = fs.readFileSync(changelogFile, 'utf8');
+    const declared = changelog.match(
+      /Versión del plugin y de la skill:\s*`?(\d+\.\d+\.\d+)`?/,
+    );
+    if (!declared) errors.push('No declared version in CHANGELOG.md.');
+    else if (declared[1] !== version)
+      errors.push(`CHANGELOG.md version (${declared[1]}) != skill version (${version}).`);
+    if (!new RegExp(`^## \\[${version}\\]`, 'm').test(changelog))
+      errors.push(`CHANGELOG.md has no release section for ${version}.`);
+  } else {
+    warnings.push('No CHANGELOG.md found.');
+  }
+}
+
 const bodyLines = body.split(/\r?\n/).length;
 if (bodyLines > 500)
   errors.push(`SKILL.md body has ${bodyLines} lines (maximum 500).`);

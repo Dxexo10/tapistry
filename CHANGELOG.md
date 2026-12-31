@@ -30,6 +30,9 @@ Versión del plugin y de la skill: `2.1.0`.
 - CI: `actions/setup-node` pasa de `v4` a `v7` y la versión de Node de `20` a
   `22` (LTS, evita el aviso de deprecación de Node 20 en los runners); `package.json`
   declara `engines.node >=22`.
+- `scripts/validate-skill.mjs` contrasta la versión de `SKILL.md` también con
+  `package.json`, `README.md`/`README.en.md` (`vX.Y.Z`) y `CHANGELOG.md`
+  (versión declarada y sección de release), además de `marketplace.json`.
 - `SKILL.md` §1: índice de referencias agrupado por dominio en listas compactas
   (mismas 41 rutas y disparadores, ~28 % menos de tokens en la sección y ~8 % en
   el cuerpo), sin enlaces Markdown redundantes.
